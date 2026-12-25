@@ -153,8 +153,8 @@
   .lead{display:inline-block;font-size:17px;font-weight:700;letter-spacing:.16em;color:#fff;
     padding:6px 18px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.26)}
   .verse{margin-top:26px;padding-left:14px;border-left:2px solid rgba(242,152,28,.85)}
-  .verse p{font-size:16px;font-weight:700;letter-spacing:.14em;color:#fff}
-  .verse small{display:block;font-size:12px;letter-spacing:.24em;color:#A9C6F0;margin-top:4px}
+  .verse p{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16px;font-weight:700;letter-spacing:.14em;color:#fff}
+  .verse small{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12px;letter-spacing:.24em;color:#A9C6F0;margin-top:6px}
 
   /* ============ 内容区 ============ */
   .content{max-width:1060px;margin:0 auto;padding:0 clamp(18px,3.4vw,48px) 64px}
@@ -310,8 +310,8 @@
           <h1>原野<span class="o">朝</span></h1>
           <div><span class="lead">知识库 · 视野窗</span></div>
           <div class="verse">
-            <p>原野辽阔，朝阳正好　心想的事，越想越好</p>
-            <small>清醒小记 · 正念向前</small>
+            <p><span>原野辽阔</span><span>朝阳正好</span><span>心想的事</span><span>越想越好</span></p>
+            <small><span>清醒小记</span><span>正念向前</span></small>
           </div>
 
           <div class="today" id="today">
