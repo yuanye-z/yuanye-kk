@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>原野朝 · 知识库目录</title>
-<meta name="description" content="原野朝知识库 · 目录">
-<meta name="robots" content="noindex, nofollow, noarchive">
+<title>原野朝 · 知识库｜代表作品与今日看点</title>
+<meta name="description" content="原野朝知识库的对外窗口：原野朝视频号代表作品可点开观看，今日看点每日更新。原野辽阔，朝阳正好，心想的事，越想越好。">
+<meta name="keywords" content="原野朝,原野朝知识库,原野朝视频号,清醒随记,正念向前,今日看点,强者思维">
+<meta name="robots" content="index, follow">
 <style>
   :root{
     /* 两色取自第18天定版封面 */
@@ -179,18 +180,6 @@
   /* ============ 内容区 ============ */
   .content{max-width:1060px;margin:0 auto;padding:0 clamp(18px,3.4vw,48px) 64px}
 
-  /* 三数：上浮压住横幅下沿 */
-  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-54px;position:relative;z-index:2}
-  .kpi{
-    background:#fff;border-radius:16px;padding:16px 24px 18px;position:relative;
-    border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;
-    transition:transform .25s,box-shadow .25s;
-  }
-  .kpi:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(22,48,90,.13)}
-  .kpi .lb{font-size:12px;letter-spacing:.2em;color:var(--muted);font-weight:600}
-  .kpi .nm{font-size:38px;font-weight:800;line-height:1.2;color:var(--blue);font-variant-numeric:tabular-nums}
-  .kpi .nm.acc{color:var(--orange-deep)}
-
   /* 分区题头 */
   .sec-head{display:flex;align-items:baseline;gap:14px;margin:56px 0 18px}
   .sec-head .t{font-size:20px;font-weight:800;letter-spacing:.22em;color:var(--blue-ink)}
@@ -227,20 +216,9 @@
   .files li.more{color:var(--muted);font-size:12.5px}
   .files li.more::before{background:#B9C9DF}
 
-  /* 节律 */
-  .rhythm-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px 18px;box-shadow:var(--shadow)}
-  .rhythm-bars{display:flex;align-items:flex-end;gap:14px;height:120px;padding-bottom:26px}
-  .bar{
-    flex:1;background:linear-gradient(180deg,#FFC061,#F2981C);border-radius:8px 8px 3px 3px;
-    min-height:4px;transition:height 1s cubic-bezier(.2,.8,.2,1);position:relative;
-    box-shadow:0 6px 14px rgba(242,152,28,.2);
-  }
-  .bar span{position:absolute;bottom:-23px;left:0;right:0;text-align:center;font-size:11px;font-weight:600;color:var(--muted)}
-  .rhythm-note{font-size:12px;color:var(--muted);letter-spacing:.06em;margin-top:4px}
-
   /* 页脚 */
   .foot{
-    margin-top:52px;padding-top:20px;border-top:1px solid var(--line);
+    max-width:1060px;margin:0 auto;padding:30px clamp(18px,3.4vw,48px) 46px;border-top:1px solid var(--line);
     display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;
   }
   .foot-note{font-size:12.5px;color:var(--muted);line-height:1.95;max-width:58em}
@@ -264,9 +242,6 @@
     .works{flex:none;max-width:none;width:100%;margin-left:0}
   }
   @media (max-width:700px){
-    .kpis{grid-template-columns:1fr;margin-top:-46px}
-    .kpi{padding:14px 18px 16px}
-    .kpi .nm{font-size:32px}
     .row-head{flex-wrap:wrap;gap:8px 12px;padding:16px 18px}
     .row-name{flex:0 0 auto}
     .row-note{flex:1 0 100%;order:5;padding-left:46px}
@@ -297,20 +272,9 @@
     </div>
 
     <nav class="navgroup">
-      <a class="navbtn on has-ico" href="#toc"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 12h16M4 19h10"/></svg>知识库目录</a>
-      <a class="navbtn has-ico" href="#rhythm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></svg>日课节律</a>
+      <a class="navbtn on has-ico" href="#works"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4zM10 9l5 3-5 3z"/></svg>代表作品</a>
+      <a class="navbtn has-ico" href="#today"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 12h16M4 19h10"/></svg>今日看点</a>
       <a class="navbtn has-ico" href="#about"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11zM10 20h4"/></svg>本页说明</a>
-    </nav>
-
-    <nav class="navgroup">
-      <p>知识库</p>
-      <a class="navbtn" href="#toc">00 灵感库</a>
-      <a class="navbtn" href="#toc">01 项目库</a>
-      <a class="navbtn" href="#toc">02 领域库</a>
-      <a class="navbtn" href="#toc">03 资源库</a>
-      <a class="navbtn" href="#toc">04 归档库</a>
-      <a class="navbtn" href="#toc">05 工具箱</a>
-      <a class="navbtn" href="#toc">06 关于我</a>
     </nav>
 
     <div class="side-url">
@@ -318,7 +282,7 @@
     </div>
 
     <div class="sidefoot">
-      供内部阅 感谢关注
+      原野辽阔 朝阳正好
     </div>
   </aside>
 
@@ -365,30 +329,11 @@
 
     <div class="content">
 
-      <div class="kpis">
-        <div class="kpi"><div class="lb">已发布</div><div class="nm acc" data-count="30">30</div></div>
-        <div class="kpi"><div class="lb">已交付</div><div class="nm" data-count="60">60</div></div>
-        <div class="kpi"><div class="lb">待审核</div><div class="nm" data-count="0">0</div></div>
-      </div>
-
-      <main id="toc">
-        <div class="sec-head"><span class="t">目录</span><span class="c">库名与篇名可见，正文不示</span></div>
-        <div class="toc" id="toc-list"></div>
-      </main>
-
-      <section id="rhythm">
-        <div class="sec-head"><span class="t">日课</span><span class="c">近六日，每日六条</span></div>
-        <div class="rhythm-box">
-          <div class="rhythm-bars" id="bars"></div>
-          <p class="rhythm-note">只示节律，不示内容</p>
-        </div>
-      </section>
-
       <footer class="foot" id="about">
         <p class="foot-note">
-          此页只列库名与篇名，<b>正文、条文、音视频皆不示</b>，亦不设下载。库中所藏，仅原野与沃克邦迪可阅。
+          此页为<b>原野朝</b>的对外窗口：代表作品可点开，跳转视频号观看；今日看点每日更新。其余内容仅限内部查阅。
         </p>
-        <p class="sign">原野朝 · 目录</p>
+        <p class="sign">原野朝 · 视野窗</p>
       </footer>
 
     </div>
@@ -396,43 +341,6 @@
 </div>
 
 <script>
-const TREE = [
-  { idx:"00", name:"灵感库", note:"一念初起，暂寄于此", files:[] },
-  { idx:"01", name:"项目库", note:"手头之事，成则归藏", files:["第18天6条_口播文案_单人版.md","第18天6条_发布文案_一键复制版.md","第18天6条_归档_20261225.md","第18天6条_云端制作指令_20261225.txt","第18天6条封面（6 张）","……另有往日篇目"] },
-  { idx:"02", name:"领域库", note:"立身之本，日积月累", files:["00_电脑端宪法.md","00_规则细则与索引.md","00_宪法联动日志.md","00_电脑端原野朝短视频项目宪法.md","文案技法库.md","爆款拆解卡（多张）"] },
-  { idx:"03", name:"资源库", note:"采撷所获，备为原料", files:["音频存档（2 首配乐）","金句与素材（多份）","价值人生分析_20261225.md"] },
-  { idx:"04", name:"归档库", note:"事了封存，只进不出", files:["历史作废稿与复盘（多份）"] },
-  { idx:"05", name:"工具箱", note:"法度与器，取用有据", files:["自动化运转制度_20261225.md","爆款拆解SOP_20261224.md","原野朝工作台使用说明_20261224.md","GitHub小白说明_微信版_20261225.txt"] },
-  { idx:"06", name:"关于我", note:"自知之明，常读常新", files:["助手协作偏好.md","个人档案与偏好（多份）"] }
-];
-
-const list = document.getElementById("toc-list");
-TREE.forEach((n,i)=>{
-  const row = document.createElement("div");
-  row.className = "row" + (i===1 ? " on" : "");
-  row.innerHTML = `
-    <button class="row-head" type="button" aria-expanded="${i===1}">
-      <span class="seq">${n.idx}</span>
-      <span class="row-name">${n.name}</span>
-      <span class="row-note">${n.note}</span>
-      <span class="row-cnt">${n.files.length ? n.files.length + " 项" : "待启"}</span>
-      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-    </button>
-    <div class="row-body">
-      <ul class="files">
-        ${n.files.length
-          ? n.files.map(f=>`<li>${f}</li>`).join("")
-          : `<li class="more">尚无篇目，想法先进这里</li>`}
-      </ul>
-    </div>
-  `;
-  list.appendChild(row);
-  row.querySelector(".row-head").addEventListener("click",()=>{
-    row.classList.toggle("on");
-    row.querySelector(".row-head").setAttribute("aria-expanded", row.classList.contains("on"));
-  });
-});
-
 /* 今日看点：当日更新，滚动展示 */
 const TODAY = { date:"2026-12-25", items:[
   ["人民日报","尽我所能，也敬我不能。"],
@@ -491,22 +399,6 @@ const wbox = document.getElementById("wtrack");
 const wlink = document.getElementById("works-link");
 if(HOME_URL){ wlink.href = HOME_URL; } else { wlink.parentElement.style.display = "none"; }
 
-const RHYTHM = [{d:"12-20",n:6},{d:"12-21",n:6},{d:"12-22",n:6},{d:"12-23",n:6},{d:"12-24",n:6},{d:"12-25",n:6}];
-const bars = document.getElementById("bars");
-const maxN = Math.max(...RHYTHM.map(r=>r.n),1);
-RHYTHM.forEach(r=>{
-  const b = document.createElement("div");
-  b.className = "bar";
-  b.style.height = "4px";
-  b.innerHTML = `<span>${r.d}</span>`;
-  bars.appendChild(b);
-  requestAnimationFrame(()=>{ b.style.height = (r.n/maxN*100)+"%"; });
-});
-
-const io = new IntersectionObserver(es=>{
-  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
-},{threshold:.08});
-document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
