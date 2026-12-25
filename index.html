@@ -64,7 +64,15 @@
   .navbtn.on::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--orange)}
   .navbtn .ico{width:16px;height:16px;flex:0 0 16px;opacity:.9}
   .navbtn.has-ico{display:flex;justify-content:center;align-items:center;gap:8px;width:calc(100% - 27px);margin:0 auto 2px;padding:9px 27px 9px 0}
-  .sidefoot{margin-top:auto;font-size:11px;color:#9DBBE8;padding:12px 0 0;border-top:1px dashed rgba(255,255,255,.22);line-height:1.9;text-align:center}
+  .side-url{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 0;min-width:0}
+  .side-url a{
+    display:block;max-width:100%;text-align:center;font-size:10px;line-height:1.6;color:#BFD7F5;
+    text-decoration:none;letter-spacing:0;overflow-wrap:anywhere;
+    padding:8px 8px;border-radius:9px;border:1px dashed rgba(255,255,255,.20);
+    background:rgba(255,255,255,.05);transition:.2s;
+  }
+  .side-url a:hover{color:#fff;border-color:rgba(242,152,28,.75);background:rgba(255,255,255,.10)}
+  .sidefoot{margin-top:0;font-size:11px;color:#9DBBE8;padding:12px 0 0;border-top:1px dashed rgba(255,255,255,.22);line-height:1.9;text-align:center}
 
   .main{flex:1;min-width:0}
 
@@ -304,6 +312,10 @@
       <a class="navbtn" href="#toc">05 工具箱</a>
       <a class="navbtn" href="#toc">06 关于我</a>
     </nav>
+
+    <div class="side-url">
+      <a href="https://yuanye-z.github.io/yuanye-kk/" target="_blank" rel="noopener">yuanye-z.github.io/yuanye-kk</a>
+    </div>
 
     <div class="sidefoot">
       供内部阅 感谢关注
