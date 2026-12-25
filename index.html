@@ -89,20 +89,19 @@
   }
   .hero-in{position:relative;z-index:1;max-width:1060px;margin:0 auto;display:flex;gap:34px;align-items:flex-start;justify-content:space-between}
   .hero-text{min-width:0;flex:1 1 auto}
-  .works{flex:0 0 320px;max-width:320px}
+  .works{flex:0 0 300px;max-width:300px;margin-left:-86px}
   .works-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
   .works-head .wt{font-size:12px;font-weight:700;letter-spacing:.2em;color:#FFC061}
   .works-head .wc{font-size:11px;color:#A9C6F0;letter-spacing:.08em}
-  .works-list{position:relative;overflow:hidden;height:368px}
-  .works-list::before,.works-list::after{content:"";position:absolute;left:0;right:0;height:26px;z-index:3;pointer-events:none}
-  .works-list::before{top:0;background:linear-gradient(180deg,#2F5FA6 0%,rgba(47,95,166,0) 100%)}
-  .works-list::after{bottom:0;background:linear-gradient(0deg,#2C5AA0 0%,rgba(44,90,160,0) 100%)}
-  .wtrack{display:flex;flex-direction:column;gap:8px;animation:wScrollV 30s linear infinite}
+  .works-list{position:relative;overflow:hidden;padding:4px 0}
+  .works-list::before,.works-list::after{content:"";position:absolute;top:0;bottom:0;width:14px;z-index:3;pointer-events:none}
+  .works-list::before{left:0;background:linear-gradient(90deg,#2F5FA6 0%,rgba(47,95,166,0) 100%)}
+  .works-list::after{right:0;background:linear-gradient(270deg,#2F5FA6 0%,rgba(47,95,166,0) 100%)}
+  .wtrack{display:flex;gap:8px;width:max-content;animation:wScrollH 26s linear infinite}
   .works-list:hover .wtrack{animation-play-state:paused}
-  @keyframes wScrollV{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-  .wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @keyframes wScrollH{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   .work{
-    position:relative;border-radius:10px;overflow:hidden;
+    position:relative;flex:0 0 94px;width:94px;border-radius:10px;overflow:hidden;
     border:1px solid rgba(255,255,255,.22);
     box-shadow:0 8px 18px rgba(10,26,54,.35);cursor:pointer;background:#1B3A6B;
     transition:transform .25s,box-shadow .25s,border-color .25s;
@@ -253,8 +252,7 @@
     .sidefoot{display:none}
     .hero{padding:36px 18px 80px}
     .hero-in{flex-direction:column;gap:24px}
-    .works{flex:none;max-width:none;width:100%}
-    .works-list{height:300px}
+    .works{flex:none;max-width:none;width:100%;margin-left:0}
   }
   @media (max-width:700px){
     .kpis{grid-template-columns:1fr;margin-top:-46px}
@@ -471,13 +469,8 @@ const mkWork = w => {
   return el;
 };
 const wbox = document.getElementById("wtrack");
-/* 一排 3 个，整组双份上下循环，滚到一半无缝接回 */
-[WORKS, WORKS].forEach(group=>{
-  const g = document.createElement("div");
-  g.className = "wgrid";
-  group.forEach(w=>g.appendChild(mkWork(w)));
-  wbox.appendChild(g);
-});
+/* 一排 3 个，横向自右向左循环，双份无缝接回 */
+[...WORKS, ...WORKS].forEach(w=>wbox.appendChild(mkWork(w)));
 const wlink = document.getElementById("works-link");
 if(HOME_URL){ wlink.href = HOME_URL; } else { wlink.parentElement.style.display = "none"; }
 
