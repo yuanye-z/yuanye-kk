@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原野朝 · 目录</title>
+<meta name="description" content="原野朝知识库 · 目录索引">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<style>
+  :root{
+    --paper:#F7F2E8;
+    --paper-2:#EFE8DA;
+    --ink:#241F1A;
+    --ink-2:#5A5247;
+    --ink-3:#8C8477;
+    --line:#D8CFBF;
+    --blue:#3A6FBF;
+    --gold:#B8873B;
+    --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:
+      radial-gradient(1200px 600px at 12% -10%, #FBF7EE 0%, rgba(251,247,238,0) 60%),
+      radial-gradient(900px 500px at 100% 0%, #F1E9D9 0%, rgba(241,233,217,0) 55%),
+      var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.7;
+    min-height:100vh;
+    padding:0 24px 80px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+
+  /* 顶部 */
+  header{padding:72px 0 40px;position:relative}
+  .brand{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .seal{
+    width:44px;height:44px;border-radius:12px;flex:0 0 44px;
+    background:linear-gradient(160deg,#4A7FCB,#2F5CA6);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 18px rgba(47,92,166,.28);
+  }
+  .seal svg{width:24px;height:24px}
+  .brand-txt .name{font-family:var(--serif);font-size:19px;letter-spacing:.14em;font-weight:600}
+  .brand-txt .sub{font-size:12px;color:var(--ink-3);letter-spacing:.22em;margin-top:2px}
+
+  h1{
+    font-family:var(--serif);
+    font-size:clamp(30px,5.4vw,46px);
+    font-weight:700;
+    letter-spacing:.06em;
+    line-height:1.25;
+    margin-bottom:16px;
+  }
+  h1 .accent{color:var(--blue)}
+  .lede{
+    color:var(--ink-2);
+    font-size:15px;
+    max-width:46em;
+    letter-spacing:.02em;
+  }
+  .lede b{color:var(--ink);font-weight:600}
+  .rule{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin:34px 0 0}
+
+  /* 徽记行 */
+  .marks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:12px;color:var(--ink-3);letter-spacing:.12em}
+  .marks span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block}
+
+  /* 目录区 */
+  main{padding-top:44px}
+  .section-label{
+    display:flex;align-items:baseline;gap:14px;
+    font-size:12px;letter-spacing:.24em;color:var(--ink-3);
+    text-transform:uppercase;margin-bottom:22px;
+  }
+  .section-label::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .tree{display:flex;flex-direction:column;gap:14px}
+  .node{
+    background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.5));
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:0;
+    overflow:hidden;
+    transition:border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+  }
+  .node:hover{border-color:#C6BBA8;box-shadow:0 10px 30px rgba(60,50,35,.07);transform:translateY(-1px)}
+
+  .node-head{
+    display:flex;align-items:center;gap:14px;
+    padding:18px 22px;
+    cursor:default;
+  }
+  .idx{
+    font-family:var(--serif);font-size:13px;font-weight:700;letter-spacing:.04em;
+    color:var(--blue);flex:0 0 30px;
+  }
+  .node-title{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.04em}
+  .node-count{
+    margin-left:auto;font-size:12px;color:var(--ink-3);letter-spacing:.08em;white-space:nowrap;
+  }
+  .node-note{
+    padding:0 22px 16px 66px;
+    font-size:13px;color:var(--ink-2);
+    margin-top:-6px;
+  }
+  .node-note em{font-style:normal;color:var(--ink-3)}
+
+  /* 展开的文件名清单 */
+  .files{
+    border-top:1px dashed var(--line);
+    background:rgba(255,255,255,.35);
+    padding:14px 22px 18px 66px;
+  }
+  .files ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .files li{
+    font-size:13.5px;color:var(--ink-2);
+    letter-spacing:.01em;
+    display:flex;align-items:baseline;gap:10px;
+  }
+  .files li::before{
+    content:"";width:6px;height:6px;border-radius:1px;
+    background:var(--line);flex:0 0 6px;transform:translateY(-2px);
+  }
+  .files li span{color:var(--ink-3);font-size:12px;margin-left:auto;white-space:nowrap}
+
+  /* 底部说明 */
+  footer{margin-top:56px;padding-top:26px;border-top:1px solid var(--line);}
+  .foot-note{
+    font-size:12.5px;color:var(--ink-3);letter-spacing:.04em;line-height:2;
+  }
+  .foot-note b{color:var(--ink-2);font-weight:600}
+  .sign{
+    margin-top:22px;font-family:var(--serif);font-size:13px;color:var(--ink-3);
+    letter-spacing:.18em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#FAF5E5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6.5c2.6-1.4 5.4-1.4 8 0v12c-2.6-1.4-5.4-1.4-8 0z"/>
+          <path d="M20 6.5c-2.6-1.4-5.4-1.4-8 0v12c2.6-1.4 5.4-1.4 8 0z"/>
+        </svg>
+      </div>
+      <div class="brand-txt">
+        <div class="name">原野朝</div>
+        <div class="sub">YUANYE · DIRECTORY</div>
+      </div>
+    </div>
+
+    <h1>只列<span class="accent">目录</span>，<br>不示内容。</h1>
+    <p class="lede">
+      这里是<b>原野朝知识库</b>的公开目录页。它只呈现结构与文件名——<b>规则、宪法、文案、音频、图片、视频</b>一律不展示、不提供打开与下载。所有内容仅限原野与沃克邦迪可看。
+    </p>
+    <div class="marks">
+      <span><i class="dot"></i>七库结构</span>
+      <span><i class="dot"></i>只读目录</span>
+      <span><i class="dot"></i>内容不公开</span>
+    </div>
+    <div class="rule"></div>
+  </header>
+
+  <main>
+    <div class="section-label">Directory</div>
+    <div class="tree" id="tree"></div>
+  </main>
+
+  <footer>
+    <p class="foot-note">
+      本页为纯静态目录索引：<b>不含任何正文、规则条文、音频、图片或视频</b>，亦不提供文件链接与下载入口。页面上可见的只有库名与文件名。
+    </p>
+    <p class="sign">原野朝 · 目录</p>
+  </footer>
+</div>
+
+<script>
+const TREE = [
+  { idx:"00", name:"灵感库", note:"随手记入口，未分类想法待流转", files:[] },
+  { idx:"01", name:"项目库", note:"进行中的项目，做完即移归档", files:["第18天6条_口播文案_单人版.md","第18天6条_发布文案_一键复制版.md","第18天6条_归档_20261225.md","第18天6条_云端制作指令_20261225.txt","第18天6条封面（6 张）"] },
+  { idx:"02", name:"领域库", note:"长期经营方向，持续养", files:["00_电脑端宪法.md","00_规则细则与索引.md","00_宪法联动日志.md","00_电脑端原野朝短视频项目宪法.md","文案技法库.md","爆款拆解卡（多张）"] },
+  { idx:"03", name:"资源库", note:"收藏资料素材，原料仓", files:["音频存档（2 首配乐）","金句与素材（多份）"] },
+  { idx:"04", name:"归档库", note:"已完成或停用，只进不出", files:["历史作废稿与复盘（多份）"] },
+  { idx:"05", name:"工具箱", note:"可复用模板工具，拿来就用", files:["自动化运转制度_20261225.md","爆款拆解SOP_20261224.md","原野朝工作台使用说明_20261224.md","GitHub小白说明_微信版_20261225.txt"] },
+  { idx:"06", name:"关于我", note:"个人档案目标偏好，长期更新", files:["助手协作偏好.md","个人档案与偏好（多份）"] }
+];
+
+const tree = document.getElementById("tree");
+TREE.forEach(n=>{
+  const el = document.createElement("div");
+  el.className = "node";
+  el.innerHTML = `
+    <div class="node-head">
+      <span class="idx">${n.idx}</span>
+      <span class="node-title">${n.name}</span>
+      <span class="node-count">${n.files.length} 项</span>
+    </div>
+    <div class="node-note"><em>${n.note}</em></div>
+    ${n.files.length ? `<div class="files"><ul>${n.files.map(f=>`<li>${f}</li>`).join("")}</ul></div>` : ""}
+  `;
+  tree.appendChild(el);
+});
+</script>
+</body>
+</html>
