@@ -148,8 +148,8 @@
   }
   .today-item{display:flex;align-items:baseline;gap:10px;font-size:13px;color:#EAF2FE;line-height:1.6}
   .today-item .src{
-    flex:0 0 auto;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--blue-dark);
-    background:linear-gradient(160deg,#FFC061,#F2981C);border-radius:5px;padding:1px 7px;
+    flex:0 0 auto;width:4.6em;text-align:center;font-size:10.5px;font-weight:700;letter-spacing:.06em;
+    color:var(--blue-dark);background:linear-gradient(160deg,#FFC061,#F2981C);border-radius:5px;padding:1px 0;
   }
   .today-item .tx{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .today-note{margin-top:8px;font-size:11px;color:#A9C6F0;letter-spacing:.06em}
@@ -434,9 +434,11 @@ const TODAY = { date:"2026-12-25", items:[
   ["主流媒体","人民日报评「心疼打工人」"],
   ["主流媒体","AI「明星恋人」玩梗还是越界"],
   ["主流媒体","Anthropic 警告：把思考交给机器，长期可能削弱独立思考"],
-  ["抖音","你连称为我对手的资格都没有"],
+  ["主流媒体","今晚 24 时油价下调（年内第 8 次下降）"],
+  ["小红书","年度关键词：手搓"],
+  ["小红书","citysit 城市漫坐"],
   ["公众号","人民日报夜读：别错过生活中「想做一件事」的瞬间"],
-  ["主流媒体","今晚 24 时油价下调（年内第 8 次下降）"]
+  ["抖音","你连称为我对手的资格都没有"]
 ]};
 const td = document.getElementById("today-date");
 if(td) td.textContent = TODAY.date + " · 每日更新";
