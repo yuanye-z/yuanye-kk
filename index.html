@@ -93,19 +93,16 @@
   .works-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
   .works-head .wt{font-size:12px;font-weight:700;letter-spacing:.2em;color:#FFC061}
   .works-head .wc{font-size:11px;color:#A9C6F0;letter-spacing:.08em}
-  .works-list{display:flex;flex-direction:column;gap:8px}
-  .wrow{overflow:hidden;position:relative}
-  .wrow::before,.wrow::after{content:"";position:absolute;top:0;bottom:0;width:16px;z-index:3;pointer-events:none}
-  .wrow::before{left:0;background:linear-gradient(90deg,#2F5FA6 0%,rgba(47,95,166,0) 100%)}
-  .wrow::after{right:0;background:linear-gradient(270deg,#2F5FA6 0%,rgba(47,95,166,0) 100%)}
-  .wtrack{display:flex;gap:8px;width:max-content}
-  .wtrack.ltr{animation:wScrollL 26s linear infinite}
-  .wtrack.rtl{animation:wScrollR 26s linear infinite}
-  .wrow:hover .wtrack{animation-play-state:paused}
-  @keyframes wScrollL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  @keyframes wScrollR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+  .works-list{position:relative;overflow:hidden;height:368px}
+  .works-list::before,.works-list::after{content:"";position:absolute;left:0;right:0;height:26px;z-index:3;pointer-events:none}
+  .works-list::before{top:0;background:linear-gradient(180deg,#2F5FA6 0%,rgba(47,95,166,0) 100%)}
+  .works-list::after{bottom:0;background:linear-gradient(0deg,#2C5AA0 0%,rgba(44,90,160,0) 100%)}
+  .wtrack{display:flex;flex-direction:column;gap:8px;animation:wScrollV 30s linear infinite}
+  .works-list:hover .wtrack{animation-play-state:paused}
+  @keyframes wScrollV{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+  .wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .work{
-    position:relative;flex:0 0 138px;width:138px;border-radius:10px;overflow:hidden;
+    position:relative;border-radius:10px;overflow:hidden;
     border:1px solid rgba(255,255,255,.22);
     box-shadow:0 8px 18px rgba(10,26,54,.35);cursor:pointer;background:#1B3A6B;
     transition:transform .25s,box-shadow .25s,border-color .25s;
@@ -254,7 +251,7 @@
     .hero{padding:36px 18px 80px}
     .hero-in{flex-direction:column;gap:24px}
     .works{flex:none;max-width:none;width:100%}
-    .work{flex-basis:112px;width:112px}
+    .works-list{height:300px}
   }
   @media (max-width:700px){
     .kpis{grid-template-columns:1fr;margin-top:-46px}
@@ -341,8 +338,7 @@
             <span class="wc">点击看视频号</span>
           </div>
           <div class="works-list">
-            <div class="wrow"><div class="wtrack ltr" id="wrow1"></div></div>
-            <div class="wrow"><div class="wtrack rtl" id="wrow2"></div></div>
+            <div class="wtrack" id="wtrack"></div>
           </div>
           <div class="works-more">
             <span>更多作品</span>
@@ -467,10 +463,13 @@ const mkWork = w => {
     <span class="cap">${w.t}</span>`;
   return el;
 };
-[["wrow1", WORKS.slice(0,3)], ["wrow2", WORKS.slice(3,6)]].forEach(([id,group])=>{
-  const box = document.getElementById(id);
-  /* 每组 3 张、双份循环，滚动到一半无缝接回 */
-  [...group, ...group].forEach(w=>box.appendChild(mkWork(w)));
+const wbox = document.getElementById("wtrack");
+/* 一排 3 个，整组双份上下循环，滚到一半无缝接回 */
+[WORKS, WORKS].forEach(group=>{
+  const g = document.createElement("div");
+  g.className = "wgrid";
+  group.forEach(w=>g.appendChild(mkWork(w)));
+  wbox.appendChild(g);
 });
 const wlink = document.getElementById("works-link");
 if(HOME_URL){ wlink.href = HOME_URL; } else { wlink.parentElement.style.display = "none"; }
