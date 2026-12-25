@@ -93,13 +93,24 @@
   .works-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
   .works-head .wt{font-size:12px;font-weight:700;letter-spacing:.2em;color:#FFC061}
   .works-head .wc{font-size:11px;color:#A9C6F0;letter-spacing:.08em}
-  .works-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .works-list{display:flex;flex-direction:column;gap:8px}
+  .wrow{overflow:hidden;position:relative}
+  .wrow::before,.wrow::after{content:"";position:absolute;top:0;bottom:0;width:16px;z-index:3;pointer-events:none}
+  .wrow::before{left:0;background:linear-gradient(90deg,#2F5FA6 0%,rgba(47,95,166,0) 100%)}
+  .wrow::after{right:0;background:linear-gradient(270deg,#2F5FA6 0%,rgba(47,95,166,0) 100%)}
+  .wtrack{display:flex;gap:8px;width:max-content}
+  .wtrack.ltr{animation:wScrollL 26s linear infinite}
+  .wtrack.rtl{animation:wScrollR 26s linear infinite}
+  .wrow:hover .wtrack{animation-play-state:paused}
+  @keyframes wScrollL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @keyframes wScrollR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
   .work{
-    position:relative;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.22);
-    box-shadow:0 10px 22px rgba(10,26,54,.35);cursor:pointer;background:#1B3A6B;
+    position:relative;flex:0 0 138px;width:138px;border-radius:10px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.22);
+    box-shadow:0 8px 18px rgba(10,26,54,.35);cursor:pointer;background:#1B3A6B;
     transition:transform .25s,box-shadow .25s,border-color .25s;
   }
-  .work:hover{transform:translateY(-3px);border-color:rgba(242,152,28,.8);box-shadow:0 16px 30px rgba(10,26,54,.45)}
+  .work:hover{transform:translateY(-3px);border-color:rgba(242,152,28,.8);box-shadow:0 14px 26px rgba(10,26,54,.45)}
   .work img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
   .work .play{
     position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
@@ -243,10 +254,9 @@
     .hero{padding:36px 18px 80px}
     .hero-in{flex-direction:column;gap:24px}
     .works{flex:none;max-width:none;width:100%}
-    .works-list{grid-template-columns:repeat(6,1fr);gap:8px}
+    .work{flex-basis:112px;width:112px}
   }
   @media (max-width:700px){
-    .works-list{grid-template-columns:repeat(3,1fr)}
     .kpis{grid-template-columns:1fr;margin-top:-46px}
     .kpi{padding:14px 18px 16px}
     .kpi .nm{font-size:32px}
@@ -330,7 +340,10 @@
             <span class="wt">代表作品</span>
             <span class="wc">点击看视频号</span>
           </div>
-          <div class="works-list" id="works-list"></div>
+          <div class="works-list">
+            <div class="wrow"><div class="wtrack ltr" id="wrow1"></div></div>
+            <div class="wrow"><div class="wtrack rtl" id="wrow2"></div></div>
+          </div>
           <div class="works-more">
             <span>更多作品</span>
             <a id="works-link" href="#" target="_blank" rel="noopener">去视频号主页 →</a>
@@ -443,8 +456,7 @@ const WORKS = [
   { t:"攒了一辈子",   img:"covers/18-06.png", href:"" }
 ];
 const HOME_URL = "";
-const wl = document.getElementById("works-list");
-WORKS.forEach(w=>{
+const mkWork = w => {
   const link = w.href || HOME_URL;
   const el = document.createElement(link ? "a" : "div");
   el.className = "work";
@@ -453,7 +465,12 @@ WORKS.forEach(w=>{
     <img src="${w.img}" alt="${w.t}" loading="lazy">
     <span class="play"><svg viewBox="0 0 24 24" fill="#1B3A6B"><path d="M8 5v14l11-7z"/></svg></span>
     <span class="cap">${w.t}</span>`;
-  wl.appendChild(el);
+  return el;
+};
+[["wrow1", WORKS.slice(0,3)], ["wrow2", WORKS.slice(3,6)]].forEach(([id,group])=>{
+  const box = document.getElementById(id);
+  /* 每组 3 张、双份循环，滚动到一半无缝接回 */
+  [...group, ...group].forEach(w=>box.appendChild(mkWork(w)));
 });
 const wlink = document.getElementById("works-link");
 if(HOME_URL){ wlink.href = HOME_URL; } else { wlink.parentElement.style.display = "none"; }
