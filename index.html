@@ -87,7 +87,64 @@
     mask-image:radial-gradient(92% 82% at 50% 0%,#000,transparent);
     -webkit-mask-image:radial-gradient(92% 82% at 50% 0%,#000,transparent);
   }
-  .hero-in{position:relative;z-index:1;max-width:1060px;margin:0 auto}
+  .hero-in{position:relative;z-index:1;max-width:1060px;margin:0 auto;display:flex;gap:34px;align-items:flex-start;justify-content:space-between}
+  .hero-text{min-width:0;flex:1 1 auto}
+  .works{flex:0 0 320px;max-width:320px}
+  .works-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .works-head .wt{font-size:12px;font-weight:700;letter-spacing:.2em;color:#FFC061}
+  .works-head .wc{font-size:11px;color:#A9C6F0;letter-spacing:.08em}
+  .works-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .work{
+    position:relative;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.22);
+    box-shadow:0 10px 22px rgba(10,26,54,.35);cursor:pointer;background:#1B3A6B;
+    transition:transform .25s,box-shadow .25s,border-color .25s;
+  }
+  .work:hover{transform:translateY(-3px);border-color:rgba(242,152,28,.8);box-shadow:0 16px 30px rgba(10,26,54,.45)}
+  .work img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+  .work .play{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:30px;height:30px;border-radius:50%;background:rgba(242,152,28,.92);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 12px rgba(0,0,0,.3);
+  }
+  .work .play svg{width:12px;height:12px;margin-left:2px}
+  .work .cap{
+    position:absolute;left:0;right:0;bottom:0;padding:16px 7px 5px;
+    font-size:10px;line-height:1.35;color:#fff;letter-spacing:.02em;
+    background:linear-gradient(180deg,transparent,rgba(12,28,58,.88));
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .works-more{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:11.5px;color:#A9C6F0;letter-spacing:.06em}
+  .works-more a{color:#FFC061;text-decoration:none;font-weight:700;border-bottom:1px solid rgba(242,152,28,.5);padding-bottom:1px}
+  .works-more a:hover{color:#fff;border-color:#fff}
+
+  /* 今日看点 · 滚动条 */
+  .today{margin-top:28px;max-width:560px}
+  .today-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+  .today-head .tt{font-size:12px;font-weight:700;letter-spacing:.22em;color:#FFC061}
+  .today-head .td{font-size:11px;color:#A9C6F0;letter-spacing:.1em}
+  .today-box{
+    position:relative;height:118px;overflow:hidden;
+    border-left:2px solid rgba(242,152,28,.85);padding-left:14px;
+  }
+  .today-box::before,.today-box::after{
+    content:"";position:absolute;left:0;right:0;height:22px;z-index:2;pointer-events:none;
+  }
+  .today-box::before{top:0;background:linear-gradient(180deg,#33639F 0%,rgba(51,99,159,0) 100%)}
+  .today-box::after{bottom:0;background:linear-gradient(0deg,#2C5AA0 0%,rgba(44,90,160,0) 100%)}
+  .today-track{display:flex;flex-direction:column;gap:8px;animation:todayScroll 26s linear infinite}
+  .today-box:hover .today-track{animation-play-state:paused}
+  @keyframes todayScroll{
+    0%{transform:translateY(0)}
+    100%{transform:translateY(-50%)}
+  }
+  .today-item{display:flex;align-items:baseline;gap:10px;font-size:13px;color:#EAF2FE;line-height:1.6}
+  .today-item .src{
+    flex:0 0 auto;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--blue-dark);
+    background:linear-gradient(160deg,#FFC061,#F2981C);border-radius:5px;padding:1px 7px;
+  }
+  .today-item .tx{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .today-note{margin-top:8px;font-size:11px;color:#A9C6F0;letter-spacing:.06em}
   .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.3em;color:#FFC061;margin-bottom:18px}
   .kicker i{width:26px;height:2px;background:var(--orange);display:inline-block}
   .hero h1{
@@ -186,8 +243,12 @@
     .navbtn.on::before{display:none}
     .sidefoot{display:none}
     .hero{padding:36px 18px 80px}
+    .hero-in{flex-direction:column;gap:24px}
+    .works{flex:none;max-width:none;width:100%}
+    .works-list{grid-template-columns:repeat(6,1fr);gap:8px}
   }
   @media (max-width:700px){
+    .works-list{grid-template-columns:repeat(3,1fr)}
     .kpis{grid-template-columns:1fr;margin-top:-46px}
     .kpi{padding:14px 18px 16px}
     .kpi .nm{font-size:32px}
@@ -239,9 +300,7 @@
     </nav>
 
     <div class="sidefoot">
-      内部查阅 · 感谢关注<br>
-      所见唯库名与篇名<br>
-      所藏唯原野与沃克邦迪可阅
+      供内部阅 感谢关注
     </div>
   </aside>
 
@@ -249,12 +308,36 @@
 
     <header class="hero">
       <div class="hero-in">
-        <div class="kicker"><i></i>原野朝 · 知识库</div>
-        <h1>原野<span class="o">朝</span></h1>
-        <div><span class="lead">内部查阅，感谢关注。</span></div>
-        <div class="verse">
-          <p>原野辽阔，朝阳正好　心想的事，越想越好</p>
-          <small>清醒小记 · 正念向前</small>
+        <div class="hero-text">
+          <div class="kicker"><i></i>原野朝 · 知识库</div>
+          <h1>原野<span class="o">朝</span></h1>
+          <div><span class="lead">内部查阅，感谢关注。</span></div>
+          <div class="verse">
+            <p>原野辽阔，朝阳正好　心想的事，越想越好</p>
+            <small>清醒小记 · 正念向前</small>
+          </div>
+
+          <div class="today" id="today">
+            <div class="today-head">
+              <span class="tt">今日看点</span>
+              <span class="td" id="today-date"></span>
+            </div>
+            <div class="today-box">
+              <div class="today-track" id="today-track"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="works" id="works">
+          <div class="works-head">
+            <span class="wt">代表作品</span>
+            <span class="wc">点击看视频号</span>
+          </div>
+          <div class="works-list" id="works-list"></div>
+          <div class="works-more">
+            <span>更多作品</span>
+            <a id="works-link" href="#" target="_blank" rel="noopener">去视频号主页 →</a>
+          </div>
         </div>
       </div>
     </header>
@@ -328,6 +411,55 @@ TREE.forEach((n,i)=>{
     row.querySelector(".row-head").setAttribute("aria-expanded", row.classList.contains("on"));
   });
 });
+
+/* 今日看点：当日更新，滚动展示 */
+const TODAY = { date:"2026-12-25", items:[
+  ["人民日报","尽我所能，也敬我不能。"],
+  ["人民日报","时间在倒数，我们仍向前。"],
+  ["人民日报","昨日不可追，明日须臾期。纵有疾风起，花开终有时。"],
+  ["人民日报","你走过的每一步，都算数。"],
+  ["人民日报","教育的智慧，不在于把每一分钟填满，而在于把每一分钟用对。"],
+  ["人民日报","技术可以帮助人创造美，却不能代替人判断什么是美。"],
+  ["主流媒体","人民日报评「心疼打工人」"],
+  ["主流媒体","AI「明星恋人」玩梗还是越界"],
+  ["主流媒体","Anthropic 警告：把思考交给机器，长期可能削弱独立思考"],
+  ["抖音","你连称为我对手的资格都没有"],
+  ["公众号","人民日报夜读：别错过生活中「想做一件事」的瞬间"],
+  ["主流媒体","今晚 24 时油价下调（年内第 8 次下降）"]
+]};
+const td = document.getElementById("today-date");
+if(td) td.textContent = TODAY.date + " · 每日更新";
+const track = document.getElementById("today-track");
+if(track){
+  const row = it => `<div class="today-item"><span class="src">${it[0]}</span><span class="tx">${it[1]}</span></div>`;
+  const html = TODAY.items.map(row).join("");
+  track.innerHTML = html + html;   /* 双份，滚动到一半无缝接回 */
+}
+
+/* 已发布作品（高播放优先）：封面用第18天定版图，点击开视频号主页 */
+const WORKS = [
+  { t:"当爹的不喊累", img:"covers/18-01.png", href:"" },
+  { t:"下次是哪次",   img:"covers/18-02.png", href:"" },
+  { t:"等你有空才敢打", img:"covers/18-03.png", href:"" },
+  { t:"一个人待着",   img:"covers/18-04.png", href:"" },
+  { t:"等不来的心愿", img:"covers/18-05.png", href:"" },
+  { t:"攒了一辈子",   img:"covers/18-06.png", href:"" }
+];
+const HOME_URL = "";
+const wl = document.getElementById("works-list");
+WORKS.forEach(w=>{
+  const link = w.href || HOME_URL;
+  const el = document.createElement(link ? "a" : "div");
+  el.className = "work";
+  if(link){ el.href = link; el.target = "_blank"; el.rel = "noopener"; }
+  el.innerHTML = `
+    <img src="${w.img}" alt="${w.t}" loading="lazy">
+    <span class="play"><svg viewBox="0 0 24 24" fill="#1B3A6B"><path d="M8 5v14l11-7z"/></svg></span>
+    <span class="cap">${w.t}</span>`;
+  wl.appendChild(el);
+});
+const wlink = document.getElementById("works-link");
+if(HOME_URL){ wlink.href = HOME_URL; } else { wlink.parentElement.style.display = "none"; }
 
 const RHYTHM = [{d:"12-20",n:6},{d:"12-21",n:6},{d:"12-22",n:6},{d:"12-23",n:6},{d:"12-24",n:6},{d:"12-25",n:6}];
 const bars = document.getElementById("bars");
