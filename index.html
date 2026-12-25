@@ -158,9 +158,12 @@
     margin-bottom:18px;text-shadow:0 8px 30px rgba(12,30,60,.28);
   }
   .hero h1 .o{color:var(--orange)}
-  .lead{display:inline-block;font-size:17px;font-weight:700;letter-spacing:.16em;color:#fff;
-    padding:6px 18px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.26)}
-  .verse{margin-top:26px;padding-left:14px;border-left:2px solid rgba(242,152,28,.85)}
+  .title-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+  .title-row h1{margin-bottom:0}
+  .lead{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.14em;color:#fff;
+    padding:6px 15px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.26);
+    white-space:nowrap}
+  .verse{margin-top:64px;padding-left:14px;border-left:2px solid rgba(242,152,28,.85)}
   .verse p{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16px;font-weight:700;letter-spacing:.14em;color:#fff}
   .verse small{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12px;letter-spacing:.24em;color:#A9C6F0;margin-top:6px}
 
@@ -314,8 +317,10 @@
     <header class="hero">
       <div class="hero-in">
         <div class="hero-text">
-          <h1>原野<span class="o">朝</span></h1>
-          <div><span class="lead">知识库 · 视野窗</span></div>
+          <div class="title-row">
+            <span class="lead">知识库 · 视野窗</span>
+            <h1>原野<span class="o">朝</span></h1>
+          </div>
           <div class="verse">
             <p><span>原野辽阔</span><span>朝阳正好</span><span>心想的事</span><span>越想越好</span></p>
             <small><span>清醒随记</span><span>正念向前</span></small>
