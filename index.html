@@ -93,15 +93,16 @@
   .works-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
   .works-head .wt{font-size:12px;font-weight:700;letter-spacing:.2em;color:#FFC061}
   .works-head .wc{font-size:11px;color:#A9C6F0;letter-spacing:.08em}
-  .works-list{position:relative;overflow:hidden;padding:4px 0}
-  .works-list::before,.works-list::after{content:"";position:absolute;top:0;bottom:0;width:14px;z-index:3;pointer-events:none}
-  .works-list::before{left:0;background:linear-gradient(90deg,#2F5FA6 0%,rgba(47,95,166,0) 100%)}
-  .works-list::after{right:0;background:linear-gradient(270deg,#2F5FA6 0%,rgba(47,95,166,0) 100%)}
-  .wtrack{display:flex;gap:8px;width:max-content;animation:wScrollH 26s linear infinite}
+  .works-list{position:relative;overflow:hidden;height:368px}
+  .works-list::before,.works-list::after{content:"";position:absolute;left:0;right:0;height:26px;z-index:3;pointer-events:none}
+  .works-list::before{top:0;background:linear-gradient(180deg,#2F5FA6 0%,rgba(47,95,166,0) 100%)}
+  .works-list::after{bottom:0;background:linear-gradient(0deg,#2C5AA0 0%,rgba(44,90,160,0) 100%)}
+  .wtrack{display:flex;flex-direction:column;gap:8px;animation:wScrollV 30s linear infinite}
   .works-list:hover .wtrack{animation-play-state:paused}
-  @keyframes wScrollH{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @keyframes wScrollV{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+  .wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .work{
-    position:relative;flex:0 0 94px;width:94px;border-radius:10px;overflow:hidden;
+    position:relative;border-radius:10px;overflow:hidden;
     border:1px solid rgba(255,255,255,.22);
     box-shadow:0 8px 18px rgba(10,26,54,.35);cursor:pointer;background:#1B3A6B;
     transition:transform .25s,box-shadow .25s,border-color .25s;
@@ -153,14 +154,14 @@
   .today-item .tx{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .today-note{margin-top:8px;font-size:11px;color:#A9C6F0;letter-spacing:.06em}
   .hero h1{
-    font-size:clamp(40px,5.4vw,64px);font-weight:800;letter-spacing:.08em;line-height:1.1;
+    font-size:clamp(34px,4.4vw,52px);font-weight:800;letter-spacing:.08em;line-height:1.1;
     margin-bottom:18px;text-shadow:0 8px 30px rgba(12,30,60,.28);
   }
   .hero h1 .o{color:var(--orange)}
   .title-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:6px}
   .title-row h1{margin-bottom:0}
-  .lead{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.14em;color:#fff;
-    padding:6px 15px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.26);
+  .lead{display:inline-block;font-size:15px;font-weight:700;letter-spacing:.14em;color:#fff;
+    padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.26);
     white-space:nowrap}
   .verse{margin-top:64px;padding-left:14px;border-left:2px solid rgba(242,152,28,.85)}
   .verse p{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16px;font-weight:700;letter-spacing:.14em;color:#fff}
@@ -316,8 +317,8 @@
       <div class="hero-in">
         <div class="hero-text">
           <div class="title-row">
-            <span class="lead">知识库 · 视野窗</span>
             <h1>原野<span class="o">朝</span></h1>
+            <span class="lead">知识库 · 视野窗</span>
           </div>
           <div class="verse">
             <p><span>原野辽阔</span><span>朝阳正好</span><span>心想的事</span><span>越想越好</span></p>
@@ -469,8 +470,13 @@ const mkWork = w => {
   return el;
 };
 const wbox = document.getElementById("wtrack");
-/* 一排 3 个，横向自右向左循环，双份无缝接回 */
-[...WORKS, ...WORKS].forEach(w=>wbox.appendChild(mkWork(w)));
+/* 一排 3 个，整组双份上下循环，滚到一半无缝接回 */
+[WORKS, WORKS].forEach(group=>{
+  const g = document.createElement("div");
+  g.className = "wgrid";
+  group.forEach(w=>g.appendChild(mkWork(w)));
+  wbox.appendChild(g);
+});
 const wlink = document.getElementById("works-link");
 if(HOME_URL){ wlink.href = HOME_URL; } else { wlink.parentElement.style.display = "none"; }
 
