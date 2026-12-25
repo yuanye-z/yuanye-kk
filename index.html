@@ -3,34 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>原野朝 · 目录</title>
-<meta name="description" content="原野朝知识库 · 目录索引">
+<title>原野朝 · 知识库目录</title>
+<meta name="description" content="原野朝知识库 · 目录">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <style>
   :root{
     /* 两色取自第18天定版封面 */
     --blue:#3A6FBF;
-    --blue-deep:#27508F;
+    --blue-deep:#2C5AA0;
     --blue-dark:#1B3A6B;
     --blue-ink:#16305A;
-    --blue-soft:#EAF1FB;
+    --blue-soft:#EEF4FC;
     --orange:#F2981C;
-    --orange-deep:#D97C05;
-    --orange-soft:#FFF1DC;
+    --orange-deep:#C87400;
+    --orange-soft:#FFF3E0;
     --white:#FFFFFF;
-    --paper:#F4F7FC;
+    --paper:#F5F8FC;
     --line:#DCE5F2;
-    --muted:#6B7E99;
-    --shadow:0 2px 4px rgba(22,48,90,.04),0 10px 26px rgba(22,48,90,.07);
+    --muted:#6C7F9A;
+    --shadow:0 1px 3px rgba(22,48,90,.05),0 12px 28px rgba(22,48,90,.07);
     --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC","Heiti SC",system-ui,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   body{
     font-family:var(--sans);color:var(--blue-ink);background:var(--paper);
-    line-height:1.7;font-size:15px;-webkit-font-smoothing:antialiased;
+    line-height:1.75;font-size:15px;-webkit-font-smoothing:antialiased;
   }
-  a{color:inherit}
+  a{color:inherit;text-decoration:none}
 
   /* ============ 骨架：左目录 + 右主区（界面版工作台同款） ============ */
   .wrap{display:flex;min-height:100vh;align-items:flex-start}
@@ -38,7 +38,7 @@
   .side{
     position:sticky;top:0;height:100vh;width:228px;flex:0 0 228px;
     background:linear-gradient(180deg,#2C5AA0 0%,#1B3A6B 100%);
-    color:#fff;padding:22px 14px 16px;display:flex;flex-direction:column;gap:16px;
+    color:#fff;padding:24px 14px 18px;display:flex;flex-direction:column;gap:18px;
     overflow-y:auto;
   }
   .brand{display:flex;gap:11px;align-items:center;padding:0 6px}
@@ -49,134 +49,133 @@
     box-shadow:0 6px 16px rgba(242,152,28,.38);
   }
   .logo svg{width:21px;height:21px}
-  .brand h1{font-size:17px;font-weight:800;letter-spacing:.14em;line-height:1.2}
+  .brand h1{font-size:17px;font-weight:800;letter-spacing:.16em;line-height:1.2}
   .brand span{display:block;font-size:9.5px;letter-spacing:.24em;color:#A9C6F0;margin-top:2px}
 
-  .navgroup>p{font-size:11px;letter-spacing:.2em;color:#9DBBE8;margin:0 0 6px 8px}
+  .navgroup>p{font-size:11px;letter-spacing:.22em;color:#9DBBE8;margin:0 0 6px 9px}
   .navbtn{
     display:flex;align-items:center;gap:9px;width:100%;text-align:left;cursor:pointer;
     border:0;background:transparent;border-radius:10px;padding:9px 10px;
     font-size:13.5px;font-weight:600;color:#CFE0F8;font-family:var(--sans);
-    text-decoration:none;margin-bottom:2px;position:relative;transition:background .18s,color .18s;
+    margin-bottom:2px;position:relative;transition:background .18s,color .18s;
   }
   .navbtn:hover{background:rgba(255,255,255,.10);color:#fff}
   .navbtn.on{background:rgba(255,255,255,.14);color:#fff}
   .navbtn.on::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--orange)}
   .navbtn .ico{width:16px;height:16px;flex:0 0 16px;opacity:.9}
-  .navbtn .badge{margin-left:auto;font-size:11px;font-weight:800;color:var(--blue-dark);background:linear-gradient(160deg,#FFC061,#F2981C);border-radius:999px;padding:1px 7px}
-  .sidefoot{margin-top:auto;font-size:11px;color:#9DBBE8;padding:10px 8px 0;border-top:1px dashed rgba(255,255,255,.22);line-height:1.85}
+  .sidefoot{margin-top:auto;font-size:11px;color:#9DBBE8;padding:12px 9px 0;border-top:1px dashed rgba(255,255,255,.22);line-height:1.9}
 
   .main{flex:1;min-width:0}
 
-  /* ============ 首屏：深蓝横幅 ============ */
+  /* ============ 首屏 ============ */
   .hero{
     position:relative;overflow:hidden;color:#fff;
-    background:linear-gradient(135deg,#3A6FBF 0%,#2C5AA0 52%,#1B3A6B 100%);
-    padding:52px clamp(18px,3.4vw,48px) 96px;
+    background:linear-gradient(135deg,#3A6FBF 0%,#2C5AA0 55%,#1B3A6B 100%);
+    padding:56px clamp(18px,3.4vw,48px) 100px;
   }
   .hero::before{
     content:"";position:absolute;inset:0;pointer-events:none;
     background:
-      radial-gradient(680px 420px at 88% -20%, rgba(242,152,28,.34), transparent 62%),
-      radial-gradient(620px 420px at 4% 10%, rgba(120,175,255,.30), transparent 60%);
+      radial-gradient(700px 440px at 90% -22%, rgba(242,152,28,.32), transparent 62%),
+      radial-gradient(600px 420px at 0% 12%, rgba(120,175,255,.28), transparent 60%);
   }
   .hero::after{
     content:"";position:absolute;inset:0;pointer-events:none;
     background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
                      linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
-    background-size:52px 52px;
-    mask-image:radial-gradient(90% 80% at 50% 0%,#000,transparent);
-    -webkit-mask-image:radial-gradient(90% 80% at 50% 0%,#000,transparent);
+    background-size:54px 54px;
+    mask-image:radial-gradient(92% 82% at 50% 0%,#000,transparent);
+    -webkit-mask-image:radial-gradient(92% 82% at 50% 0%,#000,transparent);
   }
-  .hero-in{position:relative;z-index:1;max-width:1040px;margin:0 auto}
-  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.26em;color:#FFC061;margin-bottom:16px}
-  .eyebrow i{width:24px;height:2px;background:var(--orange);display:inline-block}
+  .hero-in{position:relative;z-index:1;max-width:1060px;margin:0 auto}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.3em;color:#FFC061;margin-bottom:18px}
+  .kicker i{width:26px;height:2px;background:var(--orange);display:inline-block}
   .hero h1{
-    font-size:clamp(40px,5.6vw,68px);font-weight:800;letter-spacing:.06em;line-height:1.08;
-    margin-bottom:14px;text-shadow:0 8px 30px rgba(12,30,60,.30);
+    font-size:clamp(40px,5.4vw,64px);font-weight:800;letter-spacing:.08em;line-height:1.1;
+    margin-bottom:18px;text-shadow:0 8px 30px rgba(12,30,60,.28);
   }
   .hero h1 .o{color:var(--orange)}
-  .lead{
-    display:inline-block;font-size:18px;font-weight:700;letter-spacing:.14em;color:#fff;
-    padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.14);
-    border:1px solid rgba(255,255,255,.28);
-  }
-  .motto{margin-top:20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px}
-  .motto .m1{font-size:16px;font-weight:700;letter-spacing:.1em;color:#fff}
-  .motto .m2{font-size:12px;letter-spacing:.2em;color:#A9C6F0}
-  .marks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:12px;letter-spacing:.14em;color:#C7DBF7}
-  .marks span{display:inline-flex;align-items:center;gap:8px}
-  .dot{width:6px;height:6px;border-radius:50%;background:var(--orange);display:inline-block}
+  .lead{display:inline-block;font-size:17px;font-weight:700;letter-spacing:.16em;color:#fff;
+    padding:6px 18px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.26)}
+  .verse{margin-top:26px;padding-left:14px;border-left:2px solid rgba(242,152,28,.85)}
+  .verse p{font-size:16px;font-weight:700;letter-spacing:.14em;color:#fff}
+  .verse small{display:block;font-size:12px;letter-spacing:.24em;color:#A9C6F0;margin-top:4px}
 
   /* ============ 内容区 ============ */
-  .content{max-width:1040px;margin:0 auto;padding:0 clamp(18px,3.4vw,48px) 60px}
+  .content{max-width:1060px;margin:0 auto;padding:0 clamp(18px,3.4vw,48px) 64px}
 
-  /* KPI 卡：上浮压住横幅下沿 */
-  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-52px;position:relative;z-index:2}
+  /* 三数：上浮压住横幅下沿 */
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-54px;position:relative;z-index:2}
   .kpi{
-    background:#fff;border-radius:16px;padding:16px 22px 18px;position:relative;
+    background:#fff;border-radius:16px;padding:16px 24px 18px;position:relative;
     border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;
     transition:transform .25s,box-shadow .25s;
   }
   .kpi:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(22,48,90,.13)}
-  .kpi::after{content:"";position:absolute;left:22px;bottom:0;width:30px;height:4px;background:var(--orange);border-radius:4px 4px 0 0}
-  .kpi .lb{font-size:12px;letter-spacing:.16em;color:var(--muted);font-weight:600}
-  .kpi .nm{font-size:38px;font-weight:800;line-height:1.18;color:var(--blue);font-variant-numeric:tabular-nums}
+  .kpi::after{content:"";position:absolute;left:24px;bottom:0;width:30px;height:4px;background:var(--orange);border-radius:4px 4px 0 0}
+  .kpi .lb{font-size:12px;letter-spacing:.2em;color:var(--muted);font-weight:600}
+  .kpi .nm{font-size:38px;font-weight:800;line-height:1.2;color:var(--blue);font-variant-numeric:tabular-nums}
   .kpi .nm.acc{color:var(--orange-deep)}
 
-  /* 分区标题 */
-  .sec-head{display:flex;align-items:center;gap:14px;margin:52px 0 20px}
-  .sec-head .t{font-size:13px;font-weight:800;letter-spacing:.24em;color:var(--blue);text-transform:uppercase}
-  .sec-head .c{font-size:12px;color:var(--muted);letter-spacing:.08em}
-  .sec-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  /* 分区题头 */
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin:56px 0 18px}
+  .sec-head .t{font-size:20px;font-weight:800;letter-spacing:.22em;color:var(--blue-ink)}
+  .sec-head .c{font-size:12.5px;color:var(--muted);letter-spacing:.06em}
+  .sec-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);transform:translateY(-4px)}
 
-  /* 七库卡片 */
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-  .node{
-    background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;
-    box-shadow:var(--shadow);position:relative;overflow:hidden;
-    transition:transform .25s,box-shadow .25s,border-color .25s;
+  /* 目录：书页式行表 */
+  .toc{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+  .row{border-top:1px dashed var(--line)}
+  .row:first-child{border-top:0}
+  .row-head{
+    display:flex;align-items:center;gap:18px;width:100%;text-align:left;cursor:pointer;
+    background:transparent;border:0;font-family:var(--sans);padding:20px 24px;
+    transition:background .18s;
   }
-  .node::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--orange),#FFC061);opacity:0;transition:opacity .25s}
-  .node:hover{transform:translateY(-3px);border-color:#C6D8F0;box-shadow:0 18px 36px rgba(22,48,90,.12)}
-  .node:hover::before{opacity:1}
-  .node-top{display:flex;align-items:center;gap:11px;margin-bottom:6px}
-  .node-idx{
-    font-size:12px;font-weight:800;letter-spacing:.06em;color:#fff;
-    padding:3px 9px;border-radius:8px;background:linear-gradient(160deg,#5B93E0,#3A6FBF);
-    box-shadow:0 3px 10px rgba(58,111,191,.28);
+  .row-head:hover{background:#FAFCFF}
+  .row.on .row-head{background:#F7FAFE}
+  .seq{
+    font-size:13px;font-weight:800;letter-spacing:.04em;color:#fff;flex:0 0 auto;
+    width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,#5B93E0,#3A6FBF);box-shadow:0 4px 10px rgba(58,111,191,.25);
   }
-  .node-title{font-size:18px;font-weight:800;letter-spacing:.04em;color:var(--blue-ink)}
-  .node-cnt{margin-left:auto;font-size:11px;font-weight:700;color:var(--orange-deep);background:var(--orange-soft);border-radius:999px;padding:2px 10px;white-space:nowrap}
-  .node-note{font-size:13px;color:var(--muted);margin:6px 0 0}
-  .files{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:6px}
-  .files li{list-style:none;font-size:12.5px;color:#40557A;display:flex;align-items:baseline;gap:9px;letter-spacing:.01em}
-  .files li::before{content:"";width:5px;height:5px;border-radius:1.5px;background:var(--blue);opacity:.55;flex:0 0 5px;transform:translateY(-2px)}
+  .row.on .seq{background:linear-gradient(160deg,#FFC061,#F2981C);color:var(--blue-dark);box-shadow:0 4px 10px rgba(242,152,28,.3)}
+  .row-name{font-size:18px;font-weight:800;letter-spacing:.08em;color:var(--blue-ink);flex:0 0 6.4em}
+  .row-note{font-size:13.5px;color:var(--muted);letter-spacing:.04em;flex:1;min-width:0}
+  .row-cnt{font-size:12px;font-weight:700;color:var(--orange-deep);background:var(--orange-soft);border-radius:999px;padding:2px 11px;white-space:nowrap}
+  .chev{width:18px;height:18px;flex:0 0 18px;color:#9DB2D0;transition:transform .25s}
+  .row.on .chev{transform:rotate(90deg);color:var(--orange)}
+  .row-body{display:none;padding:0 24px 22px 76px;background:#F7FAFE}
+  .row.on .row-body{display:block}
+  .files{display:flex;flex-direction:column;gap:7px;padding-top:2px}
+  .files li{list-style:none;font-size:13px;color:#3D5378;display:flex;align-items:baseline;gap:10px;letter-spacing:.01em}
+  .files li::before{content:"";width:6px;height:2px;border-radius:2px;background:var(--orange);flex:0 0 6px;transform:translateY(-3px)}
+  .files li.more{color:var(--muted);font-size:12.5px}
+  .files li.more::before{background:#B9C9DF}
 
-  /* 节奏 */
-  .rhythm-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px 18px;box-shadow:var(--shadow)}
-  .rhythm-bars{display:flex;align-items:flex-end;gap:12px;height:120px;padding-bottom:24px}
+  /* 节律 */
+  .rhythm-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px 18px;box-shadow:var(--shadow)}
+  .rhythm-bars{display:flex;align-items:flex-end;gap:14px;height:120px;padding-bottom:26px}
   .bar{
     flex:1;background:linear-gradient(180deg,#FFC061,#F2981C);border-radius:8px 8px 3px 3px;
     min-height:4px;transition:height 1s cubic-bezier(.2,.8,.2,1);position:relative;
-    box-shadow:0 6px 14px rgba(242,152,28,.22);
+    box-shadow:0 6px 14px rgba(242,152,28,.2);
   }
-  .bar span{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:11px;font-weight:600;color:var(--muted)}
+  .bar span{position:absolute;bottom:-23px;left:0;right:0;text-align:center;font-size:11px;font-weight:600;color:var(--muted)}
   .rhythm-note{font-size:12px;color:var(--muted);letter-spacing:.06em;margin-top:4px}
 
-  /* 底部说明 */
+  /* 页脚 */
   .foot{
-    margin-top:48px;padding-top:20px;border-top:1px solid var(--line);
+    margin-top:52px;padding-top:20px;border-top:1px solid var(--line);
     display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;
   }
-  .foot-note{font-size:12px;color:var(--muted);line-height:1.95;max-width:60em}
+  .foot-note{font-size:12.5px;color:var(--muted);line-height:1.95;max-width:58em}
   .foot-note b{color:var(--blue-ink);font-weight:700}
-  .sign{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--blue)}
+  .sign{font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--blue)}
 
-  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .65s ease,transform .65s ease}
   .reveal.in{opacity:1;transform:none}
 
-  /* 响应式 */
   @media (max-width:920px){
     .wrap{flex-direction:column}
     .side{position:static;width:100%;height:auto;flex:none;flex-direction:row;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;overflow:visible}
@@ -186,13 +185,17 @@
     .navbtn{width:auto;padding:7px 11px;font-size:13px}
     .navbtn.on::before{display:none}
     .sidefoot{display:none}
-    .hero{padding:36px 18px 78px}
+    .hero{padding:36px 18px 80px}
   }
   @media (max-width:700px){
-    .grid{grid-template-columns:1fr}
     .kpis{grid-template-columns:1fr;margin-top:-46px}
     .kpi{padding:14px 18px 16px}
     .kpi .nm{font-size:32px}
+    .row-head{flex-wrap:wrap;gap:8px 12px;padding:16px 18px}
+    .row-name{flex:0 0 auto}
+    .row-note{flex:1 0 100%;order:5;padding-left:46px}
+    .row-body{padding:0 18px 18px 46px}
+    .chev{margin-left:auto}
   }
   @media (prefers-reduced-motion:reduce){
     .reveal{opacity:1;transform:none;transition:none}
@@ -218,27 +221,27 @@
     </div>
 
     <nav class="navgroup">
-      <p>目录</p>
-      <a class="navbtn on" href="#directory"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 12h16M4 19h10"/></svg>七库结构 <span class="badge">7</span></a>
-      <a class="navbtn" href="#rhythm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></svg>更新节奏</a>
-      <a class="navbtn" href="#about"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11zM10 20h4"/></svg>说明</a>
+      <p>总览</p>
+      <a class="navbtn on" href="#toc"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 12h16M4 19h10"/></svg>七库目录</a>
+      <a class="navbtn" href="#rhythm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></svg>日课节律</a>
+      <a class="navbtn" href="#about"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11zM10 20h4"/></svg>本页说明</a>
     </nav>
 
     <nav class="navgroup">
       <p>七库</p>
-      <a class="navbtn" href="#directory">00 灵感库</a>
-      <a class="navbtn" href="#directory">01 项目库</a>
-      <a class="navbtn" href="#directory">02 领域库</a>
-      <a class="navbtn" href="#directory">03 资源库</a>
-      <a class="navbtn" href="#directory">04 归档库</a>
-      <a class="navbtn" href="#directory">05 工具箱</a>
-      <a class="navbtn" href="#directory">06 关于我</a>
+      <a class="navbtn" href="#toc">00 灵感库</a>
+      <a class="navbtn" href="#toc">01 项目库</a>
+      <a class="navbtn" href="#toc">02 领域库</a>
+      <a class="navbtn" href="#toc">03 资源库</a>
+      <a class="navbtn" href="#toc">04 归档库</a>
+      <a class="navbtn" href="#toc">05 工具箱</a>
+      <a class="navbtn" href="#toc">06 关于我</a>
     </nav>
 
     <div class="sidefoot">
       内部查阅 · 感谢关注<br>
-      规则 · 文案 · 音视频不提供打开与下载<br>
-      原野与沃克邦迪可看
+      所见唯库名与篇名<br>
+      所藏唯原野与沃克邦迪可阅
     </div>
   </aside>
 
@@ -246,17 +249,12 @@
 
     <header class="hero">
       <div class="hero-in">
-        <div class="eyebrow"><i></i>原野朝知识库 · 目录索引</div>
+        <div class="kicker"><i></i>原野朝 · 知识库</div>
         <h1>原野<span class="o">朝</span></h1>
         <div><span class="lead">内部查阅，感谢关注。</span></div>
-        <div class="motto">
-          <span class="m1">原野辽阔，朝阳正好　心想的事，越想越好</span>
-          <span class="m2">清醒小记 ｜ 正念向前</span>
-        </div>
-        <div class="marks">
-          <span><i class="dot"></i>七库结构</span>
-          <span><i class="dot"></i>只读目录</span>
-          <span><i class="dot"></i>内部查阅</span>
+        <div class="verse">
+          <p>原野辽阔，朝阳正好　心想的事，越想越好</p>
+          <small>清醒小记 · 正念向前</small>
         </div>
       </div>
     </header>
@@ -269,22 +267,22 @@
         <div class="kpi"><div class="lb">待审核</div><div class="nm" data-count="0">0</div></div>
       </div>
 
-      <main id="directory">
-        <div class="sec-head"><span class="t">Directory</span><span class="c">七库 · 只示结构</span></div>
-        <div class="grid" id="grid"></div>
+      <main id="toc">
+        <div class="sec-head"><span class="t">目录</span><span class="c">七库各安其位，库名与篇名可见，正文不示</span></div>
+        <div class="toc" id="toc-list"></div>
       </main>
 
       <section id="rhythm">
-        <div class="sec-head"><span class="t">Rhythm</span><span class="c">最近六日</span></div>
+        <div class="sec-head"><span class="t">日课</span><span class="c">近六日，每日六条</span></div>
         <div class="rhythm-box">
           <div class="rhythm-bars" id="bars"></div>
-          <p class="rhythm-note">最近六日更新节拍 · 每日六条 · 只示节奏，不示内容</p>
+          <p class="rhythm-note">只示节律，不示内容</p>
         </div>
       </section>
 
       <footer class="foot" id="about">
         <p class="foot-note">
-          本页为纯静态目录索引：<b>不含任何正文、规则条文、音频、图片或视频</b>，亦不提供文件链接与下载入口。页面上可见的只有库名与文件名。
+          此页只列库名与篇名，<b>正文、条文、音视频皆不示</b>，亦不设下载。库中所藏，仅原野与沃克邦迪可阅。
         </p>
         <p class="sign">原野朝 · 目录</p>
       </footer>
@@ -295,29 +293,40 @@
 
 <script>
 const TREE = [
-  { idx:"00", name:"灵感库", note:"随手记入口，未分类想法待流转", files:[] },
-  { idx:"01", name:"项目库", note:"进行中的项目，做完即移归档", files:["第18天6条_口播文案_单人版.md","第18天6条_发布文案_一键复制版.md","第18天6条_归档_20261225.md","第18天6条_云端制作指令_20261225.txt","第18天6条封面（6 张）"] },
-  { idx:"02", name:"领域库", note:"长期经营方向，持续养", files:["00_电脑端宪法.md","00_规则细则与索引.md","00_宪法联动日志.md","00_电脑端原野朝短视频项目宪法.md","文案技法库.md","爆款拆解卡（多张）"] },
-  { idx:"03", name:"资源库", note:"收藏资料素材，原料仓", files:["音频存档（2 首配乐）","金句与素材（多份）"] },
-  { idx:"04", name:"归档库", note:"已完成或停用，只进不出", files:["历史作废稿与复盘（多份）"] },
-  { idx:"05", name:"工具箱", note:"可复用模板工具，拿来就用", files:["自动化运转制度_20261225.md","爆款拆解SOP_20261224.md","原野朝工作台使用说明_20261224.md","GitHub小白说明_微信版_20261225.txt"] },
-  { idx:"06", name:"关于我", note:"个人档案目标偏好，长期更新", files:["助手协作偏好.md","个人档案与偏好（多份）"] }
+  { idx:"00", name:"灵感库", note:"一念初起，暂寄于此", files:[] },
+  { idx:"01", name:"项目库", note:"手头之事，成则归藏", files:["第18天6条_口播文案_单人版.md","第18天6条_发布文案_一键复制版.md","第18天6条_归档_20261225.md","第18天6条_云端制作指令_20261225.txt","第18天6条封面（6 张）","……另有往日篇目"] },
+  { idx:"02", name:"领域库", note:"立身之本，日积月累", files:["00_电脑端宪法.md","00_规则细则与索引.md","00_宪法联动日志.md","00_电脑端原野朝短视频项目宪法.md","文案技法库.md","爆款拆解卡（多张）"] },
+  { idx:"03", name:"资源库", note:"采撷所获，备为原料", files:["音频存档（2 首配乐）","金句与素材（多份）","价值人生分析_20261225.md"] },
+  { idx:"04", name:"归档库", note:"事了封存，只进不出", files:["历史作废稿与复盘（多份）"] },
+  { idx:"05", name:"工具箱", note:"法度与器，取用有据", files:["自动化运转制度_20261225.md","爆款拆解SOP_20261224.md","原野朝工作台使用说明_20261224.md","GitHub小白说明_微信版_20261225.txt"] },
+  { idx:"06", name:"关于我", note:"自知之明，常读常新", files:["助手协作偏好.md","个人档案与偏好（多份）"] }
 ];
 
-const grid = document.getElementById("grid");
-TREE.forEach(n=>{
-  const el = document.createElement("div");
-  el.className = "node reveal";
-  el.innerHTML = `
-    <div class="node-top">
-      <span class="node-idx">${n.idx}</span>
-      <span class="node-title">${n.name}</span>
-      <span class="node-cnt">${n.files.length} 项</span>
+const list = document.getElementById("toc-list");
+TREE.forEach((n,i)=>{
+  const row = document.createElement("div");
+  row.className = "row" + (i===1 ? " on" : "");
+  row.innerHTML = `
+    <button class="row-head" type="button" aria-expanded="${i===1}">
+      <span class="seq">${n.idx}</span>
+      <span class="row-name">${n.name}</span>
+      <span class="row-note">${n.note}</span>
+      <span class="row-cnt">${n.files.length ? n.files.length + " 项" : "待启"}</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <div class="row-body">
+      <ul class="files">
+        ${n.files.length
+          ? n.files.map(f=>`<li>${f}</li>`).join("")
+          : `<li class="more">尚无篇目，想法先进这里</li>`}
+      </ul>
     </div>
-    <div class="node-note">${n.note}</div>
-    ${n.files.length ? `<div class="files"><ul>${n.files.map(f=>`<li>${f}</li>`).join("")}</ul></div>` : `<div class="files"><ul><li>暂无条目，想法先进这里</li></ul></div>`}
   `;
-  grid.appendChild(el);
+  list.appendChild(row);
+  row.querySelector(".row-head").addEventListener("click",()=>{
+    row.classList.toggle("on");
+    row.querySelector(".row-head").setAttribute("aria-expanded", row.classList.contains("on"));
+  });
 });
 
 const RHYTHM = [{d:"12-20",n:6},{d:"12-21",n:6},{d:"12-22",n:6},{d:"12-23",n:6},{d:"12-24",n:6},{d:"12-25",n:6}];
