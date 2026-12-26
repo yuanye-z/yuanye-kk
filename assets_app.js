@@ -264,9 +264,11 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
       }
     });
   });
-  /* 每张卡默认展开第一段，让折叠关系一眼可见 */
-  document.querySelectorAll(".rd").forEach(card=>{
-    const first = card.querySelector(".fold");
-    if(first){ first.classList.add("open"); const b=first.querySelector(".fold-h"); if(b) b.setAttribute("aria-expanded","true"); }
+  /* 默认展开：左卡展开「前言」（第 2 段）先给开场，右卡展开「六个路标」（第 1 段） */
+  const cards = document.querySelectorAll(".rd");
+  cards.forEach((card, ci)=>{
+    const folds = card.querySelectorAll(".fold");
+    const pick = ci === 0 ? folds[1] : folds[0];
+    if(pick){ pick.classList.add("open"); const b = pick.querySelector(".fold-h"); if(b) b.setAttribute("aria-expanded","true"); }
   });
 })();
