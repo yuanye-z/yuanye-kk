@@ -35,11 +35,26 @@ const TODAY_DATA = {
 };
 const _pad = n => String(n).padStart(2, "0");
 const _fmtDay = d => `${d.getFullYear()}-${_pad(d.getMonth() + 1)}-${_pad(d.getDate())}`;
+/* 来源 → 官方站点。搜索页多为脚本渲染，直开会白屏；改为限定站点的原文检索 */
+const _SITE = {
+  "人民日报": "people.com.cn",
+  "主流媒体": "news.cn",
+  "公众号": "mp.weixin.qq.com",
+  "抖音": "douyin.com",
+  "小红书": "xiaohongshu.com"
+};
+/* 链接一律重算：按「site:官方域名 + 标题关键词」跨站检索，点开即是可读原文列表 */
+const _fixLink = it => {
+  const site = _SITE[it[0]];
+  if (!site) return it[2] || "";
+  const kw = String(it[1]).replace(/[｜|]/g, " ").slice(0, 40);
+  return "https://cn.bing.com/search?q=" + encodeURIComponent(`site:${site} ${kw}`);
+};
 let _curDay = "";
 const _td = document.getElementById("today-date");
 const _track = document.getElementById("today-track");
 const _row = it => {
-  const link = it[2] || "";
+  const link = _fixLink(it);
   return link
     ? `<a class="today-item can" href="${link}" target="_blank" rel="noopener"><span class="src">${it[0]}</span><span class="tx">${it[1]}</span></a>`
     : `<div class="today-item"><span class="src">${it[0]}</span><span class="tx">${it[1]}</span></div>`;

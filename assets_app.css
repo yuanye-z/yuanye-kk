@@ -284,9 +284,9 @@
   .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
   .col{display:flex;flex-direction:column;min-width:0}
   .col > .toc{flex:1 1 auto;display:flex;flex-direction:column}
-  /* 法律库比知识库少两行：行体按剩余空间均分，卡片高度与知识库齐平，条目不挤 */
+  /* 法律库比知识库少两行：行体按剩余空间均分；展开的那一行改为按内容撑开，不与下一行叠字 */
   .law > .row{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;min-height:0}
-  .law > .row.on{justify-content:flex-start}
+  .law > .row.on{flex:0 0 auto;justify-content:flex-start}
   /* 知识库七行、法律库五行：法律库行头稍高，两卡体量观感接近，且不依赖对方高度 */
   .law .row-head{padding-top:21px;padding-bottom:21px}
 
@@ -382,14 +382,24 @@
   @keyframes catIn{to{opacity:1;transform:translateX(0)}}
 
   /* ===== 智慧阅读 ===== */
-  /* 区域题头：居中，两侧细线，与「知识库 / 法律库」同一套语言 */
+  /* 区域题头：与「知识库 / 法律库」同一套字色，两行居中，两侧细线 */
   .read-head{
-    display:flex;align-items:center;justify-content:center;gap:16px;
-    margin:58px 0 20px;
+    display:flex;align-items:center;justify-content:center;gap:18px;
+    margin:58px 0 22px;
   }
-  .read-head .rhl,.read-head .rhr{flex:0 0 46px;height:1px;background:var(--line)}
-  .read-head .t{font-size:18px;font-weight:800;letter-spacing:.28em;color:var(--blue-ink)}
-  .read-head .rhs{font-size:11px;color:var(--muted);letter-spacing:.08em}
+  .read-head .rhl,.read-head .rhr{flex:1 1 0;height:1px;background:var(--line)}
+  .read-head .rh-tag{
+    position:relative;flex:0 0 auto;text-align:center;padding:0;
+  }
+  .read-head .t{
+    display:block;font-size:18px;font-weight:800;letter-spacing:.28em;
+    color:var(--blue-ink);line-height:1.3;
+  }
+  .read-head .rhs{
+    display:block;margin-top:5px;
+    font-size:11px;font-weight:600;letter-spacing:.16em;
+    color:var(--muted);line-height:1.3;
+  }
 
   /* 两卡等宽等高：1fr 1fr */
   .read-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
@@ -402,12 +412,11 @@
   .rd:hover{box-shadow:0 1px 3px rgba(22,48,90,.06),0 18px 40px rgba(22,48,90,.11)}
 
   /* 书封：深蓝一块，给画面感 */
-  /* 书封：两卡同底色同尺寸；左右分栏铺满整片蓝区 */
+  /* 书封：两卡同底色同尺寸；文字铺满整片蓝区，不行分栏 */
   .rd-cover{
     position:relative;overflow:hidden;
-    min-height:212px;padding:24px 26px 40px;
-    display:grid;grid-template-columns:minmax(0,1fr) auto;
-    grid-template-rows:1fr auto;gap:0 16px;align-items:end;
+    min-height:264px;padding:26px 24px 22px;
+    display:flex;flex-direction:column;
     background:linear-gradient(150deg,#2E5DA6 0%,#1C3D70 55%,#12294C 100%);
     color:#fff;
   }
@@ -424,43 +433,56 @@
     background:linear-gradient(90deg,var(--orange),rgba(242,152,28,.18) 58%,rgba(242,152,28,0));
   }
 
-  /* 左栏：徽标 + 书名 + 主题 + 一句 */
-  .rc-main{position:relative;z-index:2;grid-column:1;grid-row:1 / span 2;align-self:end;min-width:0}
+  /* 整片蓝区共用一条基线：徽标 / 书名 / 主题 / 一句，四层沿高度铺开 */
+  .rc-main{
+    position:relative;z-index:2;min-width:0;
+    flex:1 1 auto;display:flex;flex-direction:column;
+    padding-bottom:30px;
+  }
   /* 品牌署名压在最底，正文不再挤它 */
   .rd-kind{
-    display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.16em;
+    display:inline-block;align-self:flex-start;
+    font-size:9.5px;font-weight:800;letter-spacing:.16em;
     color:#FFD79A;border:1px solid rgba(242,152,28,.45);border-radius:999px;
-    padding:2.5px 9px;margin-bottom:12px;
+    padding:3px 10px;margin-bottom:0;
   }
+  /* 书名独占一行、横跨整片蓝区，左对齐；右侧大数字的留白只压主题那一层 */
   .rd-book{
-    margin:0 0 9px;
-    font-size:24px;font-weight:800;letter-spacing:.15em;line-height:1.3;color:#fff;
-    min-height:31px;
+    margin:auto 0 10px;padding-right:96px;
+    font-size:26px;font-weight:800;letter-spacing:.16em;line-height:1.26;color:#fff;
   }
-  .rd-theme{margin:0 0 9px;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#FFC061}
-  .rd-line{margin:0;font-size:11.5px;line-height:1.72;letter-spacing:.02em;color:#A9C4E8}
-  /* 品牌署名：一行小字压在书封左下，与封面底部胶囊同一口径 */
+  /* 主题行：数字底下的那一层，右侧留出数字宽 */
+  .rd-theme{
+    margin:0 0 20px;
+    font-size:12.5px;font-weight:700;letter-spacing:.06em;line-height:1.5;color:#FFC061;
+  }
+  /* 一句：整行铺开，与顶部徽标同一条左边缘，行宽拉到最右 */
+  .rd-line{
+    margin:0;font-size:11.5px;line-height:1.8;
+    letter-spacing:.02em;color:#A9C4E8;
+    padding-top:13px;border-top:1px solid rgba(255,255,255,.14);
+  }
+  /* 品牌署名：一行小字压在书封左下，与封面底部同一口径 */
   .rc-brand{
-    position:absolute;left:26px;bottom:20px;z-index:2;
+    position:absolute;left:24px;bottom:20px;z-index:2;
     display:flex;align-items:center;gap:6px;margin:0;
     font-size:9.5px;font-weight:800;letter-spacing:.2em;color:rgba(255,255,255,.44);
   }
   .rc-brand i{font-style:normal;color:var(--orange);opacity:.85;letter-spacing:0}
   .rc-brand span:first-child{color:rgba(255,255,255,.62)}
 
-  /* 右栏：大字号数字，坐底对齐，占住右侧蓝区 */
+  /* 大数字：贴右上角做装饰，不再占一列挤压正文 */
   .rc-num{
-    position:relative;z-index:2;grid-column:2;grid-row:1 / span 2;align-self:end;
-    display:flex;align-items:flex-end;gap:5px;
-    padding-bottom:18px;white-space:nowrap;
+    position:absolute;z-index:2;top:14px;right:24px;
+    display:flex;align-items:flex-start;gap:5px;white-space:nowrap;
   }
   .rc-num b{
-    font-size:56px;font-weight:900;letter-spacing:-.03em;line-height:.78;
-    color:rgba(255,255,255,.22);font-variant-numeric:tabular-nums;
+    font-size:48px;font-weight:900;letter-spacing:-.03em;line-height:.86;
+    color:rgba(255,255,255,.24);font-variant-numeric:tabular-nums;
   }
   .rc-num span{
-    font-size:11px;font-weight:800;letter-spacing:.1em;line-height:1;
-    color:rgba(255,255,255,.38);padding-bottom:5px;
+    font-size:10.5px;font-weight:800;letter-spacing:.1em;line-height:1;
+    color:rgba(255,255,255,.4);padding-top:4px;
   }
 
   /* 卡内折叠区 */
@@ -584,12 +606,15 @@
   @media (max-width:920px){
     .read-grid{grid-template-columns:1fr;gap:16px}
     .rd-in{padding:4px 18px 16px}
-    .rd-cover{padding:20px 18px 38px;min-height:170px}
-    .rc-brand{left:18px;bottom:16px}
-    .rc-num{padding-bottom:14px}
-    .rc-num b{font-size:44px}
-    .rd-book{font-size:20px}
-    .rc-num b{font-size:44px}
+    .rd-cover{padding:16px 18px 18px;min-height:186px}
+    .rc-main{padding-bottom:22px}
+    .rc-brand{left:18px;bottom:14px}
+    .rc-num{top:12px;right:18px}
+    .rc-num b{font-size:38px}
+    .rd-book{font-size:21px;padding-right:70px;margin-bottom:10px}
+    .rd-theme{margin-bottom:14px;font-size:12px}
+    .rd-kind{margin-bottom:0}
+    .rd-line{font-size:11px;line-height:1.75;padding-top:11px}
     .ch{columns:1}
   }
 
