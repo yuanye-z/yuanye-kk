@@ -108,7 +108,7 @@
   .works{flex:0 0 574px;max-width:574px;display:flex;gap:14px;align-items:flex-start;margin-right:0}
   .works-col{flex:0 0 280px;max-width:280px}
   /* 公众号文章区：长方形，上下两域 */
-  .mp{flex:0 0 280px;max-width:280px;min-width:0}
+  .mp{flex:0 0 280px;max-width:280px;min-width:0;margin-left:-0.6mm}
   .mp-head{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;height:17px}
   .mp-head .wc{font-size:11px;color:#A9C6F0;letter-spacing:.08em}
   .mp-box{
@@ -121,17 +121,18 @@
   .mp-zone .zt{font-size:11.5px;font-weight:800;letter-spacing:.2em;color:#FFC061;line-height:1.3}
   .mp-zone .zh::after{content:"";width:26px;height:1px;background:rgba(255,255,255,.75);border-radius:1px}
   .mp-zone .zn{display:none}
-  .mp-list{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:5px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent;padding-right:2px}
-  .mp-list::-webkit-scrollbar{width:4px}
-  .mp-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3);border-radius:2px}
-  .mp-list::-webkit-scrollbar-track{background:transparent}
+  .mp-list{flex:1 1 auto;min-height:0;overflow:hidden;position:relative}
+  .mp-track{display:flex;flex-direction:column;gap:5px}
+  .mp-track.run{animation:mpScroll 16s linear infinite}
+  .mp-list:hover .mp-track{animation-play-state:paused}
+  @keyframes mpScroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
   .mp-item{
     display:flex;align-items:baseline;gap:6px;padding:3px 7px;border-radius:8px;cursor:pointer;
     background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
     transition:background .2s,border-color .2s;flex:0 0 auto;
   }
   .mp-item:hover{background:rgba(242,152,28,.18);border-color:rgba(242,152,28,.6)}
-  .mp-item .mt{flex:1 1 auto;min-width:0;font-size:10.5px;line-height:1.3;color:#EAF2FE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mp-item .mt{flex:1 1 auto;min-width:0;font-size:10.5px;line-height:1.3;color:#EAF2FE;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mp-item .ms{flex:0 0 auto;max-width:5.6em;font-size:9.5px;line-height:1.3;color:#A9C6F0;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mp-empty{font-size:11px;color:#A9C6F0;line-height:1.6;padding:4px 2px}
   .works-head{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;height:17px}
@@ -627,7 +628,14 @@ function renderMp(){
       list.innerHTML = `<div class="mp-empty">${zone==="ai" ? "暂无 AI 智能类文章。" : "暂无文章。"}</div>`;
       return;
     }
-    list.innerHTML = arr.map(a => `<a class="mp-item" href="${esc(a.url)}" target="_blank" rel="noopener" title="${esc(a.title)}"><span class="mt">${esc(a.title)}</span><span class="ms">${esc(a.src || "公众号")}</span></a>`).join("");
+    const rows = arr.map(a => `<a class="mp-item" href="${esc(a.url)}" target="_blank" rel="noopener" title="${esc(a.title)}"><span class="mt">${esc(a.title)}</span><span class="ms">${esc(a.src || "公众号")}</span></a>`).join("");
+    /* 超过可视高度就上下循环滚动：双份内容 + CSS 动画；放得下则不动 */
+    list.innerHTML = `<div class="mp-track">${rows}</div>`;
+    const track = list.firstElementChild;
+    if(track && track.scrollHeight > list.clientHeight + 2){
+      track.innerHTML = rows + rows;
+      track.classList.add("run");
+    }
   };
   mk(ai, "ai");
   mk(pub, "pub");
