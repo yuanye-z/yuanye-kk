@@ -188,6 +188,13 @@
   /* 三数：上浮压住横幅下沿 */
   .kpis-row{display:flex;align-items:center;gap:16px;margin-top:8px;position:relative;z-index:2}
   .kpi-avatar{width:auto;height:var(--kpi-h,96px);aspect-ratio:1/1;flex:0 0 auto;display:block;object-fit:contain;border-radius:0;background:transparent}
+  .kpi-tag{
+    flex:0 0 auto;height:var(--kpi-h,96px);display:flex;align-items:center;justify-content:center;
+    writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.22em;
+    font-size:12.5px;font-weight:800;color:#C87400;white-space:nowrap;
+    padding:8px 7px;border-radius:12px;
+    background:rgba(242,152,28,.12);border:1px solid rgba(242,152,28,.55);
+  }
   .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1 1 auto;min-width:0}
   .kpi{
     background:linear-gradient(150deg,#FFB347,#F2981C);border-radius:16px;padding:16px 24px 18px;position:relative;
@@ -286,6 +293,7 @@
   @media (max-width:700px){
     .kpis-row{flex-direction:column;align-items:stretch;gap:12px;margin-top:0}
     .kpi-avatar{width:96px;height:96px;flex:0 0 96px;margin:0 auto}
+    .kpi-tag{height:auto;writing-mode:horizontal-tb;letter-spacing:.2em;padding:6px 16px;align-self:center}
     .kpis{grid-template-columns:1fr;margin-top:0}
     .kpi{padding:14px 18px 16px}
     .kpi .nm{font-size:32px}
@@ -390,6 +398,7 @@
 
       <div class="kpis-row">
       <img class="kpi-avatar" src="img/avatar_warm.png" alt="原野朝">
+      <span class="kpi-tag">短视频</span>
       <div class="kpis">
         <div class="kpi first"><div class="lb">已发布</div><div class="nm acc" data-count="300">300</div></div>
         <div class="kpi"><div class="lb">已提交</div><div class="nm" data-count="99">99</div></div>
