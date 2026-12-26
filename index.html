@@ -246,33 +246,52 @@
   .sec-head.toc-head{padding-left:25px}
   .sec-head.toc-head .t{font-size:22px}
 
+  /* 两栏：左七库、右法律专区 */
+  .duo{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:34px;align-items:start}
+
   /* 目录：书页式行表 */
   .toc{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
   .row{border-top:1px dashed var(--line)}
   .row:first-child{border-top:0}
   .row-head{
-    display:flex;align-items:center;gap:18px;width:100%;text-align:left;cursor:default;
-    background:transparent;border:0;font-family:var(--sans);padding:20px 24px;
+    display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
+    background:transparent;border:0;font-family:var(--sans);padding:17px 20px;
   }
   .row.on .row-head{background:#F7FAFE}
   .seq{
-    font-size:13px;font-weight:800;letter-spacing:.04em;color:#fff;flex:0 0 auto;
-    width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:800;letter-spacing:.04em;color:#fff;flex:0 0 auto;
+    width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;
     background:linear-gradient(160deg,#5B93E0,#3A6FBF);box-shadow:0 4px 10px rgba(58,111,191,.25);
   }
   .row.on .seq{background:linear-gradient(160deg,#FFC061,#F2981C);color:var(--blue-dark);box-shadow:0 4px 10px rgba(242,152,28,.3)}
-  .row-name{font-size:18px;font-weight:800;letter-spacing:.08em;color:var(--blue-ink);flex:0 0 6.4em}
-  .row-note{font-size:13.5px;color:var(--muted);letter-spacing:.04em;flex:1;min-width:0}
-  .row-cnt{font-size:12px;font-weight:700;color:var(--orange-deep);background:var(--orange-soft);border-radius:999px;padding:2px 11px;white-space:nowrap}
-  .chev{width:18px;height:18px;flex:0 0 18px;color:#9DB2D0;transition:transform .25s}
+  .row-name{font-size:16.5px;font-weight:800;letter-spacing:.08em;color:var(--blue-ink);flex:0 0 5.2em}
+  .row-note{font-size:12.5px;color:var(--muted);letter-spacing:.04em;flex:1;min-width:0}
+  .row-cnt{font-size:11.5px;font-weight:700;color:var(--orange-deep);background:var(--orange-soft);border-radius:999px;padding:2px 10px;white-space:nowrap}
+  .chev{width:16px;height:16px;flex:0 0 16px;color:#9DB2D0;transition:transform .25s}
   .row.on .chev{transform:rotate(90deg);color:var(--orange)}
-  .row-body{display:none;padding:0 24px 22px 76px;background:#F7FAFE}
+  .row-body{display:none;padding:0 20px 18px 64px;background:#F7FAFE}
   .row.on .row-body{display:block}
-  .files{display:flex;flex-direction:column;gap:7px;padding-top:2px}
-  .files li{list-style:none;font-size:13px;color:#3D5378;display:flex;align-items:baseline;gap:10px;letter-spacing:.01em}
+  .files{display:flex;flex-direction:column;gap:6px;padding-top:2px}
+  .files li{list-style:none;font-size:12.5px;color:#3D5378;display:flex;align-items:baseline;gap:9px;letter-spacing:.01em}
   .files li::before{content:"";width:6px;height:2px;border-radius:2px;background:var(--orange);flex:0 0 6px;transform:translateY(-3px)}
-  .files li.more{color:var(--muted);font-size:12.5px}
+  .files li.more{color:var(--muted);font-size:12px}
   .files li.more::before{background:#B9C9DF}
+
+  /* 法律专区 */
+  .law{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px 18px 14px;overflow:hidden}
+  .law-head{display:flex;align-items:baseline;gap:9px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+  .law-head .lt{font-size:15px;font-weight:800;letter-spacing:.16em;color:var(--blue-ink)}
+  .law-head .lc{font-size:11px;color:var(--muted);letter-spacing:.04em}
+  .law-group{margin-top:12px}
+  .law-group .gt{font-size:10.5px;font-weight:800;letter-spacing:.18em;color:var(--orange-deep);margin-bottom:5px}
+  .law-item{
+    display:flex;align-items:baseline;gap:6px;padding:4px 6px;border-radius:7px;
+    transition:background .18s;text-decoration:none;
+  }
+  .law-item:hover{background:var(--blue-soft)}
+  .law-item .ln{font-size:12px;font-weight:700;color:var(--blue-ink);line-height:1.45;flex:1 1 auto;min-width:0}
+  .law-item .lk{font-size:9.5px;font-weight:700;color:var(--orange-deep);flex:0 0 auto;white-space:nowrap}
+  .law-note{font-size:10px;color:var(--muted);letter-spacing:.02em;line-height:1.6;margin-top:11px;padding-top:9px;border-top:1px dashed var(--line)}
 
   /* 节律 */
   .rhythm-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px 18px;box-shadow:var(--shadow)}
@@ -322,6 +341,8 @@
     .works{flex:none;max-width:none;width:100%;flex-direction:column;margin-right:0}
     .works-col,.mp{flex:none;max-width:none;width:100%}
     .mp-box{height:auto;max-height:340px}
+    .duo{grid-template-columns:1fr;gap:24px}
+    .law{order:2}
   }
   @media (max-width:700px){
     .kpis-row{flex-direction:column;align-items:stretch;gap:12px;margin-top:0}
@@ -458,77 +479,115 @@
 
       <main id="toc">
         <div class="sec-head toc-head"><span class="t">目录</span></div>
+        <div class="duo">
         <div class="toc" id="toc-list">
     <div class="row">
-      <div class="row-head">
+      <div class="row-head" role="button" tabindex="0">
         <span class="seq">00</span>
         <span class="row-name">灵感库</span>
         <span class="row-note">一念初起，暂寄于此</span>
         <span class="row-cnt">0 项</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>
-      <div class="row-body"><ul class="files"><li class="more">尚无篇目，想法先进这里</li></ul></div>
+      <div class="row-body"><ul class="files"><li class="more">内部库，仅原野与沃克邦迪可阅</li></ul></div>
     </div>
     <div class="row on">
-      <div class="row-head">
+      <div class="row-head" role="button" tabindex="0">
         <span class="seq">01</span>
         <span class="row-name">项目库</span>
         <span class="row-note">手头之事，成则归藏</span>
         <span class="row-cnt">6 项</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>
-      <div class="row-body"><ul class="files"><li>第18天6条_口播文案_单人版.md</li><li>第18天6条_发布文案_一键复制版.md</li><li>第18天6条_归档_20261225.md</li><li>第18天6条_云端制作指令_20261225.txt</li><li>第18天6条封面（6 张）</li><li>……另有往日篇目</li></ul></div>
+      <div class="row-body"><ul class="files"><li class="more">内部库，仅原野与沃克邦迪可阅</li></ul></div>
     </div>
     <div class="row">
-      <div class="row-head">
+      <div class="row-head" role="button" tabindex="0">
         <span class="seq">02</span>
         <span class="row-name">领域库</span>
         <span class="row-note">立身之本，日积月累</span>
         <span class="row-cnt">6 项</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>
-      <div class="row-body"><ul class="files"><li>00_电脑端宪法.md</li><li>00_规则细则与索引.md</li><li>00_宪法联动日志.md</li><li>00_电脑端原野朝短视频项目宪法.md</li><li>文案技法库.md</li><li>爆款拆解卡（多张）</li></ul></div>
+      <div class="row-body"><ul class="files"><li class="more">内部库，仅原野与沃克邦迪可阅</li></ul></div>
     </div>
     <div class="row">
-      <div class="row-head">
+      <div class="row-head" role="button" tabindex="0">
         <span class="seq">03</span>
         <span class="row-name">资源库</span>
         <span class="row-note">采撷所获，备为原料</span>
         <span class="row-cnt">3 项</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>
-      <div class="row-body"><ul class="files"><li>音频存档（2 首配乐）</li><li>金句与素材（多份）</li><li>价值人生分析_20261225.md</li></ul></div>
+      <div class="row-body"><ul class="files"><li class="more">内部库，仅原野与沃克邦迪可阅</li></ul></div>
     </div>
     <div class="row">
-      <div class="row-head">
+      <div class="row-head" role="button" tabindex="0">
         <span class="seq">04</span>
         <span class="row-name">归档库</span>
         <span class="row-note">事了封存，只进不出</span>
         <span class="row-cnt">1 项</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>
-      <div class="row-body"><ul class="files"><li>历史作废稿与复盘（多份）</li></ul></div>
+      <div class="row-body"><ul class="files"><li class="more">内部库，仅原野与沃克邦迪可阅</li></ul></div>
     </div>
     <div class="row">
-      <div class="row-head">
+      <div class="row-head" role="button" tabindex="0">
         <span class="seq">05</span>
         <span class="row-name">工具箱</span>
         <span class="row-note">法度与器，取用有据</span>
         <span class="row-cnt">4 项</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>
-      <div class="row-body"><ul class="files"><li>自动化运转制度_20261225.md</li><li>爆款拆解SOP_20261224.md</li><li>原野朝工作台使用说明_20261224.md</li><li>GitHub小白说明_微信版_20261225.txt</li></ul></div>
+      <div class="row-body"><ul class="files"><li class="more">内部库，仅原野与沃克邦迪可阅</li></ul></div>
     </div>
     <div class="row">
-      <div class="row-head">
+      <div class="row-head" role="button" tabindex="0">
         <span class="seq">06</span>
         <span class="row-name">关于我</span>
         <span class="row-note">自知之明，常读常新</span>
         <span class="row-cnt">2 项</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>
-      <div class="row-body"><ul class="files"><li>助手协作偏好.md</li><li>个人档案与偏好（多份）</li></ul></div>
+      <div class="row-body"><ul class="files"><li class="more">内部库，仅原野与沃克邦迪可阅</li></ul></div>
     </div>
+      </div>
+
+      <aside class="law" id="law">
+        <div class="law-head">
+          <span class="lt">法律专区</span>
+          <span class="lc">节选·点开读官方全文</span>
+        </div>
+
+        <div class="law-group">
+          <div class="gt">网络与网站</div>
+          <a class="law-item" href="https://flk.npc.gov.cn/search.html?keyword=%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E6%B3%95" target="_blank" rel="noopener noreferrer"><span class="ln">网络安全法</span><span class="lk">官方 ↗</span></a>
+          <a class="law-item" href="https://flk.npc.gov.cn/search.html?keyword=%E4%BA%92%E8%81%94%E7%BD%91%E4%BF%A1%E6%81%AF%E6%9C%8D%E5%8A%A1%E7%AE%A1%E7%90%86%E5%8A%9E%E6%B3%95" target="_blank" rel="noopener noreferrer"><span class="ln">互联网信息服务管理办法</span><span class="lk">官方 ↗</span></a>
+          <a class="law-item" href="https://flk.npc.gov.cn/search.html?keyword=%E7%BD%91%E7%BB%9C%E4%BF%A1%E6%81%AF%E5%86%85%E5%AE%B9%E7%94%9F%E6%80%81%E6%B2%BB%E7%90%86%E8%A7%84%E5%AE%9A" target="_blank" rel="noopener noreferrer"><span class="ln">网络信息内容生态治理规定</span><span class="lk">官方 ↗</span></a>
+        </div>
+
+        <div class="law-group">
+          <div class="gt">数据与个人信息</div>
+          <a class="law-item" href="https://flk.npc.gov.cn/search.html?keyword=%E4%B8%AA%E4%BA%BA%E4%BF%A1%E6%81%AF%E4%BF%9D%E6%8A%A4%E6%B3%95" target="_blank" rel="noopener noreferrer"><span class="ln">个人信息保护法</span><span class="lk">官方 ↗</span></a>
+          <a class="law-item" href="https://flk.npc.gov.cn/search.html?keyword=%E6%95%B0%E6%8D%AE%E5%AE%89%E5%85%A8%E6%B3%95" target="_blank" rel="noopener noreferrer"><span class="ln">数据安全法</span><span class="lk">官方 ↗</span></a>
+        </div>
+
+        <div class="law-group">
+          <div class="gt">人工智能</div>
+          <a class="law-item" href="https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm" target="_blank" rel="noopener noreferrer"><span class="ln">生成式人工智能服务管理暂行办法</span><span class="lk">官方 ↗</span></a>
+          <a class="law-item" href="https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm" target="_blank" rel="noopener noreferrer"><span class="ln">人工智能生成合成内容标识办法</span><span class="lk">官方 ↗</span></a>
+          <a class="law-item" href="https://www.cac.gov.cn/2022-12/11/c_1672221949354811.htm" target="_blank" rel="noopener noreferrer"><span class="ln">互联网信息服务深度合成管理规定</span><span class="lk">官方 ↗</span></a>
+        </div>
+
+        <div class="law-group">
+          <div class="gt">内容与版权</div>
+          <a class="law-item" href="https://flk.npc.gov.cn/search.html?keyword=%E8%91%97%E4%BD%9C%E6%9D%83%E6%B3%95" target="_blank" rel="noopener noreferrer"><span class="ln">著作权法</span><span class="lk">官方 ↗</span></a>
+          <a class="law-item" href="https://flk.npc.gov.cn/search.html?keyword=%E4%BF%A1%E6%81%AF%E7%BD%91%E7%BB%9C%E4%BC%A0%E6%92%AD%E6%9D%83%E4%BF%9D%E6%8A%A4%E6%9D%A1%E4%BE%8B" target="_blank" rel="noopener noreferrer"><span class="ln">信息网络传播权保护条例</span><span class="lk">官方 ↗</span></a>
+          <a class="law-item" href="https://flk.npc.gov.cn/search.html?keyword=%E6%9C%AA%E6%88%90%E5%B9%B4%E4%BA%BA%E7%BD%91%E7%BB%9C%E4%BF%9D%E6%8A%A4%E6%9D%A1%E4%BE%8B" target="_blank" rel="noopener noreferrer"><span class="ln">未成年人网络保护条例</span><span class="lk">官方 ↗</span></a>
+        </div>
+
+        <p class="law-note">以上仅列法规名称，不作条文摘录与解释。点开为官方检索结果，原文以官方发布为准。文中所引作品与文章的版权归原作者所有，如涉不当，请联系撤除。</p>
+      </aside>
       </div>
       </main>
 
@@ -714,6 +773,18 @@ setInterval(()=>{
   const d = new Date(); const k = d.getFullYear()+"-"+d.getMonth();
   if(k !== _curYM){ _curYM = k; renderRhythm(); }
 }, 30000);
+
+/* 七库折叠：点一行展开、再点收起，同组只留一行 */
+document.querySelectorAll(".toc .row-head").forEach(h => {
+  const toggle = () => {
+    const row = h.closest(".row");
+    const open = row.classList.contains("on");
+    document.querySelectorAll(".toc .row").forEach(r => r.classList.remove("on"));
+    if (!open) row.classList.add("on");
+  };
+  h.addEventListener("click", toggle);
+  h.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+});
 
 const io = new IntersectionObserver(es=>{
   es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
