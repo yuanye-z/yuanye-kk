@@ -247,22 +247,26 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
     });
   });
 })();
-
-/* ===== 智慧阅读：读本展开/收起 ===== */
-(function initRead(){
-  document.querySelectorAll("[data-more]").forEach(btn=>{
+/* ===== 智慧阅读：多段折叠，每段独立开合 ===== */
+(function initFolds(){
+  document.querySelectorAll(".fold-h").forEach(btn=>{
     btn.addEventListener("click", ()=>{
-      const body = document.getElementById("rdBody");
-      if(!body) return;
-      const open = !body.hidden;
-      body.hidden = open;
-      btn.classList.toggle("open", !open);
-      btn.textContent = open ? "读前言与一页纸速查" : "收起试读";
-      if(!open){
+      const fold = btn.closest(".fold");
+      if(!fold) return;
+      const body = fold.querySelector(".fold-b");
+      const willOpen = !fold.classList.contains("open");
+      fold.classList.toggle("open", willOpen);
+      btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      if(willOpen && body){
         body.style.animation = "none";
         void body.offsetWidth;
         body.style.animation = "";
       }
     });
+  });
+  /* 每张卡默认展开第一段，让折叠关系一眼可见 */
+  document.querySelectorAll(".rd").forEach(card=>{
+    const first = card.querySelector(".fold");
+    if(first){ first.classList.add("open"); const b=first.querySelector(".fold-h"); if(b) b.setAttribute("aria-expanded","true"); }
   });
 })();
