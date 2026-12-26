@@ -73,6 +73,12 @@
     background:rgba(255,255,255,.05);transition:.2s;
   }
   .side-url .urltext{cursor:default}
+  .refresh-tag{
+    display:block;margin:2px auto 0;padding:5px 16px;border-radius:999px;cursor:pointer;
+    font-family:inherit;font-size:11.5px;letter-spacing:.16em;color:#FFE7C2;
+    background:rgba(242,152,28,.18);border:1px solid rgba(242,152,28,.55);transition:.2s;
+  }
+  .refresh-tag:hover{background:rgba(242,152,28,.35);color:#fff}
   .sidefoot{margin-top:0;font-size:11px;color:#9DBBE8;padding:12px 0 0;border-top:1px dashed rgba(255,255,255,.22);line-height:1.9;text-align:center}
 
   .main{flex:1;min-width:0}
@@ -127,6 +133,7 @@
     box-shadow:0 4px 12px rgba(0,0,0,.3);
   }
   .work .play svg{width:12px;height:12px;margin-left:2px}
+  .work .cap{display:none !important}
 
 
   /* 今日看点 · 滚动条 */
@@ -169,8 +176,8 @@
   .lead{display:inline-block;font-size:15px;font-weight:700;letter-spacing:.14em;color:#fff;
     padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.26);
     white-space:nowrap}
-  .title-avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;display:block;margin-right:2px;
-    box-shadow:0 6px 18px rgba(8,24,52,.35);border:2px solid rgba(255,255,255,.55)}
+  .title-avatar{width:50px;height:50px;flex:0 0 50px;border-radius:0;display:block;margin-right:4px;
+    background:transparent;object-fit:contain}
   .verse{margin-top:30px;padding-left:14px;border-left:2px solid rgba(242,152,28,.85)}
   .verse p{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:16px;font-weight:700;letter-spacing:.14em;color:#fff}
   .verse-stamp{width:22px;height:38px;object-fit:contain;display:block;opacity:.95;margin-left:-4px;transform:translateY(1px)}
@@ -182,17 +189,15 @@
   /* 三数：上浮压住横幅下沿 */
   .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px;position:relative;z-index:2}
   .kpi{
-    background:#fff;border-radius:16px;padding:16px 24px 18px;position:relative;
-    border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;
+    background:linear-gradient(150deg,#FFB347,#F2981C);border-radius:16px;padding:16px 24px 18px;position:relative;
+    border:1px solid #F2981C;box-shadow:var(--shadow);overflow:hidden;
     transition:transform .25s,box-shadow .25s;
   }
   .kpi:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(22,48,90,.13)}
-  .kpi .lb{font-size:12px;letter-spacing:.2em;color:var(--orange);font-weight:700}
-  .kpi .nm{font-size:38px;font-weight:800;line-height:1.2;color:var(--orange);font-variant-numeric:tabular-nums}
-  .kpi .nm.acc{color:var(--orange)}
-  .kpi.first{background:linear-gradient(150deg,#FFB347,#F2981C);border-color:#F2981C}
-  .kpi.first .lb{color:rgba(255,255,255,.92)}
-  .kpi.first .nm{color:#fff}
+  .kpi .lb{font-size:12px;letter-spacing:.2em;color:rgba(255,255,255,.95);font-weight:700}
+  .kpi .nm{font-size:38px;font-weight:800;line-height:1.2;color:#fff;font-variant-numeric:tabular-nums}
+  .kpi .nm.acc{color:#fff}
+
 
   /* 分区题头 */
   .sec-head{display:flex;align-items:baseline;gap:14px;margin:56px 0 18px}
@@ -318,8 +323,10 @@
       <span class="urltext">yuanye-z.github.io/yuanye-kk</span>
     </div>
 
+    <button class="refresh-tag" id="refreshTag" type="button" title="刷新页面，取最新内容">刷新</button>
+
     <div class="sidefoot">
-      供内部阅 感谢关注
+      内部阅览 感谢关注
     </div>
   </aside>
 
@@ -329,7 +336,7 @@
       <div class="hero-in">
         <div class="hero-text">
           <div class="title-row">
-            <img class="title-avatar" src="img/avatar_round.png" alt="原野朝">
+            <img class="title-avatar" src="img/avatar_sq.png" alt="原野朝">
             <h1>原野<span class="o">朝</span></h1>
             <span class="lead">知识库 · 视野窗</span>
           </div>
@@ -542,6 +549,14 @@ const wbox = document.getElementById("wtrack");
   wbox.appendChild(g);
 });
 /* 链接未配：作品区只展示封面，点击不跳转 */
+
+/* 刷新小标签：带时间戳强刷，绕过缓存 */
+const rt = document.getElementById("refreshTag");
+if(rt) rt.addEventListener("click", () => {
+  const u = new URL(location.href);
+  u.searchParams.set("v", Date.now());
+  location.replace(u.toString());
+});
 
 const RHYTHM = [{d:"12-20",n:6},{d:"12-21",n:6},{d:"12-22",n:6},{d:"12-23",n:6},{d:"12-24",n:6},{d:"12-25",n:6}];
 const bars = document.getElementById("bars");
