@@ -77,22 +77,22 @@ renderToday();
 
 /* 公众号文章区：文章由原野复制链接发来，此处按链接归类（智能域 / 公共域） */
 const MP_ARTICLES = [
-  {title:"先规划，再动手：我的 WorkBuddy 工作台（可复制）", src:"糖果的智能体", url:"https://mp.weixin.qq.com/s/G_t-fPID8f_6WDPjqyy6pg", zone:"ai"},
-  {title:"WorkBuddy 100 条场景分类提示词，建议收藏（附完整 PDF）", src:"派蒙的数分笔记", url:"https://mp.weixin.qq.com/s/K5qP5Uo3ShQ2XhZsVTxKnw", zone:"ai"},
-  {title:"太强了！WorkBuddy 直接把我的整个工作台搭出来了（详细教程版）", src:"自动研习局", url:"https://mp.weixin.qq.com/s/hPLBVXBt3-JxW87pz1UlHA", zone:"ai"},
-  {title:"GPT6.3 保姆级教程，手把手教你把一个想法做成视频（附提示词）", src:"无书AIGC", url:"https://mp.weixin.qq.com/s/SEdVbKVZ8WvbKljnu5PU4Q", zone:"ai"},
-  {title:"不用羡慕 GPT-6.3 Astra 了！实测 5 组真实素材，纳米Work太能打了", src:"丶平凡世界", url:"https://mp.weixin.qq.com/s/QalgrjzUTj3ZFtQpkf4qmg", zone:"ai"},
+  {title:"先规划，再动手：我的WorkBuddy工作台（可复制）", src:"糖果的智能体", url:"https://mp.weixin.qq.com/s/G_t-fPID8f_6WDPjqyy6pg", zone:"ai"},
+  {title:"WorkBuddy100条场景分类提示词，建议收藏（附完整PDF）", src:"派蒙的数分笔记", url:"https://mp.weixin.qq.com/s/K5qP5Uo3ShQ2XhZsVTxKnw", zone:"ai"},
+  {title:"太强了！WorkBuddy直接把我的整个工作台搭出来了（详细教程版）", src:"自动研习局", url:"https://mp.weixin.qq.com/s/hPLBVXBt3-JxW87pz1UlHA", zone:"ai"},
+  {title:"GPT6.3保姆级教程，手把手教你把一个想法做成视频（附提示词）", src:"无书AIGC", url:"https://mp.weixin.qq.com/s/SEdVbKVZ8WvbKljnu5PU4Q", zone:"ai"},
+  {title:"不用羡慕 GPT-6.3 Astra 了！实测 5 组真实素材，纳米Work太能打了。", src:"李岳AI", url:"https://mp.weixin.qq.com/s/QalgrjzUTj3ZFtQpkf4qmg", zone:"ai"},
   {title:"ima+浏览器，手把手教你把刷到的网页一键存进知识库（超详细保姆教程）", src:"宇飞用AI", url:"https://mp.weixin.qq.com/s/0H3nPc2jzK2CxZ81eopADg", zone:"ai"},
   {title:"Workbuddy 万字保姆级教程！", src:"Git源宝", url:"https://mp.weixin.qq.com/s/wsMB8kwMf8ZNajzMbsPUDg", zone:"ai"},
-  {title:"用 WorkBuddy 做了四家公司，小但是赚.钱……（附完整流程）", src:"小熙的AI", url:"https://mp.weixin.qq.com/s/60iqpK9odN4-Bq6At7irQA", zone:"ai"},
-  {title:"2026 男女爽感排行对比", src:"陆家嘴金融圈", url:"https://mp.weixin.qq.com/s/7IxPW6VYHenFmvnLqGkNbA", zone:"pub"},
+  {title:"用WorkBuddy做了四家公司，小但是赚.钱……（附完整流程）", src:"小熙的AI", url:"https://mp.weixin.qq.com/s/60iqpK9odN4-Bq6At7irQA", zone:"ai"},
+  {title:"2026男女爽感排行对比", src:"陆家嘴金融圈", url:"https://mp.weixin.qq.com/s/7IxPW6VYHenFmvnLqGkNbA", zone:"pub"},
   {title:"人生七大定律：把一切交给时间", src:"师墨北", url:"https://mp.weixin.qq.com/s/ZtMN2m8B2F27SPs_DmSEqg", zone:"pub"},
   {title:"永远不要跟任何人谈论自己的孩子，好的坏的都不谈，有正事的家长，谁天天聊自己孩子，只有那种拿孩子证明自己的人，才把孩子当谈资", src:"品读时刻", url:"https://mp.weixin.qq.com/s/uMW5nwRFrpPDft6PsQH4mg", zone:"pub"},
-  {title:"值得珍藏！《投资最重要的事》100 段精华", src:"投资家", url:"https://mp.weixin.qq.com/s/OilYzjImy6PgZbo2I90ItA", zone:"pub"},
+  {title:"值得珍藏！《投资最重要的事》100段精华", src:"投资家", url:"https://mp.weixin.qq.com/s/OilYzjImy6PgZbo2I90ItA", zone:"pub"},
   {title:"一位母亲告诫儿子：“娶妻，可以娶贫、娶拙、娶矮、娶丑，都无妨。唯独一种女人，千万别娶——心怨。”", src:"一生必读", url:"https://mp.weixin.qq.com/s/uN5PJpzVYNtF91AVPJbmrw", zone:"pub"},
-  {title:"如何成为一个逻辑清晰的人？（8000 字干货）", src:"Karen新品类研究", url:"https://mp.weixin.qq.com/s/JuQ2nDTh63Gz1R6uVnoW0w", zone:"pub"},
-  {title:"00 后男生在深圳手握 500 套房源，月入近百万；5 年前到广东在工地打工、住城中村；创业时从 6 点干到 23 点，当二房东曾被吓坏，“人命最重要”", src:"南方都市报", url:"https://mp.weixin.qq.com/s/TAeLV6oRN36ud3hX8Nr0yw", zone:"pub"},
-  {title:"股票分析体系（从未如此详尽）", src:"VC/PE/MA金融圈", url:"https://mp.weixin.qq.com/s/CNVc5hLiH-2ygcGCnzc9Zw", zone:"pub"}
+  {title:"如何成为一个逻辑清晰的人？（8000字干货）", src:"Karen新品类研究", url:"https://mp.weixin.qq.com/s/JuQ2nDTh63Gz1R6uVnoW0w", zone:"pub"},
+  {title:"00后男生在深圳手握500套房源，月入近百万；5年前到广东在工地打工、住城中村；创业时从6点干到23点，当二房东曾被吓坏，“人命最重要”", src:"南方都市报", url:"https://mp.weixin.qq.com/s/TAeLV6oRN36ud3hX8Nr0yw", zone:"pub"},
+  {title:"股票分析体系(从未如此详尽)", src:"VC/PE/MA金融圈", url:"https://mp.weixin.qq.com/s/CNVc5hLiH-2ygcGCnzc9Zw", zone:"pub"}
 ];
 function renderMp(){
   const ai = document.getElementById("mpAiList"), pub = document.getElementById("mpPubList");
