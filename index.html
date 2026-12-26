@@ -206,6 +206,8 @@
   .sec-head .t{font-size:20px;font-weight:800;letter-spacing:.22em;color:var(--blue-ink)}
   .sec-head .c{font-size:12.5px;color:var(--muted);letter-spacing:.06em}
   .sec-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);transform:translateY(-4px)}
+  .sec-head.toc-head{padding-left:25px}
+  .sec-head.toc-head .t{font-size:22px}
 
   /* 目录：书页式行表 */
   .toc{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
@@ -278,6 +280,7 @@
     .kpi{padding:14px 18px 16px}
     .kpi .nm{font-size:32px}
     .row-head{flex-wrap:wrap;gap:8px 12px;padding:16px 18px}
+    .sec-head.toc-head{padding-left:19px}
     .row-name{flex:0 0 auto}
     .row-note{flex:1 0 100%;order:5;padding-left:46px}
     .row-body{padding:0 18px 18px 46px}
@@ -385,7 +388,7 @@
       </div>
 
       <main id="toc">
-        <div class="sec-head"><span class="t">目录</span><span class="c">库名与篇名可见，正文不示</span></div>
+        <div class="sec-head toc-head"><span class="t">目录</span><span class="c">库名与篇名可见，正文不示</span></div>
         <div class="toc" id="toc-list">
     <div class="row">
       <div class="row-head">
