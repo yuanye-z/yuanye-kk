@@ -105,7 +105,31 @@
   }
   .hero-in{position:relative;z-index:1;max-width:1060px;margin:0 auto;display:flex;gap:34px;align-items:flex-start;justify-content:space-between}
   .hero-text{min-width:0;flex:1 1 auto}
-  .works{flex:0 0 300px;max-width:300px;margin-left:-86px}
+  .works{flex:0 0 520px;max-width:520px;display:flex;gap:14px;align-items:flex-start;margin-right:-40px}
+  .works-col{flex:0 0 280px;max-width:280px}
+  /* 公众号文章区：长方形，上下两域 */
+  .mp{flex:1 1 auto;min-width:0;margin-top:8px}
+  .mp-head{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+  .mp-head .wc{font-size:11px;color:#A9C6F0;letter-spacing:.08em}
+  .mp-box{
+    display:flex;flex-direction:column;gap:8px;height:300px;
+    border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:8px;
+    background:rgba(12,30,60,.18);overflow:hidden;
+  }
+  .mp-zone{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+  .mp-zone .zh{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex:0 0 auto}
+  .mp-zone .zt{font-size:11px;font-weight:800;letter-spacing:.14em;color:#FFC061}
+  .mp-zone .zn{font-size:10.5px;color:#A9C6F0}
+  .mp-list{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:5px}
+  .mp-item{
+    display:flex;flex-direction:column;gap:1px;padding:4px 8px;border-radius:8px;cursor:pointer;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+    transition:background .2s,border-color .2s;
+  }
+  .mp-item:hover{background:rgba(242,152,28,.18);border-color:rgba(242,152,28,.6)}
+  .mp-item .mt{font-size:11.5px;line-height:1.4;color:#EAF2FE;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .mp-item .ms{font-size:10.5px;color:#A9C6F0;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mp-empty{font-size:11px;color:#A9C6F0;line-height:1.6;padding:4px 2px}
   .works-head{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin-bottom:10px}
   .works-head .wc{font-size:11px;color:#A9C6F0;letter-spacing:.08em}
   .works-list{position:relative;overflow:hidden;height:368px}
@@ -294,7 +318,9 @@
     .sidefoot{display:none}
     .hero{padding:36px 18px 80px}
     .hero-in{flex-direction:column;gap:24px}
-    .works{flex:none;max-width:none;width:100%;margin-left:0}
+    .works{flex:none;max-width:none;width:100%;flex-direction:column}
+    .works-col{flex:none;max-width:none;width:100%}
+    .mp-box{height:auto;max-height:340px}
   }
   @media (max-width:700px){
     .kpis-row{flex-direction:column;align-items:stretch;gap:12px;margin-top:0}
@@ -390,13 +416,29 @@
         </div>
 
         <div class="works" id="works">
-          <div class="works-head">
-            <span class="wc">点击看视频号</span>
+          <div class="mp" id="mp">
+            <div class="mp-head">
+              <span class="wc">公众号</span>
+            </div>
+            <div class="mp-box">
+              <div class="mp-zone" id="mpAi">
+                <div class="zh"><span class="zt">智能域</span><span class="zn">AI · 智能</span></div>
+                <div class="mp-list" id="mpAiList"><div class="mp-empty">暂无 AI 智能类文章。原野发来公众号链接后，由沃克邦迪补录。</div></div>
+              </div>
+              <div class="mp-zone" id="mpPub">
+                <div class="zh"><span class="zt">公共域</span><span class="zn">AI 以外</span></div>
+                <div class="mp-list" id="mpPubList"><div class="mp-empty">暂无文章。原野发来公众号链接后，由沃克邦迪补录。</div></div>
+              </div>
+            </div>
           </div>
-          <div class="works-list">
-            <div class="wtrack" id="wtrack"></div>
+          <div class="works-col">
+            <div class="works-head">
+              <span class="wc">点击看视频号</span>
+            </div>
+            <div class="works-list">
+              <div class="wtrack" id="wtrack"></div>
+            </div>
           </div>
-
         </div>
       </div>
     </header>
@@ -556,6 +598,26 @@ function renderToday() {
 renderToday();
 /* 零点跨日：每秒比对日期，变了就重渲染（含日期与内容） */
 setInterval(() => { if (_fmtDay(new Date()) !== _curDay) renderToday(); }, 1000);
+
+/* 公众号文章区：文章由原野复制链接发来，此处按链接归类（智能域 / 公共域） */
+const MP_ARTICLES = [
+  /* 例：{title:"", src:"公众号名称", url:"https://mp.weixin.qq.com/...", zone:"ai"}   zone: "ai"=智能域  "pub"=公共域 */
+];
+function renderMp(){
+  const ai = document.getElementById("mpAiList"), pub = document.getElementById("mpPubList");
+  if(!ai || !pub) return;
+  const mk = (list, zone) => {
+    const arr = (MP_ARTICLES || []).filter(x => (x.zone || "pub") === zone);
+    if(!arr.length){
+      list.innerHTML = `<div class="mp-empty">${zone==="ai" ? "暂无 AI 智能类文章。" : "暂无文章。"}</div>`;
+      return;
+    }
+    list.innerHTML = arr.map(a => `<a class="mp-item" href="${a.url}" target="_blank" rel="noopener" title="${(a.title||"").replace(/"/g,"&quot;")}"><span class="mt">${a.title}</span><span class="ms">${a.src || "公众号"}</span></a>`).join("");
+  };
+  mk(ai, "ai");
+  mk(pub, "pub");
+}
+renderMp();
 
 /* 已发布作品（高播放优先）：封面用第18天定版图，点击开视频号主页 */
 const WORKS = [
