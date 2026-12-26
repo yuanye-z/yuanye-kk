@@ -405,7 +405,7 @@
   /* 书封：两卡同底色同尺寸；左右分栏铺满整片蓝区 */
   .rd-cover{
     position:relative;overflow:hidden;
-    min-height:188px;padding:24px 26px 22px;
+    min-height:206px;padding:24px 26px 22px;
     display:grid;grid-template-columns:minmax(0,1fr) auto;
     grid-template-rows:1fr auto;gap:0 16px;align-items:end;
     background:linear-gradient(150deg,#2E5DA6 0%,#1C3D70 55%,#12294C 100%);
@@ -437,6 +437,13 @@
   }
   .rd-theme{margin:0 0 9px;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#FFC061}
   .rd-line{margin:0;font-size:11.5px;line-height:1.72;letter-spacing:.02em;color:#A9C4E8}
+  /* 品牌署名：一行小字压在书封左下，与封面底部胶囊同一口径 */
+  .rc-brand{
+    display:flex;align-items:center;gap:6px;margin:13px 0 0;
+    font-size:9.5px;font-weight:800;letter-spacing:.2em;color:rgba(255,255,255,.44);
+  }
+  .rc-brand i{font-style:normal;color:var(--orange);opacity:.85;letter-spacing:0}
+  .rc-brand span:first-child{color:rgba(255,255,255,.62)}
 
   /* 右栏：大字号数字，坐底对齐，占住右侧蓝区 */
   .rc-num{
