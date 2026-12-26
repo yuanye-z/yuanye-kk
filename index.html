@@ -246,6 +246,15 @@
   .sec-head.toc-head{padding-left:25px}
   .sec-head.toc-head .t{font-size:22px}
 
+  /* 两栏题头：居中 */
+  .col-head{justify-content:center;margin:0 0 14px}
+  .col-head::after{display:none}
+  .col-head .t{font-size:18px;letter-spacing:.28em;color:var(--blue-ink)}
+  .col-head .t::before,.col-head .t::after{
+    content:"";display:inline-block;width:26px;height:1px;background:var(--line);
+    vertical-align:middle;margin:0 12px;
+  }
+
   /* 两栏：左七库、右法律专区 */
   .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
 
@@ -281,8 +290,15 @@
 
   /* 法律专区：沿用七库同一套卡与行表，仅标题行与脚注另设 */
   .law{display:flex;flex-direction:column}
-  .law-title{display:flex;align-items:center;gap:14px;padding:17px 20px}
-  .law-title .row-name{flex:1 1 auto}
+  .law-src{display:flex;flex-direction:column;gap:2px}
+  .law-src a{
+    display:flex;align-items:baseline;gap:8px;padding:7px 8px;border-radius:8px;
+    text-decoration:none;font-size:12.5px;font-weight:700;color:var(--blue-ink);
+    line-height:1.5;letter-spacing:.01em;transition:.16s;
+  }
+  .law-src a em{font-style:normal;font-weight:600;font-size:11px;color:var(--muted);margin-left:auto;white-space:nowrap}
+  .law-src a:hover{background:var(--orange-soft)}
+  .law-src a:hover em{color:var(--orange-deep)}
   .law .row-body{display:none}
   .law .row.on .row-body{display:block}
   .law-note{font-size:11px;color:var(--muted);letter-spacing:.02em;line-height:1.7;margin:0 20px;padding:10px 0 14px;border-top:1px dashed var(--line)}
@@ -472,8 +488,9 @@
       </div>
 
       <main id="toc">
-        <div class="sec-head toc-head"><span class="t">目录</span></div>
         <div class="duo">
+        <div class="col">
+        <div class="sec-head col-head"><span class="t">知识库</span></div>
         <div class="toc" id="toc-list">
     <div class="row">
       <div class="row-head" role="button" tabindex="0">
@@ -546,15 +563,28 @@
       <div class="row-body"><ul class="files"><li class="more">内部库，仅原野与沃克邦迪可阅</li></ul></div>
     </div>
       </div>
+      </div>
 
+      <div class="col">
+      <div class="sec-head col-head"><span class="t">法律库</span></div>
       <aside class="toc law" id="law">
-        <div class="law-title">
-          <span class="seq seq-a">律</span>
-          <span class="row-name">法律专区</span>
-          <span class="row-note">只用名称 · 点开读官方全文</span>
-          <span class="row-cnt">11 部</span>
+        <div class="row on">
+          <div class="row-head" role="button" tabindex="0">
+            <span class="seq seq-a">00</span>
+            <span class="row-name">法律索引</span>
+            <span class="row-note">链接均取自官方机构</span>
+            <span class="row-cnt">3 家</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </div>
+          <div class="row-body">
+            <div class="law-src">
+              <a href="https://flk.npc.gov.cn/" target="_blank" rel="noopener noreferrer">全国人大常委会<em>国家法律法规数据库</em></a>
+              <a href="https://www.cac.gov.cn/" target="_blank" rel="noopener noreferrer">国家互联网信息办公室<em>规章与规范性文件</em></a>
+              <a href="https://www.gov.cn/" target="_blank" rel="noopener noreferrer">中国政府网<em>行政法规与国务院文件</em></a>
+            </div>
+          </div>
         </div>
-          <div class="row on">
+          <div class="row">
             <div class="row-head" role="button" tabindex="0">
               <span class="seq seq-a">01</span>
               <span class="row-name">网络与网站</span>
@@ -607,6 +637,7 @@
 
         <p class="law-note">仅列法规名称，不作条文摘录与解释；点开为官方检索结果，原文以官方发布为准。所引作品与文章版权归原作者，如涉不当，联系即撤。</p>
       </aside>
+      </div>
       </div>
       </main>
 
