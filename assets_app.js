@@ -1,36 +1,22 @@
 /* 今日看点：当日更新，滚动展示 */
 const TODAY_DATA = {
   "2026-12-25": [
-    ["人民日报","尽我所能，也敬我不能。","http://search.people.cn/s/?keyword=%E5%B0%BD%E6%88%91%E6%89%80%E8%83%BD%EF%BC%8C%E4%B9%9F%E6%95%AC%E6%88%91%E4%B8%8D%E8%83%BD%E3%80%82"],
-    ["人民日报","时间在倒数，我们仍向前。","http://search.people.cn/s/?keyword=%E6%97%B6%E9%97%B4%E5%9C%A8%E5%80%92%E6%95%B0%EF%BC%8C%E6%88%91%E4%BB%AC%E4%BB%8D%E5%90%91%E5%89%8D%E3%80%82"],
-    ["人民日报","昨日不可追，明日须臾期。纵有疾风起，花开终有时。","http://search.people.cn/s/?keyword=%E6%98%A8%E6%97%A5%E4%B8%8D%E5%8F%AF%E8%BF%BD%EF%BC%8C%E6%98%8E%E6%97%A5%E9%A1%BB%E8%87%BE%E6%9C%9F%E3%80%82%E7%BA%B5%E6%9C%89%E7%96%BE%E9%A3%8E%E8%B5%B7%EF%BC%8C%E8%8A%B1%E5%BC%80%E7%BB%88%E6%9C%89%E6%97%B6%E3%80%82"],
-    ["人民日报","你走过的每一步，都算数。","http://search.people.cn/s/?keyword=%E4%BD%A0%E8%B5%B0%E8%BF%87%E7%9A%84%E6%AF%8F%E4%B8%80%E6%AD%A5%EF%BC%8C%E9%83%BD%E7%AE%97%E6%95%B0%E3%80%82"],
-    ["人民日报","教育的智慧，不在于把每一分钟填满，而在于把每一分钟用对。","http://search.people.cn/s/?keyword=%E6%95%99%E8%82%B2%E7%9A%84%E6%99%BA%E6%85%A7%EF%BC%8C%E4%B8%8D%E5%9C%A8%E4%BA%8E%E6%8A%8A%E6%AF%8F%E4%B8%80%E5%88%86%E9%92%9F%E5%A1%AB%E6%BB%A1%EF%BC%8C%E8%80%8C%E5%9C%A8%E4%BA%8E%E6%8A%8A%E6%AF%8F%E4%B8%80%E5%88%86%E9%92%9F%E7%94%A8%E5%AF%B9%E3%80%82"],
-    ["人民日报","技术可以帮助人创造美，却不能代替人判断什么是美。","http://search.people.cn/s/?keyword=%E6%8A%80%E6%9C%AF%E5%8F%AF%E4%BB%A5%E5%B8%AE%E5%8A%A9%E4%BA%BA%E5%88%9B%E9%80%A0%E7%BE%8E%EF%BC%8C%E5%8D%B4%E4%B8%8D%E8%83%BD%E4%BB%A3%E6%9B%BF%E4%BA%BA%E5%88%A4%E6%96%AD%E4%BB%80%E4%B9%88%E6%98%AF%E7%BE%8E%E3%80%82"],
-    ["主流媒体","人民日报评「心疼打工人」","http://www.news.cn/search/?keyword=%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%E8%AF%84%E3%80%8C%E5%BF%83%E7%96%BC%E6%89%93%E5%B7%A5%E4%BA%BA%E3%80%8D"],
-    ["主流媒体","AI「明星恋人」玩梗还是越界","http://www.news.cn/search/?keyword=AI%E3%80%8C%E6%98%8E%E6%98%9F%E6%81%8B%E4%BA%BA%E3%80%8D%E7%8E%A9%E6%A2%97%E8%BF%98%E6%98%AF%E8%B6%8A%E7%95%8C"],
-    ["主流媒体","Anthropic 警告：把思考交给机器，长期可能削弱独立思考","http://www.news.cn/search/?keyword=Anthropic%20%E8%AD%A6%E5%91%8A%EF%BC%9A%E6%8A%8A%E6%80%9D%E8%80%83%E4%BA%A4%E7%BB%99%E6%9C%BA%E5%99%A8%EF%BC%8C%E9%95%BF%E6%9C%9F%E5%8F%AF%E8%83%BD%E5%89%8A%E5%BC%B1%E7%8B%AC%E7%AB%8B%E6%80%9D%E8%80%83"],
-    ["主流媒体","今晚 24 时油价下调（年内第 8 次下降）","http://www.news.cn/search/?keyword=%E4%BB%8A%E6%99%9A%2024%20%E6%97%B6%E6%B2%B9%E4%BB%B7%E4%B8%8B%E8%B0%83%EF%BC%88%E5%B9%B4%E5%86%85%E7%AC%AC%208%20%E6%AC%A1%E4%B8%8B%E9%99%8D%EF%BC%89"],
-    ["抖音","你连称为我对手的资格都没有","https://www.douyin.com/search/%E4%BD%A0%E8%BF%9E%E7%A7%B0%E4%B8%BA%E6%88%91%E5%AF%B9%E6%89%8B%E7%9A%84%E8%B5%84%E6%A0%BC%E9%83%BD%E6%B2%A1%E6%9C%89"],
-    ["公众号","人民日报夜读：别错过生活中「想做一件事」的瞬间","https://weixin.sogou.com/weixin?type=2&query=%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%E5%A4%9C%E8%AF%BB%EF%BC%9A%E5%88%AB%E9%94%99%E8%BF%87%E7%94%9F%E6%B4%BB%E4%B8%AD%E3%80%8C%E6%83%B3%E5%81%9A%E4%B8%80%E4%BB%B6%E4%BA%8B%E3%80%8D%E7%9A%84%E7%9E%AC%E9%97%B4"]
+    ["人民日报","尽我所能，也敬我不能。","https://www.peopleapp.com/column/30053813311-500007838489","人民日报客户端"],
+    ["人民日报","时间在倒数，我们仍向前。","https://www.peopleapp.com/column/30053813311-500007838489","人民日报客户端"],
+    ["人民日报","昨日不可追，明日须臾期。纵有疾风起，花开终有时。","https://www.peopleapp.com/column/30053813311-500007838489","人民日报客户端"],
+    ["人民日报","你走过的每一步，都算数。","https://www.peopleapp.com/column/30053813311-500007838489","人民日报客户端"],
+    ["人民日报","技术可以帮助人创造美，却不能代替人判断什么是美。","http://m2.people.cn/news/default.html?s=MV8xXzQwODUyNzg1XzQ2MTUyOV8xNzk3NDU5NjUw&from=tencent","人民日报 12-17 05版"],
+    ["人民日报","教育不是把每一分钟都填满。","https://news.yunnan.cn/system/2026/12/24/034230591.shtml","人民日报 12-24 05版 权若青"],
+    ["羊城晚报","向外求而不得，向内求，生生不息。","https://ep.ycwb.com/epaper/ycwb/h5/html5/2026-12/13/content_2980_775347.htm","羊城晚报 12-13 曹林"],
+    ["羊城晚报","在互联网上，没有什么感动能超过一天。","https://ep.ycwb.com/epaper/ycwb/h5/html5/2026-12/13/content_2980_775347.htm","羊城晚报 12-13 曹林"],
+    ["羊城晚报","防诈最后一道闸门，是克制贪念、尊重常识。","https://ep.ycwb.com/epaper/ycwb/h5/html5/2026-12/24/content_2974_776580.htm","羊城晚报 12-24 林如敏"]
   ],
   "2026-12-26": [
-    ["人民日报","把眼前的小事做好，剩下的交给时间。","http://search.people.cn/s/?keyword=%E6%8A%8A%E7%9C%BC%E5%89%8D%E7%9A%84%E5%B0%8F%E4%BA%8B%E5%81%9A%E5%A5%BD%EF%BC%8C%E5%89%A9%E4%B8%8B%E7%9A%84%E4%BA%A4%E7%BB%99%E6%97%B6%E9%97%B4%E3%80%82"],
-    ["人民日报","不必焦虑追赶别人的脚步，安心走好自己的路。","http://search.people.cn/s/?keyword=%E4%B8%8D%E5%BF%85%E7%84%A6%E8%99%91%E8%BF%BD%E8%B5%B6%E5%88%AB%E4%BA%BA%E7%9A%84%E8%84%9A%E6%AD%A5%EF%BC%8C%E5%AE%89%E5%BF%83%E8%B5%B0%E5%A5%BD%E8%87%AA%E5%B7%B1%E7%9A%84%E8%B7%AF%E3%80%82"],
-    ["人民日报","与其提前担忧，不如抓住那份决心。","http://search.people.cn/s/?keyword=%E4%B8%8E%E5%85%B6%E6%8F%90%E5%89%8D%E6%8B%85%E5%BF%A7%EF%BC%8C%E4%B8%8D%E5%A6%82%E6%8A%93%E4%BD%8F%E9%82%A3%E4%BB%BD%E5%86%B3%E5%BF%83%E3%80%82"],
-    ["人民日报","只有留出空间，才能不断吸收新的认知。","http://search.people.cn/s/?keyword=%E5%8F%AA%E6%9C%89%E7%95%99%E5%87%BA%E7%A9%BA%E9%97%B4%EF%BC%8C%E6%89%8D%E8%83%BD%E4%B8%8D%E6%96%AD%E5%90%B8%E6%94%B6%E6%96%B0%E7%9A%84%E8%AE%A4%E7%9F%A5%E3%80%82"],
-    ["人民日报","夜读｜回答26个「人生问题」，盘点你的2026","http://search.people.cn/s/?keyword=%E5%A4%9C%E8%AF%BB%EF%BD%9C%E5%9B%9E%E7%AD%9426%E4%B8%AA%E3%80%8C%E4%BA%BA%E7%94%9F%E9%97%AE%E9%A2%98%E3%80%8D%EF%BC%8C%E7%9B%98%E7%82%B9%E4%BD%A0%E7%9A%842026"],
-    ["主流媒体","人民日报评「心疼打工人」","http://www.news.cn/search/?keyword=%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%E8%AF%84%E3%80%8C%E5%BF%83%E7%96%BC%E6%89%93%E5%B7%A5%E4%BA%BA%E3%80%8D"],
-    ["主流媒体","AI「明星恋人」玩梗还是越界","http://www.news.cn/search/?keyword=AI%E3%80%8C%E6%98%8E%E6%98%9F%E6%81%8B%E4%BA%BA%E3%80%8D%E7%8E%A9%E6%A2%97%E8%BF%98%E6%98%AF%E8%B6%8A%E7%95%8C"],
-    ["主流媒体","Anthropic 警告：把思考交给机器，长期可能削弱独立思考","http://www.news.cn/search/?keyword=Anthropic%20%E8%AD%A6%E5%91%8A%EF%BC%9A%E6%8A%8A%E6%80%9D%E8%80%83%E4%BA%A4%E7%BB%99%E6%9C%BA%E5%99%A8%EF%BC%8C%E9%95%BF%E6%9C%9F%E5%8F%AF%E8%83%BD%E5%89%8A%E5%BC%B1%E7%8B%AC%E7%AB%8B%E6%80%9D%E8%80%83"],
-    ["主流媒体","今晚 24 时油价下调（年内第 8 次下降）","http://www.news.cn/search/?keyword=%E4%BB%8A%E6%99%9A%2024%20%E6%97%B6%E6%B2%B9%E4%BB%B7%E4%B8%8B%E8%B0%83%EF%BC%88%E5%B9%B4%E5%86%85%E7%AC%AC%208%20%E6%AC%A1%E4%B8%8B%E9%99%8D%EF%BC%89"],
-    ["小红书","年度关键词：手搓","https://www.xiaohongshu.com/search_result?keyword=%E5%B9%B4%E5%BA%A6%E5%85%B3%E9%94%AE%E8%AF%8D%EF%BC%9A%E6%89%8B%E6%90%93"],
-    ["小红书","citysit 城市漫坐","https://www.xiaohongshu.com/search_result?keyword=citysit%20%E5%9F%8E%E5%B8%82%E6%BC%AB%E5%9D%90"],
-    ["公众号","成长从来不是一路加码，懂得留白，才走得长久。","https://weixin.sogou.com/weixin?type=2&query=%E6%88%90%E9%95%BF%E4%BB%8E%E6%9D%A5%E4%B8%8D%E6%98%AF%E4%B8%80%E8%B7%AF%E5%8A%A0%E7%A0%81%EF%BC%8C%E6%87%82%E5%BE%97%E7%95%99%E7%99%BD%EF%BC%8C%E6%89%8D%E8%B5%B0%E5%BE%97%E9%95%BF%E4%B9%85%E3%80%82"],
-    ["公众号","从容的内核，是分得清：什么是责任，什么是滋养。","https://weixin.sogou.com/weixin?type=2&query=%E4%BB%8E%E5%AE%B9%E7%9A%84%E5%86%85%E6%A0%B8%EF%BC%8C%E6%98%AF%E5%88%86%E5%BE%97%E6%B8%85%EF%BC%9A%E4%BB%80%E4%B9%88%E6%98%AF%E8%B4%A3%E4%BB%BB%EF%BC%8C%E4%BB%80%E4%B9%88%E6%98%AF%E6%BB%8B%E5%85%BB%E3%80%82"],
-    ["抖音","用一篇长文回顾我的2026","https://www.douyin.com/search/%E7%94%A8%E4%B8%80%E7%AF%87%E9%95%BF%E6%96%87%E5%9B%9E%E9%A1%BE%E6%88%91%E7%9A%842026"],
-    ["抖音","你到底在为谁等待","https://www.douyin.com/search/%E4%BD%A0%E5%88%B0%E5%BA%95%E5%9C%A8%E4%B8%BA%E8%B0%81%E7%AD%89%E5%BE%85"],
-    ["抖音","少用你的思想来衡量我的痛苦","https://www.douyin.com/search/%E5%B0%91%E7%94%A8%E4%BD%A0%E7%9A%84%E6%80%9D%E6%83%B3%E6%9D%A5%E8%A1%A1%E9%87%8F%E6%88%91%E7%9A%84%E7%97%9B%E8%8B%A6"]
+    ["人民日报","把行动交给现在，把结果交给时间。","https://www.peopleapp.com/column/30035369883-500000527188","人民日报夜读"],
+    ["人民日报","所有光芒的背后，一定藏着汗水。","https://www.peopleapp.com/column/30035369883-500000527188","人民日报夜读"],
+    ["羊城晚报","“既要、又要、还要”是一个伪问题。","https://ep.ycwb.com/epaper/ycwb/h5/html5/2026-12/20/content_2980_776032.htm","羊城晚报 12-20 曹林"],
+    ["羊城晚报","把一个擅长做到极致，就足以抗拒“既要又要”。","https://ep.ycwb.com/epaper/ycwb/h5/html5/2026-12/20/content_2980_776032.htm","羊城晚报 12-20 曹林"],
+    ["羊城晚报","“慢一点”里有守望与牵挂。","https://ep.ycwb.com/epaper/gdjs/h5/html5/2026-12/15/content_1167_775521.htm","羊城晚报 12-15"],
   ]
 };
 const _pad = n => String(n).padStart(2, "0");
@@ -43,21 +29,16 @@ const _SITE = {
   "抖音": "douyin.com",
   "小红书": "xiaohongshu.com"
 };
-/* 链接一律重算：按「site:官方域名 + 标题关键词」跨站检索，点开即是可读原文列表 */
-const _fixLink = it => {
-  const site = _SITE[it[0]];
-  if (!site) return it[2] || "";
-  const kw = String(it[1]).replace(/[｜|]/g, " ").slice(0, 40);
-  return "https://cn.bing.com/search?q=" + encodeURIComponent(`site:${site} ${kw}`);
-};
+/* 链接即原文地址，不再二次检索；无链接的条目不渲染成可点 */
 let _curDay = "";
 const _td = document.getElementById("today-date");
 const _track = document.getElementById("today-track");
 const _row = it => {
-  const link = _fixLink(it);
+  const link = it[2] || "";
+  const note = it[3] ? `<span class="cite">${it[3]}</span>` : "";
   return link
-    ? `<a class="today-item can" href="${link}" target="_blank" rel="noopener"><span class="src">${it[0]}</span><span class="tx">${it[1]}</span></a>`
-    : `<div class="today-item"><span class="src">${it[0]}</span><span class="tx">${it[1]}</span></div>`;
+    ? `<a class="today-item can" href="${link}" target="_blank" rel="noopener"><span class="src">${it[0]}</span><span class="tx">${it[1]}</span>${note}</a>`
+    : `<div class="today-item"><span class="src">${it[0]}</span><span class="tx">${it[1]}</span>${note}</div>`;
 };
 let _pickDay = "";   /* 空＝跟随当天；否则看指定往期 */
 function renderToday() {
