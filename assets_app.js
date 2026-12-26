@@ -264,11 +264,11 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
       }
     });
   });
-  /* 默认展开：左卡展开「前言」（第 2 段）先给开场，右卡展开「六个路标」（第 1 段） */
+  /* 默认展开：两卡各展开第 1 段（左卡「前言」、右卡「六个路标」） */
   const cards = document.querySelectorAll(".rd");
-  cards.forEach((card, ci)=>{
+  cards.forEach((card)=>{
     const folds = card.querySelectorAll(".fold");
-    const pick = ci === 0 ? folds[1] : folds[0];
+    const pick = folds[0];
     if(pick){ pick.classList.add("open"); const b = pick.querySelector(".fold-h"); if(b) b.setAttribute("aria-expanded","true"); }
   });
 })();
