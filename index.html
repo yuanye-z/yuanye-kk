@@ -247,7 +247,7 @@
   .sec-head.toc-head .t{font-size:22px}
 
   /* 两栏：左七库、右法律专区 */
-  .duo{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:34px;align-items:stretch}
+  .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
 
   /* 目录：书页式行表 */
   .toc{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
@@ -279,14 +279,13 @@
   .files li a{color:#3D5378;text-decoration:none;border-bottom:1px dashed #C9D8EC}
   .files li a:hover{color:var(--orange-deep);border-bottom-color:var(--orange)}
 
-  /* 法律专区：与七库同卡同行表，等高对齐 */
-  .law{display:flex;flex-direction:column;padding-bottom:14px}
-  .law .row-head{cursor:pointer}
-  .law .row-body{display:block;padding:0 20px 14px 64px;background:transparent}
-  .law-groups{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;min-height:0}
+  /* 法律专区：沿用七库同一套卡与行表，仅标题行与脚注另设 */
+  .law{display:flex;flex-direction:column}
   .law-title{display:flex;align-items:center;gap:14px;padding:17px 20px}
   .law-title .row-name{flex:1 1 auto}
-  .law-note{font-size:11px;color:var(--muted);letter-spacing:.02em;line-height:1.7;margin:0 20px;padding-top:10px;border-top:1px dashed var(--line)}
+  .law .row-body{display:none}
+  .law .row.on .row-body{display:block}
+  .law-note{font-size:11px;color:var(--muted);letter-spacing:.02em;line-height:1.7;margin:0 20px;padding:10px 0 14px;border-top:1px dashed var(--line)}
 
   /* 节律 */
   .rhythm-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px 18px;box-shadow:var(--shadow)}
@@ -488,7 +487,7 @@
     </div>
     <div class="row on">
       <div class="row-head" role="button" tabindex="0">
-        <span class="seq seq-b">01</span>
+        <span class="seq seq-a">01</span>
         <span class="row-name">项目库</span>
         <span class="row-note">手头之事，成则归藏</span>
         <span class="row-cnt">6 项</span>
@@ -508,7 +507,7 @@
     </div>
     <div class="row">
       <div class="row-head" role="button" tabindex="0">
-        <span class="seq seq-b">03</span>
+        <span class="seq seq-a">03</span>
         <span class="row-name">资源库</span>
         <span class="row-note">采撷所获，备为原料</span>
         <span class="row-cnt">3 项</span>
@@ -528,7 +527,7 @@
     </div>
     <div class="row">
       <div class="row-head" role="button" tabindex="0">
-        <span class="seq seq-b">05</span>
+        <span class="seq seq-a">05</span>
         <span class="row-name">工具箱</span>
         <span class="row-note">法度与器，取用有据</span>
         <span class="row-cnt">4 项</span>
@@ -548,20 +547,19 @@
     </div>
       </div>
 
-      <aside class="law" id="law">
+      <aside class="toc law" id="law">
         <div class="law-title">
           <span class="seq seq-a">律</span>
           <span class="row-name">法律专区</span>
-          <span class="row-note">节选名称 · 点开读官方全文</span>
+          <span class="row-note">只用名称 · 点开读官方全文</span>
+          <span class="row-cnt">11 部</span>
         </div>
-        <div class="law-groups">
-
           <div class="row on">
             <div class="row-head" role="button" tabindex="0">
               <span class="seq seq-a">01</span>
               <span class="row-name">网络与网站</span>
               <span class="row-note">站点运行、信息发布</span>
-            </div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
             <div class="row-body"><ul class="files">
               <li><a href="https://flk.npc.gov.cn/search.html?keyword=%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E6%B3%95" target="_blank" rel="noopener noreferrer">网络安全法</a></li>
               <li><a href="https://flk.npc.gov.cn/search.html?keyword=%E4%BA%92%E8%81%94%E7%BD%91%E4%BF%A1%E6%81%AF%E6%9C%8D%E5%8A%A1%E7%AE%A1%E7%90%86%E5%8A%9E%E6%B3%95" target="_blank" rel="noopener noreferrer">互联网信息服务管理办法</a></li>
@@ -571,10 +569,10 @@
 
           <div class="row">
             <div class="row-head" role="button" tabindex="0">
-              <span class="seq seq-b">02</span>
+              <span class="seq seq-a">02</span>
               <span class="row-name">数据与个人信息</span>
               <span class="row-note">来访数据、来信处理</span>
-            </div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
             <div class="row-body"><ul class="files">
               <li><a href="https://flk.npc.gov.cn/search.html?keyword=%E4%B8%AA%E4%BA%BA%E4%BF%A1%E6%81%AF%E4%BF%9D%E6%8A%A4%E6%B3%95" target="_blank" rel="noopener noreferrer">个人信息保护法</a></li>
               <li><a href="https://flk.npc.gov.cn/search.html?keyword=%E6%95%B0%E6%8D%AE%E5%AE%89%E5%85%A8%E6%B3%95" target="_blank" rel="noopener noreferrer">数据安全法</a></li>
@@ -586,7 +584,7 @@
               <span class="seq seq-a">03</span>
               <span class="row-name">人工智能</span>
               <span class="row-note">生成内容、合成标识</span>
-            </div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
             <div class="row-body"><ul class="files">
               <li><a href="https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm" target="_blank" rel="noopener noreferrer">生成式人工智能服务管理暂行办法</a></li>
               <li><a href="https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm" target="_blank" rel="noopener noreferrer">人工智能生成合成内容标识办法</a></li>
@@ -596,10 +594,10 @@
 
           <div class="row">
             <div class="row-head" role="button" tabindex="0">
-              <span class="seq seq-b">04</span>
+              <span class="seq seq-a">04</span>
               <span class="row-name">内容与版权</span>
               <span class="row-note">转载界限、未成年人</span>
-            </div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
             <div class="row-body"><ul class="files">
               <li><a href="https://flk.npc.gov.cn/search.html?keyword=%E8%91%97%E4%BD%9C%E6%9D%83%E6%B3%95" target="_blank" rel="noopener noreferrer">著作权法</a></li>
               <li><a href="https://flk.npc.gov.cn/search.html?keyword=%E4%BF%A1%E6%81%AF%E7%BD%91%E7%BB%9C%E4%BC%A0%E6%92%AD%E6%9D%83%E4%BF%9D%E6%8A%A4%E6%9D%A1%E4%BE%8B" target="_blank" rel="noopener noreferrer">信息网络传播权保护条例</a></li>
@@ -607,7 +605,6 @@
             </ul></div>
           </div>
 
-        </div>
         <p class="law-note">仅列法规名称，不作条文摘录与解释；点开为官方检索结果，原文以官方发布为准。所引作品与文章版权归原作者，如涉不当，联系即撤。</p>
       </aside>
       </div>
