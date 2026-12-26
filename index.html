@@ -238,13 +238,21 @@
 
   /* 节律 */
   .rhythm-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px 18px;box-shadow:var(--shadow)}
-  .rhythm-bars{display:flex;align-items:flex-end;gap:14px;height:120px;padding-bottom:26px}
+  .rhythm-bars{display:flex;align-items:flex-end;gap:14px;height:120px;padding-bottom:26px;padding-top:42px}
   .bar{
     flex:1;background:linear-gradient(180deg,#FFC061,#F2981C);border-radius:8px 8px 3px 3px;
     min-height:4px;transition:height 1s cubic-bezier(.2,.8,.2,1);position:relative;
     box-shadow:0 6px 14px rgba(242,152,28,.2);
   }
   .bar span{position:absolute;bottom:-23px;left:0;right:0;text-align:center;font-size:11px;font-weight:600;color:var(--muted)}
+  .bar .ym{
+    position:absolute;top:-2px;left:50%;transform:translate(-50%,-100%);
+    display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.05;
+    font-size:11px;font-weight:800;letter-spacing:.06em;color:#C87400;white-space:nowrap;
+    padding:4px 8px;border-radius:9px;background:var(--orange-soft);border:1px solid rgba(242,152,28,.45);
+    font-variant-numeric:tabular-nums;
+  }
+  .bar .ym i{font-style:normal;font-size:15px;color:#F2981C}
   .rhythm-note{font-size:12px;color:var(--muted);letter-spacing:.06em;margin-top:4px}
 
   /* 页脚 */
@@ -463,7 +471,7 @@
       </main>
 
       <section id="rhythm">
-        <div class="sec-head"><span class="t">日课</span><span class="c">近六日，每日六条</span></div>
+        <div class="sec-head toc-head"><span class="t">日课</span><span class="c">近六日，每日六条</span></div>
         <div class="rhythm-box">
           <div class="rhythm-bars" id="bars"></div>
           <p class="rhythm-note">只示节律，不示内容</p>
@@ -578,14 +586,29 @@ if(rt) rt.addEventListener("click", () => {
 const RHYTHM = [{d:"12-20",n:6},{d:"12-21",n:6},{d:"12-22",n:6},{d:"12-23",n:6},{d:"12-24",n:6},{d:"12-25",n:6}];
 const bars = document.getElementById("bars");
 const maxN = Math.max(...RHYTHM.map(r=>r.n),1);
-RHYTHM.forEach(r=>{
-  const b = document.createElement("div");
-  b.className = "bar";
-  b.style.height = "4px";
-  b.innerHTML = `<span>${r.d}</span>`;
-  bars.appendChild(b);
-  requestAnimationFrame(()=>{ b.style.height = (r.n/maxN*100)+"%"; });
-});
+/* 年月标签：首行年、次行月，取本机当前年月，随年月自动变化 */
+function yearMonthTag(){
+  const d = new Date();
+  return `<em class="ym"><b>${d.getFullYear()}</b><i>${d.getMonth()+1}</i></em>`;
+}
+function renderRhythm(){
+  bars.innerHTML = "";
+  RHYTHM.forEach(r=>{
+    const b = document.createElement("div");
+    b.className = "bar";
+    b.style.height = "4px";
+    b.innerHTML = yearMonthTag() + `<span>${r.d}</span>`;
+    bars.appendChild(b);
+    requestAnimationFrame(()=>{ b.style.height = (r.n/maxN*100)+"%"; });
+  });
+}
+renderRhythm();
+/* 跨月（含跨年）自动换数字 */
+let _curYM = (()=>{const d=new Date();return d.getFullYear()+"-"+d.getMonth();})();
+setInterval(()=>{
+  const d = new Date(); const k = d.getFullYear()+"-"+d.getMonth();
+  if(k !== _curYM){ _curYM = k; renderRhythm(); }
+}, 30000);
 
 const io = new IntersectionObserver(es=>{
   es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
