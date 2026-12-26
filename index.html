@@ -238,7 +238,7 @@
 
   /* 节律 */
   .rhythm-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px 18px;box-shadow:var(--shadow)}
-  .rhythm-bars{display:flex;align-items:flex-end;gap:14px;height:120px;padding-bottom:26px;padding-top:42px}
+  .rhythm-bars{display:flex;align-items:flex-end;gap:14px;height:120px;padding-bottom:26px}
   .bar{
     flex:1;background:linear-gradient(180deg,#FFC061,#F2981C);border-radius:8px 8px 3px 3px;
     min-height:4px;transition:height 1s cubic-bezier(.2,.8,.2,1);position:relative;
@@ -246,13 +246,12 @@
   }
   .bar span{position:absolute;bottom:-23px;left:0;right:0;text-align:center;font-size:11px;font-weight:600;color:var(--muted)}
   .bar .ym{
-    position:absolute;top:-2px;left:50%;transform:translate(-50%,-100%);
-    display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.05;
-    font-size:11px;font-weight:800;letter-spacing:.06em;color:#C87400;white-space:nowrap;
-    padding:4px 8px;border-radius:9px;background:var(--orange-soft);border:1px solid rgba(242,152,28,.45);
-    font-variant-numeric:tabular-nums;
+    position:absolute;top:8px;left:0;right:0;
+    display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.1;
+    font-size:12px;font-weight:800;letter-spacing:.06em;color:#fff;white-space:nowrap;
+    font-variant-numeric:tabular-nums;text-shadow:0 1px 2px rgba(150,80,0,.25);
   }
-  .bar .ym i{font-style:normal;font-size:15px;color:#F2981C}
+  .bar .ym i{font-style:normal;font-size:19px;color:#fff}
   .rhythm-note{font-size:12px;color:var(--muted);letter-spacing:.06em;margin-top:4px}
 
   /* 页脚 */
