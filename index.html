@@ -105,21 +105,22 @@
   }
   .hero-in{position:relative;z-index:1;max-width:1060px;margin:0 auto;display:flex;gap:34px;align-items:flex-start;justify-content:space-between}
   .hero-text{min-width:0;flex:1 1 auto}
-  .works{flex:0 0 520px;max-width:520px;display:flex;gap:14px;align-items:flex-start;margin-right:-40px}
+  .works{flex:0 0 574px;max-width:574px;display:flex;gap:14px;align-items:flex-start;margin-right:-40px}
   .works-col{flex:0 0 280px;max-width:280px}
   /* 公众号文章区：长方形，上下两域 */
-  .mp{flex:1 1 auto;min-width:0;margin-top:8px}
-  .mp-head{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+  .mp{flex:0 0 280px;max-width:280px;min-width:0}
+  .mp-head{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;height:17px}
   .mp-head .wc{font-size:11px;color:#A9C6F0;letter-spacing:.08em}
   .mp-box{
-    display:flex;flex-direction:column;gap:8px;height:300px;
-    border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:8px;
-    background:rgba(12,30,60,.18);overflow:hidden;
+    display:flex;flex-direction:column;gap:10px;height:368px;
+    border:1px solid rgba(255,255,255,.6);border-radius:12px;padding:12px 10px;
+    background:rgba(12,30,60,.14);overflow:hidden;
   }
-  .mp-zone{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:4px;overflow:hidden}
-  .mp-zone .zh{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex:0 0 auto}
-  .mp-zone .zt{font-size:11px;font-weight:800;letter-spacing:.14em;color:#FFC061}
-  .mp-zone .zn{font-size:10.5px;color:#A9C6F0}
+  .mp-zone{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+  .mp-zone .zh{display:flex;flex-direction:column;align-items:center;gap:4px;flex:0 0 auto}
+  .mp-zone .zt{font-size:12px;font-weight:800;letter-spacing:.2em;color:#FFC061}
+  .mp-zone .zh::after{content:"";width:26px;height:1px;background:rgba(255,255,255,.75);border-radius:1px}
+  .mp-zone .zn{display:none}
   .mp-list{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:5px}
   .mp-item{
     display:flex;flex-direction:column;gap:1px;padding:4px 8px;border-radius:8px;cursor:pointer;
@@ -130,7 +131,7 @@
   .mp-item .mt{font-size:11.5px;line-height:1.4;color:#EAF2FE;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
   .mp-item .ms{font-size:10.5px;color:#A9C6F0;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mp-empty{font-size:11px;color:#A9C6F0;line-height:1.6;padding:4px 2px}
-  .works-head{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin-bottom:10px}
+  .works-head{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;height:17px}
   .works-head .wc{font-size:11px;color:#A9C6F0;letter-spacing:.08em}
   .works-list{position:relative;overflow:hidden;height:368px}
   .works-list::before,.works-list::after{content:"";position:absolute;left:0;right:0;height:26px;z-index:3;pointer-events:none}
@@ -318,8 +319,8 @@
     .sidefoot{display:none}
     .hero{padding:36px 18px 80px}
     .hero-in{flex-direction:column;gap:24px}
-    .works{flex:none;max-width:none;width:100%;flex-direction:column}
-    .works-col{flex:none;max-width:none;width:100%}
+    .works{flex:none;max-width:none;width:100%;flex-direction:column;margin-right:0}
+    .works-col,.mp{flex:none;max-width:none;width:100%}
     .mp-box{height:auto;max-height:340px}
   }
   @media (max-width:700px){
@@ -418,7 +419,7 @@
         <div class="works" id="works">
           <div class="mp" id="mp">
             <div class="mp-head">
-              <span class="wc">公众号</span>
+              <span class="wc">微信公众号</span>
             </div>
             <div class="mp-box">
               <div class="mp-zone" id="mpAi">
