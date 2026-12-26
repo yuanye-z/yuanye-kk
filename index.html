@@ -465,37 +465,50 @@
 
 <script>
 /* 今日看点：当日更新，滚动展示 */
-const TODAY = { date:"2026-12-26", items:[
-  ["人民日报","把眼前的小事做好，剩下的交给时间。"],
-  ["人民日报","不必焦虑追赶别人的脚步，安心走好自己的路。"],
-  ["人民日报","与其提前担忧，不如抓住那份决心。"],
-  ["人民日报","只有留出空间，才能不断吸收新的认知。"],
-  ["人民日报","夜读｜回答26个「人生问题」，盘点你的2026"],
-  ["主流媒体","人民日报评「心疼打工人」"],
-  ["主流媒体","AI「明星恋人」玩梗还是越界"],
-  ["主流媒体","Anthropic 警告：把思考交给机器，长期可能削弱独立思考"],
-  ["主流媒体","今晚 24 时油价下调（年内第 8 次下降）"],
-  ["小红书","年度关键词：手搓"],
-  ["小红书","citysit 城市漫坐"],
-  ["公众号","成长从来不是一路加码，懂得留白，才走得长久。"],
-  ["公众号","从容的内核，是分得清：什么是责任，什么是滋养。"],
-  ["抖音","用一篇长文回顾我的2026"],
-  ["抖音","你到底在为谁等待"],
-  ["抖音","少用你的思想来衡量我的痛苦"]
-]};
-const td = document.getElementById("today-date");
-if(td) td.textContent = TODAY.date + " · 每日更新";
-const track = document.getElementById("today-track");
-if(track){
-  const row = it => {
-    const link = it[2] || "";
-    return link
-      ? `<a class="today-item can" href="${link}" target="_blank" rel="noopener"><span class="src">${it[0]}</span><span class="tx">${it[1]}</span></a>`
-      : `<div class="today-item"><span class="src">${it[0]}</span><span class="tx">${it[1]}</span></div>`;
-  };
-  const html = TODAY.items.map(row).join("");
-  track.innerHTML = html + html;   /* 双份，滚动到一半无缝接回 */
+const TODAY_DATA = {
+  "2026-12-26": [
+    ["人民日报","把眼前的小事做好，剩下的交给时间。"],
+    ["人民日报","不必焦虑追赶别人的脚步，安心走好自己的路。"],
+    ["人民日报","与其提前担忧，不如抓住那份决心。"],
+    ["人民日报","只有留出空间，才能不断吸收新的认知。"],
+    ["人民日报","夜读｜回答26个「人生问题」，盘点你的2026"],
+    ["主流媒体","人民日报评「心疼打工人」"],
+    ["主流媒体","AI「明星恋人」玩梗还是越界"],
+    ["主流媒体","Anthropic 警告：把思考交给机器，长期可能削弱独立思考"],
+    ["主流媒体","今晚 24 时油价下调（年内第 8 次下降）"],
+    ["小红书","年度关键词：手搓"],
+    ["小红书","citysit 城市漫坐"],
+    ["公众号","成长从来不是一路加码，懂得留白，才走得长久。"],
+    ["公众号","从容的内核，是分得清：什么是责任，什么是滋养。"],
+    ["抖音","用一篇长文回顾我的2026"],
+    ["抖音","你到底在为谁等待"],
+    ["抖音","少用你的思想来衡量我的痛苦"]
+  ]
+};
+const _pad = n => String(n).padStart(2, "0");
+const _fmtDay = d => `${d.getFullYear()}-${_pad(d.getMonth() + 1)}-${_pad(d.getDate())}`;
+let _curDay = "";
+const _td = document.getElementById("today-date");
+const _track = document.getElementById("today-track");
+const _row = it => {
+  const link = it[2] || "";
+  return link
+    ? `<a class="today-item can" href="${link}" target="_blank" rel="noopener"><span class="src">${it[0]}</span><span class="tx">${it[1]}</span></a>`
+    : `<div class="today-item"><span class="src">${it[0]}</span><span class="tx">${it[1]}</span></div>`;
+};
+function renderToday() {
+  _curDay = _fmtDay(new Date());
+  if (_td) _td.textContent = _curDay + " · 每日更新";
+  if (!_track) return;
+  const items = TODAY_DATA[_curDay] || [];
+  const html = items.length
+    ? items.map(_row).join("")
+    : `<div class="today-item"><span class="src">更新中</span><span class="tx">今日看点零点更新，今日条目稍后补入。</span></div>`;
+  _track.innerHTML = html + html;   /* 双份，滚动到一半无缝接回 */
 }
+renderToday();
+/* 零点跨日：每秒比对日期，变了就重渲染（含日期与内容） */
+setInterval(() => { if (_fmtDay(new Date()) !== _curDay) renderToday(); }, 1000);
 
 /* 已发布作品（高播放优先）：封面用第18天定版图，点击开视频号主页 */
 const WORKS = [
