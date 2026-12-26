@@ -3,10 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>原野朝 · 知识库｜代表作品与今日看点</title>
-<meta name="description" content="原野朝视频号知识库：原野朝的视频号代表作品、今日看点每日更新。原野辽阔，朝阳正好，心想的事，越想越好。">
-<meta name="keywords" content="原野朝,原野朝视频号,原野朝知识库,视频号知识库,原野朝 视频号 知识库,清醒随记,正念向前,今日看点,强者思维">
-<meta name="robots" content="index, follow">
+<title>原野朝 · 知识库</title>
+<meta name="theme-color" content="#2C5AA0">
+<link rel="canonical" href="https://yuanye-z.github.io/yuanye-kk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="原野朝">
+<meta property="og:title" content="原野朝 · 知识库">
+<meta property="og:description" content="原野辽阔，朝阳正好，心想的事，越想越好。">
+<meta property="og:image" content="https://yuanye-z.github.io/yuanye-kk/covers/18-01.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232C5AA0'/%3E%3Ctext x='16' y='23' font-size='19' font-weight='700' text-anchor='middle' fill='%23F2981C' font-family='sans-serif'%3E朝%3C/text%3E%3C/svg%3E">
+<meta name="description" content="原野朝知识库：代表作品、今日看点每日更新。原野辽阔，朝阳正好，心想的事，越想越好。">
+<meta name="keywords" content="原野朝,原野朝知识库,清醒随记,正念向前,今日看点,强者思维,人生哲理">
+<meta name="robots" content="index, follow, noarchive">
+<meta name="referrer" content="no-referrer">
 <style>
   :root{
     /* 两色取自第18天定版封面 */
@@ -50,12 +60,12 @@
     box-shadow:0 6px 16px rgba(242,152,28,.38);
   }
   .logo svg{width:21px;height:21px}
-  .brand h1{font-size:17px;font-weight:800;letter-spacing:.16em;line-height:1.2}
+  .brand-name{font-size:17px;font-weight:800;letter-spacing:.16em;line-height:1.2}
   .brand span{display:block;font-size:9.5px;letter-spacing:.24em;color:#A9C6F0;margin-top:2px}
 
   .navgroup>p{font-size:11px;letter-spacing:.22em;color:#9DBBE8;margin:0 0 6px 0;text-align:center}
   .navbtn{
-    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;text-align:left;cursor:default;
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;text-align:left;cursor:pointer;text-decoration:none;
     border:0;background:transparent;border-radius:10px;padding:9px 10px;
     font-size:13.5px;font-weight:600;color:#CFE0F8;font-family:var(--sans);
     margin-bottom:2px;position:relative;transition:background .18s,color .18s;
@@ -82,6 +92,9 @@
   .sidefoot{margin-top:0;font-size:11px;color:#9DBBE8;padding:12px 0 0;border-top:1px dashed rgba(255,255,255,.22);line-height:1.9;text-align:center}
 
   .main{flex:1;min-width:0}
+  #toc,#rhythm,#about,#law{scroll-margin-top:18px}
+  :focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:6px}
+  .navbtn:focus-visible{outline-color:#FFC061}
 
   /* ============ 首屏 ============ */
   .hero{
@@ -155,8 +168,7 @@
     box-shadow:0 8px 18px rgba(10,26,54,.35);cursor:default;background:#1B3A6B;
     transition:transform .25s,box-shadow .25s,border-color .25s;
   }
-  .work.can{cursor:pointer}
-  .work.can:hover{transform:translateY(-3px);border-color:rgba(242,152,28,.8);box-shadow:0 14px 26px rgba(10,26,54,.45)}
+  .work{cursor:default}
   .work img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
   .work .play{
     position:absolute;left:50%;top:calc(50% + 15px);transform:translate(-50%,-50%);
@@ -165,7 +177,12 @@
     box-shadow:0 4px 12px rgba(0,0,0,.3);
   }
   .work .play svg{width:12px;height:12px;margin-left:2px}
-  .work .cap{display:none !important}
+  .work .cap{
+    position:absolute;left:0;right:0;bottom:0;padding:16px 8px 7px;
+    font-size:10.5px;font-weight:700;letter-spacing:.02em;color:#fff;text-align:center;
+    background:linear-gradient(0deg,rgba(10,26,54,.88),rgba(10,26,54,0));
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
 
 
   /* 今日看点 · 滚动条 */
@@ -221,7 +238,7 @@
   .kpi-tag{
     flex:0 0 auto;height:var(--kpi-h,96px);display:flex;align-items:center;justify-content:center;
     writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.22em;
-    font-size:12.5px;font-weight:800;color:#C87400;white-space:nowrap;
+    font-size:12.5px;font-weight:800;color:#fff;white-space:nowrap;
     padding:8px 7px;border-radius:12px;
     background:rgba(242,152,28,.12);border:1px solid rgba(242,152,28,.55);
   }
@@ -329,6 +346,11 @@
   .bar .ym i{font-style:normal;font-size:14px;font-weight:800;letter-spacing:.02em}
   .rhythm-note{font-size:12px;color:var(--muted);letter-spacing:.06em;margin-top:4px}
 
+  .about-box{margin-top:52px}
+  .about-text{
+    background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    padding:20px 24px;font-size:13px;line-height:2;color:#3D5378;letter-spacing:.02em;
+  }
   /* 页脚 */
   .foot{
     margin-top:52px;padding-top:20px;border-top:1px solid var(--line);
@@ -393,15 +415,15 @@
         </svg>
       </div>
       <div>
-        <h1>原野朝</h1>
+        <div class="brand-name">原野朝</div>
         <span>YUANYE · DIRECTORY</span>
       </div>
     </div>
 
     <nav class="navgroup">
-      <span class="navbtn on has-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 12h16M4 19h10"/></svg>知识库目录</span>
-      <span class="navbtn has-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></svg>日课节律</span>
-      <span class="navbtn has-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11zM10 20h4"/></svg>本页说明</span>
+      <a class="navbtn on has-ico" href="#toc"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 12h16M4 19h10"/></svg>知识库目录</span>
+      <a class="navbtn has-ico" href="#rhythm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></svg>日课节律</a>
+      <a class="navbtn has-ico" href="#about"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11zM10 20h4"/></svg>本页说明</a>
     </nav>
 
     <nav class="navgroup">
@@ -468,7 +490,7 @@
           </div>
           <div class="works-col">
             <div class="works-head">
-              <span class="wc">点击看视频号</span>
+              <span class="wc">代表作品</span>
             </div>
             <div class="works-list">
               <div class="wtrack" id="wtrack"></div>
@@ -654,7 +676,15 @@
         </div>
       </section>
 
-      <footer class="foot" id="about">
+      <section id="about" class="about-box">
+        <div class="sec-head toc-head"><span class="t">本页说明</span></div>
+        <p class="about-text">
+          此页面外公开：代表作品、今日看点、微信公众号外链、法律专区。知识库正文、文案底稿、音像素材与内部制度仅作者阅览，不设下载与复制。
+          所引文章与作品版权归原作者，如涉不当，联系即撤。来信与来访数据不对外披露。
+        </p>
+      </section>
+
+      <footer class="foot">
         <p class="sign">原野朝.知识库</p>
         <p class="foot-mark" id="footMark"></p>
       </footer>
@@ -708,7 +738,13 @@ function renderToday() {
 }
 renderToday();
 /* 零点跨日：每秒比对日期，变了就重渲染（含日期与内容） */
-setInterval(() => { if (_fmtDay(new Date()) !== _curDay) renderToday(); }, 1000);
+/* 零点跨日：算到下一个零点再触发一次，不每秒轮询 */
+(function scheduleNextDay(){
+  const now = new Date();
+  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const wait = Math.min(next - now + 1500, 2147483647);
+  setTimeout(() => { renderToday(); scheduleNextDay(); }, wait);
+})();
 
 /* 公众号文章区：文章由原野复制链接发来，此处按链接归类（智能域 / 公共域） */
 const MP_ARTICLES = [
@@ -756,14 +792,14 @@ const WORKS = [
   { t:"攒了一辈子",   img:"covers/18-06.png", href:"https://weixin.qq.com/sph/AUFvufqqUp" }
 ];
 const HOME_URL = "";
-const mkWork = w => {
-  const link = w.href || HOME_URL;
-  const el = document.createElement(link ? "a" : "div");
-  el.className = "work" + (link ? " can" : "");
-  if(link){ el.href = link; el.target = "_blank"; el.rel = "noopener"; }
+const mkWork = (w, idx) => {
+  /* 只展示不跳转：链接一律不进页面 */
+  const el = document.createElement("div");
+  el.className = "work";
   el.innerHTML = `
-    <img src="${w.img}" alt="${w.t}" loading="lazy">
+    <img src="${w.img}" alt="${w.t}" width="640" height="1136" loading="${idx < 3 ? "eager" : "lazy"}" decoding="async">
     <span class="play"><svg viewBox="0 0 24 24" fill="#1B3A6B"><path d="M8 5v14l11-7z"/></svg></span>
+    <span class="cap">${w.t}</span>
     `;
   return el;
 };
@@ -772,7 +808,7 @@ const wbox = document.getElementById("wtrack");
 [WORKS, WORKS].forEach(group=>{
   const g = document.createElement("div");
   g.className = "wgrid";
-  group.forEach(w=>g.appendChild(mkWork(w)));
+  group.forEach((w,i)=>g.appendChild(mkWork(w,i)));
   wbox.appendChild(g);
 });
 /* 链接未配：作品区只展示封面，点击不跳转 */
