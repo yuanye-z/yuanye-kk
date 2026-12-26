@@ -469,11 +469,12 @@
     letter-spacing:.02em;color:#A9C4E8;
     padding-top:13px;border-top:1px solid rgba(255,255,255,.14);
   }
-  /* 品牌署名：一行小字压在书封左下，与封面底部同一口径 */
+  /* 品牌署名：一行小字居中压在书封底部 */
   .rc-brand{
-    position:absolute;left:24px;bottom:20px;z-index:2;
+    position:absolute;left:50%;transform:translateX(-50%);bottom:20px;z-index:2;
     display:flex;align-items:center;gap:6px;margin:0;
-    font-size:9.5px;font-weight:800;letter-spacing:.2em;color:rgba(255,255,255,.44);
+    font-size:10.5px;font-weight:800;letter-spacing:.2em;color:rgba(255,255,255,.44);
+    white-space:nowrap;
   }
   .rc-brand i{font-style:normal;color:var(--orange);opacity:.85;letter-spacing:0}
   .rc-brand span:first-child{color:rgba(255,255,255,.62)}
@@ -615,7 +616,7 @@
     .rd-in{padding:4px 18px 16px}
     .rd-cover{padding:16px 18px 18px;min-height:186px}
     .rc-main{padding-bottom:22px}
-    .rc-brand{left:18px;bottom:14px}
+    .rc-brand{bottom:14px;font-size:10px}
     .rc-num{top:12px;right:18px}
     .rc-num b{font-size:38px}
     .rd-book{font-size:21px;padding-right:70px;margin-bottom:10px}
