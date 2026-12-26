@@ -500,11 +500,11 @@ function renderToday() {
   _curDay = _fmtDay(new Date());
   if (_td) _td.textContent = _curDay + " · 每日更新";
   if (!_track) return;
-  const items = TODAY_DATA[_curDay] || [];
-  const html = items.length
-    ? items.map(_row).join("")
-    : `<div class="today-item"><span class="src">更新中</span><span class="tx">今日看点零点更新，今日条目稍后补入。</span></div>`;
-  _track.innerHTML = html + html;   /* 双份，滚动到一半无缝接回 */
+  const keys = Object.keys(TODAY_DATA).sort();
+  /* 当天有就用当天；当天还没补入，就延用最近一天，不显示空白 */
+  const useDay = TODAY_DATA[_curDay] ? _curDay : keys[keys.length - 1];
+  const items = (useDay && TODAY_DATA[useDay]) || [];
+  _track.innerHTML = items.map(_row).join("") + items.map(_row).join("");   /* 双份，滚动到一半无缝接回 */
 }
 renderToday();
 /* 零点跨日：每秒比对日期，变了就重渲染（含日期与内容） */
