@@ -183,9 +183,16 @@
     color:var(--blue-dark);background:linear-gradient(160deg,#FFC061,#F2981C);border-radius:5px;padding:1px 0;
   }
   .today-item .tx{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .today-item.can{cursor:pointer;transition:color .2s}
+  /* 可点条目：文字下加虚底线，悬停转橙并冒出小箭头 */
+  .today-item.can{cursor:pointer;transition:color .2s;text-decoration:none}
+  .today-item.can .tx{border-bottom:1px dashed rgba(255,255,255,.22);transition:border-color .2s,color .2s}
   .today-item.can:hover{color:#fff}
-  .today-item.can:hover .tx{text-decoration:underline;text-underline-offset:3px}
+  .today-item.can:hover .tx{color:#FFC061;border-bottom-color:var(--orange)}
+  .today-item.can::after{
+    content:"↗";flex:0 0 auto;font-size:10px;color:rgba(255,255,255,.30);
+    transition:.2s;transform:translateY(-1px);
+  }
+  .today-item.can:hover::after{color:var(--orange);transform:translate(1px,-2px)}
 
   .today-head .td{cursor:pointer;border-bottom:1px dashed rgba(255,255,255,.3)}
   .today-head .td:hover{color:#FFC061}
@@ -395,35 +402,53 @@
   .rd:hover{box-shadow:0 1px 3px rgba(22,48,90,.06),0 18px 40px rgba(22,48,90,.11)}
 
   /* 书封：深蓝一块，给画面感 */
+  /* 书封：两卡同底色同尺寸；左右分栏铺满整片蓝区 */
   .rd-cover{
-    position:relative;padding:22px 24px 20px;
-    background:linear-gradient(155deg,#2C5AA0 0%,#1B3A6B 62%,#142B50 100%);
-    color:#fff;overflow:hidden;
+    position:relative;overflow:hidden;
+    min-height:188px;padding:24px 26px 22px;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:1fr auto;gap:0 16px;align-items:end;
+    background:linear-gradient(150deg,#2E5DA6 0%,#1C3D70 55%,#12294C 100%);
+    color:#fff;
   }
-  .rd-cover.alt{background:linear-gradient(155deg,#3A6FBF 0%,#2C5AA0 58%,#1B3A6B 100%)}
-  /* 右上一枚淡橙光斑，克制的一笔 */
+  /* 斜向细纹 + 右上暖光：给平面一块质感 */
+  .rd-cover::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      repeating-linear-gradient(115deg,rgba(255,255,255,.04) 0 1px,rgba(255,255,255,0) 1px 13px),
+      radial-gradient(circle at 84% 14%,rgba(242,152,28,.24),rgba(242,152,28,0) 56%);
+  }
+  /* 底边一道橙线收口 */
   .rd-cover::after{
-    content:"";position:absolute;right:-42px;top:-52px;width:150px;height:150px;border-radius:50%;
-    background:radial-gradient(circle,rgba(242,152,28,.30),rgba(242,152,28,0) 68%);
+    content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+    background:linear-gradient(90deg,var(--orange),rgba(242,152,28,.18) 58%,rgba(242,152,28,0));
   }
+
+  /* 左栏：徽标 + 书名 + 主题 + 一句 */
+  .rc-main{position:relative;z-index:2;grid-column:1;grid-row:1 / span 2;align-self:end;min-width:0}
   .rd-kind{
-    position:relative;z-index:1;display:inline-block;
-    font-size:9.5px;font-weight:800;letter-spacing:.16em;
-    color:#FFD79A;border:1px solid rgba(242,152,28,.42);border-radius:999px;
-    padding:2.5px 9px;margin-bottom:11px;
+    display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.16em;
+    color:#FFD79A;border:1px solid rgba(242,152,28,.45);border-radius:999px;
+    padding:2.5px 9px;margin-bottom:12px;
   }
   .rd-book{
-    position:relative;z-index:1;margin:0 0 6px;
-    font-size:23px;font-weight:800;letter-spacing:.14em;line-height:1.3;color:#fff;
+    margin:0 0 8px;
+    font-size:24px;font-weight:800;letter-spacing:.15em;line-height:1.26;color:#fff;
   }
-  .rd-theme{
-    position:relative;z-index:1;margin:0 0 7px;
-    font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#FFC061;
+  .rd-theme{margin:0 0 9px;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#FFC061}
+  .rd-line{margin:0;font-size:11.5px;line-height:1.72;letter-spacing:.02em;color:#A9C4E8}
+
+  /* 右栏：大字号数字，坐底对齐，占住右侧蓝区 */
+  .rc-num{
+    position:relative;z-index:2;grid-column:2;grid-row:1 / span 2;align-self:end;
+    display:flex;align-items:baseline;gap:4px;
+    padding-bottom:2px;
   }
-  .rd-line{
-    position:relative;z-index:1;margin:0;
-    font-size:11.5px;line-height:1.75;letter-spacing:.02em;color:#B9CFEC;
+  .rc-num b{
+    font-size:62px;font-weight:900;letter-spacing:-.03em;line-height:.8;
+    color:rgba(255,255,255,.22);font-variant-numeric:tabular-nums;
   }
+  .rc-num span{font-size:11px;font-weight:800;letter-spacing:.12em;color:rgba(255,255,255,.38)}
 
   /* 卡内折叠区 */
   .rd-in{padding:6px 24px 20px;flex:1 1 auto;display:flex;flex-direction:column}
@@ -530,8 +555,9 @@
   @media (max-width:920px){
     .read-grid{grid-template-columns:1fr;gap:16px}
     .rd-in{padding:4px 18px 16px}
-    .rd-cover{padding:18px 18px 16px}
+    .rd-cover{padding:20px 18px 18px;min-height:162px}
     .rd-book{font-size:20px}
+    .rc-num b{font-size:44px}
     .ch{columns:1}
   }
 
