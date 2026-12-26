@@ -580,18 +580,12 @@ syncKpiAvatar();
 window.addEventListener("resize", syncKpiAvatar);
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(syncKpiAvatar);
 
-/* 页脚落款：本机当前日期 + 中国·广州（英文大写），每日自动随日期变 */
+/* 页脚落款：建站日 2026年12月25日 · 中国.广州（中文），固定居中 */
 function renderFootMark(){
-  const d = new Date();
   const el = document.getElementById("footMark");
-  if(el) el.textContent = `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日.CHINA.GUANGZHOU`;
+  if(el) el.textContent = "2026年12月25日.中国.广州";
 }
 renderFootMark();
-let _curD = (()=>{const d=new Date();return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();})();
-setInterval(()=>{
-  const d = new Date(); const k = d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();
-  if(k !== _curD){ _curD = k; renderFootMark(); }
-}, 30000);
 
 /* 刷新小标签：带时间戳强刷，绕过缓存 */
 const rt = document.getElementById("refreshTag");
