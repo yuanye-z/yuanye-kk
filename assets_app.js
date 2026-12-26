@@ -1,5 +1,19 @@
 /* 今日看点：当日更新，滚动展示 */
 const TODAY_DATA = {
+  "2026-12-25": [
+    ["人民日报","尽我所能，也敬我不能。"],
+    ["人民日报","时间在倒数，我们仍向前。"],
+    ["人民日报","昨日不可追，明日须臾期。纵有疾风起，花开终有时。"],
+    ["人民日报","你走过的每一步，都算数。"],
+    ["人民日报","教育的智慧，不在于把每一分钟填满，而在于把每一分钟用对。"],
+    ["人民日报","技术可以帮助人创造美，却不能代替人判断什么是美。"],
+    ["主流媒体","人民日报评「心疼打工人」"],
+    ["主流媒体","AI「明星恋人」玩梗还是越界"],
+    ["主流媒体","Anthropic 警告：把思考交给机器，长期可能削弱独立思考"],
+    ["主流媒体","今晚 24 时油价下调（年内第 8 次下降）"],
+    ["抖音","你连称为我对手的资格都没有"],
+    ["公众号","人民日报夜读：别错过生活中「想做一件事」的瞬间"]
+  ],
   "2026-12-26": [
     ["人民日报","把眼前的小事做好，剩下的交给时间。"],
     ["人民日报","不必焦虑追赶别人的脚步，安心走好自己的路。"],
@@ -30,17 +44,45 @@ const _row = it => {
     ? `<a class="today-item can" href="${link}" target="_blank" rel="noopener"><span class="src">${it[0]}</span><span class="tx">${it[1]}</span></a>`
     : `<div class="today-item"><span class="src">${it[0]}</span><span class="tx">${it[1]}</span></div>`;
 };
+let _pickDay = "";   /* 空＝跟随当天；否则看指定往期 */
 function renderToday() {
-  _curDay = _fmtDay(new Date());
+  _curDay = _pickDay || _fmtDay(new Date());
   if (_td) _td.textContent = _curDay + " · 每日更新";
   if (!_track) return;
   const keys = Object.keys(TODAY_DATA).sort();
   /* 当天有就用当天；当天还没补入，就延用最近一天，不显示空白 */
   const useDay = TODAY_DATA[_curDay] ? _curDay : keys[keys.length - 1];
   const items = (useDay && TODAY_DATA[useDay]) || [];
+  _td.textContent = useDay + (_pickDay ? " · 往期" : " · 每日更新");
+  const back = document.getElementById("today-back");
+  if (back) back.hidden = !_pickDay;
   _track.innerHTML = items.map(_row).join("") + items.map(_row).join("");   /* 双份，滚动到一半无缝接回 */
 }
 renderToday();
+
+/* 往期看点：点日期展开，选一天回看 */
+(function initArchive(){
+  const td = document.getElementById("today-date");
+  const panel = document.getElementById("today-archive");
+  const back = document.getElementById("today-back");
+  if (!td || !panel) return;
+  td.style.cursor = "pointer";
+  td.title = "看往期";
+  const days = Object.keys(TODAY_DATA).sort().reverse();
+  panel.innerHTML = days.map(d =>
+    `<button type="button" data-d="${d}">${d}<em>${TODAY_DATA[d].length} 条</em></button>`
+  ).join("");
+  td.addEventListener("click", () => { panel.hidden = !panel.hidden; });
+  panel.addEventListener("click", e => {
+    const b = e.target.closest("button[data-d]");
+    if (!b) return;
+    _pickDay = b.dataset.d;
+    panel.hidden = true;
+    renderToday();
+  });
+  if (back) back.addEventListener("click", () => { _pickDay = ""; renderToday(); });
+})();
+
 /* 零点跨日：每秒比对日期，变了就重渲染（含日期与内容） */
 /* 零点跨日：算到下一个零点再触发一次，不每秒轮询 */
 (function scheduleNextDay(){
@@ -88,12 +130,12 @@ renderMp();
 
 /* 已发布作品（高播放优先）：封面用第18天定版图，点击开视频号主页 */
 const WORKS = [
-  { t:"当爹的不喊累", img:"covers/18-01.png", href:"https://weixin.qq.com/sph/AV5EtNvRX3" },
-  { t:"下次是哪次",   img:"covers/18-02.png", href:"https://weixin.qq.com/sph/AqECxwacuI" },
-  { t:"等你有空才敢打", img:"covers/18-03.png", href:"https://weixin.qq.com/sph/AlH3Qwydc8" },
-  { t:"一个人待着",   img:"covers/18-04.png", href:"https://weixin.qq.com/sph/Ax32cTWW2h" },
-  { t:"等不来的心愿", img:"covers/18-05.png", href:"https://weixin.qq.com/sph/ARCnLYHS9g" },
-  { t:"攒了一辈子",   img:"covers/18-06.png", href:"https://weixin.qq.com/sph/AUFvufqqUp" }
+  { t:"当爹的不喊累", img:"covers/18-01.png?v=2", href:"https://weixin.qq.com/sph/AV5EtNvRX3" },
+  { t:"下次是哪次",   img:"covers/18-02.png?v=2", href:"https://weixin.qq.com/sph/AqECxwacuI" },
+  { t:"等你有空才敢打", img:"covers/18-03.png?v=2", href:"https://weixin.qq.com/sph/AlH3Qwydc8" },
+  { t:"一个人待着",   img:"covers/18-04.png?v=2", href:"https://weixin.qq.com/sph/Ax32cTWW2h" },
+  { t:"等不来的心愿", img:"covers/18-05.png?v=2", href:"https://weixin.qq.com/sph/ARCnLYHS9g" },
+  { t:"攒了一辈子",   img:"covers/18-06.png?v=2", href:"https://weixin.qq.com/sph/AUFvufqqUp" }
 ];
 const HOME_URL = "";
 const mkWork = (w, idx) => {
