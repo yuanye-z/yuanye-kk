@@ -584,7 +584,7 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(syncKpiAvat
 function renderFootMark(){
   const d = new Date();
   const el = document.getElementById("footMark");
-  if(el) el.textContent = `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日.ZHONG GUO.GUANGZHOU`;
+  if(el) el.textContent = `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日.CHINA.GUANGZHOU`;
 }
 renderFootMark();
 let _curD = (()=>{const d=new Date();return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();})();
