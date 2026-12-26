@@ -212,7 +212,7 @@
   .content{max-width:calc(1060px + 2 * clamp(18px,3.4vw,48px));margin:0 auto;padding:0 clamp(18px,3.4vw,48px) 64px}
 
   /* 三数：上浮压住横幅下沿 */
-  .kpis-row{display:flex;align-items:center;justify-content:space-between;gap:0;margin-top:8px;position:relative;z-index:2}
+  .kpis-row{display:flex;align-items:center;justify-content:space-between;gap:0;margin-top:calc(var(--kpi-h,96px) / -2);position:relative;z-index:2}
   .kpi-tag{
     flex:0 0 auto;height:var(--kpi-h,96px);display:flex;align-items:center;justify-content:center;
     writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.22em;
@@ -301,6 +301,8 @@
   .law-src a:hover em{color:var(--orange-deep)}
   .law .row-body{display:none}
   .law .row.on .row-body{display:block}
+  .law .row-name{white-space:nowrap}
+  .law .row-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .law-note{font-size:11px;color:var(--muted);letter-spacing:.02em;line-height:1.7;margin:0 20px;padding:10px 0 14px;border-top:1px dashed var(--line)}
 
   /* 节律 */
@@ -500,7 +502,7 @@
         <span class="row-cnt">0 项</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>
-      <div class="row-body"><ul class="files"><li class="more">内部库，仅原野与沃克邦迪可阅</li></ul></div>
+      <div class="row-body"><ul class="files"><li class="more">作者阅览</li></ul></div>
     </div>
     <div class="row on">
       <div class="row-head" role="button" tabindex="0">
@@ -510,7 +512,7 @@
         <span class="row-cnt">6 项</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>
-      <div class="row-body"><ul class="files"><li class="more">内部库，仅原野与沃克邦迪可阅</li></ul></div>
+      <div class="row-body"><ul class="files"><li class="more">作者阅览</li></ul></div>
     </div>
     <div class="row">
       <div class="row-head" role="button" tabindex="0">
@@ -520,7 +522,7 @@
         <span class="row-cnt">6 项</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>
-      <div class="row-body"><ul class="files"><li class="more">内部库，仅原野与沃克邦迪可阅</li></ul></div>
+      <div class="row-body"><ul class="files"><li class="more">作者阅览</li></ul></div>
     </div>
     <div class="row">
       <div class="row-head" role="button" tabindex="0">
@@ -530,7 +532,7 @@
         <span class="row-cnt">3 项</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>
-      <div class="row-body"><ul class="files"><li class="more">内部库，仅原野与沃克邦迪可阅</li></ul></div>
+      <div class="row-body"><ul class="files"><li class="more">作者阅览</li></ul></div>
     </div>
     <div class="row">
       <div class="row-head" role="button" tabindex="0">
@@ -540,7 +542,7 @@
         <span class="row-cnt">1 项</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>
-      <div class="row-body"><ul class="files"><li class="more">内部库，仅原野与沃克邦迪可阅</li></ul></div>
+      <div class="row-body"><ul class="files"><li class="more">作者阅览</li></ul></div>
     </div>
     <div class="row">
       <div class="row-head" role="button" tabindex="0">
@@ -550,7 +552,7 @@
         <span class="row-cnt">4 项</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>
-      <div class="row-body"><ul class="files"><li class="more">内部库，仅原野与沃克邦迪可阅</li></ul></div>
+      <div class="row-body"><ul class="files"><li class="more">作者阅览</li></ul></div>
     </div>
     <div class="row">
       <div class="row-head" role="button" tabindex="0">
@@ -560,7 +562,7 @@
         <span class="row-cnt">2 项</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>
-      <div class="row-body"><ul class="files"><li class="more">内部库，仅原野与沃克邦迪可阅</li></ul></div>
+      <div class="row-body"><ul class="files"><li class="more">作者阅览</li></ul></div>
     </div>
       </div>
       </div>
@@ -587,7 +589,7 @@
           <div class="row">
             <div class="row-head" role="button" tabindex="0">
               <span class="seq seq-a">01</span>
-              <span class="row-name">网络与网站</span>
+              <span class="row-name">网络合规</span>
               <span class="row-note">站点运行、信息发布</span>
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
             <div class="row-body"><ul class="files">
@@ -600,7 +602,7 @@
           <div class="row">
             <div class="row-head" role="button" tabindex="0">
               <span class="seq seq-a">02</span>
-              <span class="row-name">数据与个人信息</span>
+              <span class="row-name">数据隐私</span>
               <span class="row-note">来访数据、来信处理</span>
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
             <div class="row-body"><ul class="files">
@@ -625,7 +627,7 @@
           <div class="row">
             <div class="row-head" role="button" tabindex="0">
               <span class="seq seq-a">04</span>
-              <span class="row-name">内容与版权</span>
+              <span class="row-name">内容版权</span>
               <span class="row-note">转载界限、未成年人</span>
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
             <div class="row-body"><ul class="files">
