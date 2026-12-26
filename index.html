@@ -82,7 +82,9 @@
             <div class="today-head">
               <span class="tt">今日看点</span>
               <span class="td" id="today-date"></span>
+              <button class="today-back" id="today-back" type="button" hidden>回今天</button>
             </div>
+            <div class="today-archive" id="today-archive" hidden></div>
             <div class="today-box">
               <div class="today-track" id="today-track"></div>
             </div>
@@ -145,7 +147,7 @@
         <span class="row-cnt">0 项</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>
-      <div class="row-body"><ul class="files"><li class="more">作者阅览</li></ul></div>
+      <div class="row-body"><ul class="files cats"><li class="cat">随手记 · 待归类</li><li class="cat">选题与方向</li><li class="cat">看到的句子与案例</li></ul></div>
     </div>
     <div class="row on">
       <div class="row-head" role="button" tabindex="0">
@@ -155,7 +157,7 @@
         <span class="row-cnt">6 项</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>
-      <div class="row-body"><ul class="files"><li class="more">作者阅览</li></ul></div>
+      <div class="row-body"><ul class="files cats"><li class="cat">WorkBuddy 入门教材</li><li class="cat">原野朝视频</li><li class="cat">素材源调研</li><li class="cat">流程与工具笔记</li></ul></div>
     </div>
     <div class="row">
       <div class="row-head" role="button" tabindex="0">
@@ -165,7 +167,7 @@
         <span class="row-cnt">6 项</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>
-      <div class="row-body"><ul class="files"><li class="more">作者阅览</li></ul></div>
+      <div class="row-body"><ul class="files cats"><li class="cat">宪法与规则细则</li><li class="cat">创作方法与复盘</li><li class="cat">卡片与周报</li><li class="cat">家庭关系</li><li class="cat">情报与拾贝</li><li class="cat">封面配色与文案技法</li></ul></div>
     </div>
     <div class="row">
       <div class="row-head" role="button" tabindex="0">
@@ -175,7 +177,7 @@
         <span class="row-cnt">3 项</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>
-      <div class="row-body"><ul class="files"><li class="more">作者阅览</li></ul></div>
+      <div class="row-body"><ul class="files cats"><li class="cat">专题笔记</li><li class="cat">价值读后记</li><li class="cat">金句存档</li><li class="cat">音频存档</li></ul></div>
     </div>
     <div class="row">
       <div class="row-head" role="button" tabindex="0">
@@ -185,7 +187,7 @@
         <span class="row-cnt">1 项</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>
-      <div class="row-body"><ul class="files"><li class="more">作者阅览</li></ul></div>
+      <div class="row-body"><ul class="files cats"><li class="cat">2026 年度归档</li><li class="cat">原野朝视频归档</li></ul></div>
     </div>
     <div class="row">
       <div class="row-head" role="button" tabindex="0">
@@ -195,7 +197,7 @@
         <span class="row-cnt">4 项</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>
-      <div class="row-body"><ul class="files"><li class="more">作者阅览</li></ul></div>
+      <div class="row-body"><ul class="files cats"><li class="cat">GitHub 说明</li><li class="cat">取件与工作台</li><li class="cat">各类 SOP</li><li class="cat">自动化制度</li><li class="cat">数据复盘机制</li></ul></div>
     </div>
     <div class="row">
       <div class="row-head" role="button" tabindex="0">
@@ -205,7 +207,7 @@
         <span class="row-cnt">2 项</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>
-      <div class="row-body"><ul class="files"><li class="more">作者阅览</li></ul></div>
+      <div class="row-body"><ul class="files cats"><li class="cat">个性化指令</li><li class="cat">画像与自介</li><li class="cat">协作偏好</li><li class="cat">话术案例</li><li class="cat">知识库要求</li></ul></div>
     </div>
       </div>
       </div>
@@ -291,6 +293,84 @@
         <div class="rhythm-box">
           <div class="rhythm-bars" id="bars"></div>
           <p class="rhythm-note">只示节律，不示内容</p>
+        </div>
+      </section>
+
+      <section id="read">
+        <div class="sec-head read-head"><span class="t">智慧阅读</span><span class="c">读本试读 · 目录可见，正文作者阅览</span></div>
+
+        <div class="read-grid">
+
+          <article class="rd rd-book">
+            <div class="rd-top">
+              <span class="rd-badge">教材</span>
+              <h3 class="rd-title">家庭关系读本</h3>
+              <p class="rd-sub">三种局：从零和、负和到正和</p>
+              <p class="rd-desc">一套看懂家庭互动、把日子做大的系统方法。十四章，二万六千字。</p>
+            </div>
+            <div class="rd-toc" id="rdToc">
+              <p class="rd-toc-h">目录 · 十四章</p>
+              <ol class="rd-ch">
+                <li>三种局：零和、负和与正和</li>
+                <li>家庭这本账：五种资产与家庭总价值</li>
+                <li>家庭为何容易滑向零和与负和</li>
+                <li>分析框架：站位、结构、岔路</li>
+                <li>夫妻关系：从争对错到共同体</li>
+                <li>亲子关系：从管住到带出来</li>
+                <li>代际关系：从还债到接力</li>
+                <li>手足关系：从分家产到共担</li>
+                <li>冲突现场：一次争吵的完整拆解</li>
+                <li>沟通动作：把话说到能被听见</li>
+                <li>情绪与修复：吵完怎么回到一起</li>
+                <li>边界与分寸：什么该管、什么该放</li>
+                <li>做大蛋糕：正和从哪件小事开始</li>
+                <li>长期运行：把好局面变成习惯</li>
+              </ol>
+            </div>
+            <button class="rd-more" type="button" data-more="rd">读前言与一页纸速查</button>
+            <div class="rd-body" id="rdBody" hidden>
+              <h4 class="rd-h4">前言 · 为什么用「三种局」看家庭</h4>
+              <p>这本教材只做一件事：把家庭里那些说不清的委屈、争吵与疏远，放回一个能看清的位置，然后给出一套能照着做的动作。看清位置靠「局」，能照着做靠「势」与「岔路」。</p>
+              <p>同样是一家人，有的家越过越暖，有的家越过越累。同样是「周末回谁家吃饭」，有的夫妻商量十分钟就定了，有的能吵到翻出五年前的旧账。差别往往不在事情大小，也不在谁更讲道理，而在于这件事被放进了哪一种局里。</p>
+              <h4 class="rd-h4">附录三 · 出事时的三问速判</h4>
+              <ol class="rd-three">
+                <li><b>总量变了吗</b><span>做完这件事，五种资产是增了、减了还是没变</span></li>
+                <li><b>对方得到了吗</b><span>对方能不能具体说出自己拿到了什么</span></li>
+                <li><b>还有下一次吗</b><span>下次同一件事，对方还愿不愿意坐下来谈</span></li>
+              </ol>
+              <h4 class="rd-h4">附录三 · 七个动作与它治的症</h4>
+              <ul class="rd-seven">
+                <li><b>换一个问题</b><span>争对错 —— 把「谁对」换成「我们要什么」</span></li>
+                <li><b>把隐形付出摆上台面</b><span>感情记账 —— 列清单、定轮值、给回执</span></li>
+                <li><b>分清三类事</b><span>把偏好当底线 —— 底线必谈，偏好可换，习惯放过</span></li>
+                <li><b>用「我」句式说话</b><span>一开口就指责 —— 感受、事实、需要、具体请求</span></li>
+                <li><b>先定规则，再谈情绪</b><span>临场发挥 —— 平静时写三五条家规</span></li>
+                <li><b>先修复，再追责</b><span>吵完不修 —— 错在哪、影响了谁、下次怎么改</span></li>
+                <li><b>约定暂停</b><span>情绪失控 —— 说清二十分钟后回来，并真的回来</span></li>
+              </ul>
+              <p class="rd-quote">先问「我们家要什么」，再问「这次谁对」。先把问题放到两人对面，再把两人放到同一侧。先接住人，再谈事情，最后定一条小约定。吵完记得修，修完记得谢。</p>
+            </div>
+            <p class="rd-apply">全文仅内部可阅。申请阅读，请到视频号主页私信联系作者。</p>
+          </article>
+
+          <article class="rd rd-paper">
+            <div class="rd-top">
+              <span class="rd-badge alt">读法</span>
+              <h3 class="rd-title">一张纸读法</h3>
+              <p class="rd-sub">把一本书压成一张纸</p>
+              <p class="rd-desc">六个路标、一张行进地图。读完一本书，留下一页能用的东西，而不是一叠摘抄。</p>
+            </div>
+            <ol class="rd-steps">
+              <li><b>一句话</b><span>这本书只想让你记住哪一句</span></li>
+              <li><b>两个前提</b><span>作者默认了什么成立</span></li>
+              <li><b>三条骨架</b><span>撑起全书的三根柱子</span></li>
+              <li><b>四个反例</b><span>什么情况下这套不成立</span></li>
+              <li><b>五个动作</b><span>明天就能做的一件小事</span></li>
+              <li><b>一处存疑</b><span>我不认同的地方，为什么</span></li>
+            </ol>
+            <p class="rd-apply">试读为读法模板，不含他人原著摘录。全文仅内部可阅，申请阅读请到视频号主页私信。</p>
+          </article>
+
         </div>
       </section>
 

@@ -227,3 +227,42 @@ const io = new IntersectionObserver(es=>{
   es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
 },{threshold:.08});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* ===== 七库类目：每次展开时逐条错峰浮现（rleonardi 式「点开有反应」） ===== */
+(function animateCats(){
+  const stagger = row => {
+    row.querySelectorAll(".cat").forEach((li,i)=>{
+      li.style.animationDelay = (i * 42) + "ms";
+      li.style.animation = "none";
+      void li.offsetWidth;          /* 强制重排，动画可重播 */
+      li.style.animation = "";
+    });
+  };
+  document.querySelectorAll(".toc .row-head, .law .row-head").forEach(h=>{
+    h.addEventListener("click", ()=>{
+      const row = h.closest(".row");
+      if(row && row.classList.contains("on")){
+        requestAnimationFrame(()=>stagger(row));
+      }
+    });
+  });
+})();
+
+/* ===== 智慧阅读：读本展开/收起 ===== */
+(function initRead(){
+  document.querySelectorAll("[data-more]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const body = document.getElementById("rdBody");
+      if(!body) return;
+      const open = !body.hidden;
+      body.hidden = open;
+      btn.classList.toggle("open", !open);
+      btn.textContent = open ? "读前言与一页纸速查" : "收起试读";
+      if(!open){
+        body.style.animation = "none";
+        void body.offsetWidth;
+        body.style.animation = "";
+      }
+    });
+  });
+})();
