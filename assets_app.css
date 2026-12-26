@@ -405,7 +405,7 @@
   /* 书封：两卡同底色同尺寸；左右分栏铺满整片蓝区 */
   .rd-cover{
     position:relative;overflow:hidden;
-    min-height:206px;padding:24px 26px 22px;
+    min-height:212px;padding:24px 26px 40px;
     display:grid;grid-template-columns:minmax(0,1fr) auto;
     grid-template-rows:1fr auto;gap:0 16px;align-items:end;
     background:linear-gradient(150deg,#2E5DA6 0%,#1C3D70 55%,#12294C 100%);
@@ -426,20 +426,23 @@
 
   /* 左栏：徽标 + 书名 + 主题 + 一句 */
   .rc-main{position:relative;z-index:2;grid-column:1;grid-row:1 / span 2;align-self:end;min-width:0}
+  /* 品牌署名压在最底，正文不再挤它 */
   .rd-kind{
     display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.16em;
     color:#FFD79A;border:1px solid rgba(242,152,28,.45);border-radius:999px;
     padding:2.5px 9px;margin-bottom:12px;
   }
   .rd-book{
-    margin:0 0 8px;
-    font-size:24px;font-weight:800;letter-spacing:.15em;line-height:1.26;color:#fff;
+    margin:0 0 9px;
+    font-size:24px;font-weight:800;letter-spacing:.15em;line-height:1.3;color:#fff;
+    min-height:31px;
   }
   .rd-theme{margin:0 0 9px;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#FFC061}
   .rd-line{margin:0;font-size:11.5px;line-height:1.72;letter-spacing:.02em;color:#A9C4E8}
   /* 品牌署名：一行小字压在书封左下，与封面底部胶囊同一口径 */
   .rc-brand{
-    display:flex;align-items:center;gap:6px;margin:13px 0 0;
+    position:absolute;left:26px;bottom:20px;z-index:2;
+    display:flex;align-items:center;gap:6px;margin:0;
     font-size:9.5px;font-weight:800;letter-spacing:.2em;color:rgba(255,255,255,.44);
   }
   .rc-brand i{font-style:normal;color:var(--orange);opacity:.85;letter-spacing:0}
@@ -448,14 +451,17 @@
   /* 右栏：大字号数字，坐底对齐，占住右侧蓝区 */
   .rc-num{
     position:relative;z-index:2;grid-column:2;grid-row:1 / span 2;align-self:end;
-    display:flex;align-items:baseline;gap:4px;
-    padding-bottom:2px;
+    display:flex;align-items:flex-end;gap:5px;
+    padding-bottom:18px;white-space:nowrap;
   }
   .rc-num b{
-    font-size:62px;font-weight:900;letter-spacing:-.03em;line-height:.8;
+    font-size:56px;font-weight:900;letter-spacing:-.03em;line-height:.78;
     color:rgba(255,255,255,.22);font-variant-numeric:tabular-nums;
   }
-  .rc-num span{font-size:11px;font-weight:800;letter-spacing:.12em;color:rgba(255,255,255,.38)}
+  .rc-num span{
+    font-size:11px;font-weight:800;letter-spacing:.1em;line-height:1;
+    color:rgba(255,255,255,.38);padding-bottom:5px;
+  }
 
   /* 卡内折叠区 */
   .rd-in{padding:6px 24px 20px;flex:1 1 auto;display:flex;flex-direction:column}
@@ -464,7 +470,7 @@
   .fold-h{
     display:flex;align-items:center;gap:11px;width:100%;text-align:left;
     background:transparent;border:0;font-family:inherit;cursor:pointer;
-    padding:14px 0;transition:.2s;
+    padding:15px 0;transition:.2s;
   }
   .fold-h:hover .fold-t{color:var(--blue-deep)}
   .fold-h:hover .fold-n{background:linear-gradient(160deg,#FFC061,#F2981C);color:var(--blue-dark)}
@@ -493,7 +499,7 @@
   .ch{list-style:none;counter-reset:ch;margin:0;padding:0;columns:2;column-gap:20px}
   .ch li{
     counter-increment:ch;break-inside:avoid;
-    font-size:12.5px;line-height:1.9;color:#42597E;
+    font-size:12.5px;line-height:1.95;color:#42597E;
     padding-left:20px;position:relative;letter-spacing:.01em;
   }
   .ch li::before{
@@ -509,7 +515,7 @@
     display:flex;flex-direction:column;gap:2px;
     padding:9px 13px;border-radius:9px;background:var(--blue-soft);
   }
-  .q3 b{font-size:12.5px;font-weight:800;color:var(--blue-ink);letter-spacing:.03em}
+  .q3 b{font-size:13px;font-weight:800;color:var(--blue-ink);letter-spacing:.03em}
   .q3 span{font-size:12px;line-height:1.7;color:#4A6084}
 
   /* 七动作：动作 / 治症 / 做法 三列 */
@@ -535,27 +541,25 @@
   }
 
   /* 六步 */
-  .steps{list-style:none;counter-reset:st;margin:0;padding:0}
+  .steps{list-style:none;counter-reset:st;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
   .steps li{
-    counter-increment:st;position:relative;padding:9px 0 9px 30px;
-    border-top:1px dashed rgba(220,229,242,.9);
+    counter-increment:st;position:relative;padding:9px 13px 9px 34px;
+    border-radius:9px;background:var(--blue-soft);
   }
-  .steps li:first-child{border-top:0;padding-top:0}
   .steps li::before{
-    content:counter(st);position:absolute;left:0;top:9px;
+    content:counter(st);position:absolute;left:10px;top:10px;
     width:19px;height:19px;border-radius:6px;
     display:flex;align-items:center;justify-content:center;
     font-size:10px;font-weight:800;color:#fff;
     background:linear-gradient(160deg,#5B93E0,#3A6FBF);
     transition:.24s;
   }
-  .steps li:first-child::before{top:0}
   .steps li:hover::before{background:linear-gradient(160deg,#FFC061,#F2981C);color:var(--blue-dark)}
-  .steps b{display:block;font-size:12.5px;font-weight:800;color:var(--blue-ink);letter-spacing:.04em;margin-bottom:1px}
+  .steps b{display:block;font-size:13px;font-weight:800;color:var(--blue-ink);letter-spacing:.04em;margin-bottom:1px}
   .steps span{font-size:12px;color:var(--muted);line-height:1.7}
 
   /* 收尾四句：常驻块，不折叠 */
-  .knock-wrap{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+  .knock-wrap{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
   /* 收尾标：左侧橙色竖条，与侧栏选中态同款，标明"压轴"而非"附加" */
   .knock-h{
     position:relative;margin:0 0 10px;padding-left:12px;
@@ -580,7 +584,10 @@
   @media (max-width:920px){
     .read-grid{grid-template-columns:1fr;gap:16px}
     .rd-in{padding:4px 18px 16px}
-    .rd-cover{padding:20px 18px 18px;min-height:162px}
+    .rd-cover{padding:20px 18px 38px;min-height:170px}
+    .rc-brand{left:18px;bottom:16px}
+    .rc-num{padding-bottom:14px}
+    .rc-num b{font-size:44px}
     .rd-book{font-size:20px}
     .rc-num b{font-size:44px}
     .ch{columns:1}
