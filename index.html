@@ -81,7 +81,7 @@
   .hero{
     position:relative;overflow:hidden;color:#fff;
     background:linear-gradient(135deg,#3A6FBF 0%,#2C5AA0 55%,#1B3A6B 100%);
-    padding:56px clamp(18px,3.4vw,48px) 100px;
+    padding:56px clamp(18px,3.4vw,48px) 84px;
   }
   .hero::before{
     content:"";position:absolute;inset:0;pointer-events:none;
@@ -127,12 +127,7 @@
     box-shadow:0 4px 12px rgba(0,0,0,.3);
   }
   .work .play svg{width:12px;height:12px;margin-left:2px}
-  .work .cap{
-    position:absolute;left:0;right:0;bottom:0;padding:16px 7px 5px;
-    font-size:10px;line-height:1.35;color:#fff;letter-spacing:.02em;
-    background:linear-gradient(180deg,transparent,rgba(12,28,58,.88));
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
+
 
   /* 今日看点 · 滚动条 */
   .today{margin-top:52px;max-width:560px}
@@ -174,24 +169,30 @@
   .lead{display:inline-block;font-size:15px;font-weight:700;letter-spacing:.14em;color:#fff;
     padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.26);
     white-space:nowrap}
+  .title-avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;display:block;margin-right:2px;
+    box-shadow:0 6px 18px rgba(8,24,52,.35);border:2px solid rgba(255,255,255,.55)}
   .verse{margin-top:30px;padding-left:14px;border-left:2px solid rgba(242,152,28,.85)}
-  .verse p{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16px;font-weight:700;letter-spacing:.14em;color:#fff}
+  .verse p{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:16px;font-weight:700;letter-spacing:.14em;color:#fff}
+  .verse-stamp{width:22px;height:38px;object-fit:contain;display:block;opacity:.95;margin-left:-4px;transform:translateY(1px)}
   .verse small{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12px;letter-spacing:.24em;color:#A9C6F0;margin-top:6px}
 
   /* ============ 内容区 ============ */
   .content{max-width:1060px;margin:0 auto;padding:0 clamp(18px,3.4vw,48px) 64px}
 
   /* 三数：上浮压住横幅下沿 */
-  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-54px;position:relative;z-index:2}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px;position:relative;z-index:2}
   .kpi{
     background:#fff;border-radius:16px;padding:16px 24px 18px;position:relative;
     border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;
     transition:transform .25s,box-shadow .25s;
   }
   .kpi:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(22,48,90,.13)}
-  .kpi .lb{font-size:12px;letter-spacing:.2em;color:var(--muted);font-weight:600}
-  .kpi .nm{font-size:38px;font-weight:800;line-height:1.2;color:var(--blue);font-variant-numeric:tabular-nums}
-  .kpi .nm.acc{color:var(--orange-deep)}
+  .kpi .lb{font-size:12px;letter-spacing:.2em;color:var(--orange);font-weight:700}
+  .kpi .nm{font-size:38px;font-weight:800;line-height:1.2;color:var(--orange);font-variant-numeric:tabular-nums}
+  .kpi .nm.acc{color:var(--orange)}
+  .kpi.first{background:linear-gradient(150deg,#FFB347,#F2981C);border-color:#F2981C}
+  .kpi.first .lb{color:rgba(255,255,255,.92)}
+  .kpi.first .nm{color:#fff}
 
   /* 分区题头 */
   .sec-head{display:flex;align-items:baseline;gap:14px;margin:56px 0 18px}
@@ -264,7 +265,7 @@
     .works{flex:none;max-width:none;width:100%;margin-left:0}
   }
   @media (max-width:700px){
-    .kpis{grid-template-columns:1fr;margin-top:-46px}
+    .kpis{grid-template-columns:1fr;margin-top:0}
     .kpi{padding:14px 18px 16px}
     .kpi .nm{font-size:32px}
     .row-head{flex-wrap:wrap;gap:8px 12px;padding:16px 18px}
@@ -328,11 +329,12 @@
       <div class="hero-in">
         <div class="hero-text">
           <div class="title-row">
+            <img class="title-avatar" src="img/avatar_round.png" alt="原野朝">
             <h1>原野<span class="o">朝</span></h1>
             <span class="lead">知识库 · 视野窗</span>
           </div>
           <div class="verse">
-            <p><span>原野辽阔</span><span>朝阳正好</span><span>心想的事</span><span>越想越好</span></p>
+            <p><span>原野辽阔</span><span>朝阳正好</span><span>心想的事</span><span>越想越好</span><img class="verse-stamp" src="img/stamp.png" alt="原野朝"></p>
             <small><span>清醒随记</span><span>正念向前</span></small>
           </div>
 
@@ -363,7 +365,7 @@
     <div class="content">
 
       <div class="kpis">
-        <div class="kpi"><div class="lb">已发布</div><div class="nm acc" data-count="30">30</div></div>
+        <div class="kpi first"><div class="lb">已发布</div><div class="nm acc" data-count="30">30</div></div>
         <div class="kpi"><div class="lb">已交付</div><div class="nm" data-count="60">60</div></div>
         <div class="kpi"><div class="lb">待审核</div><div class="nm" data-count="0">0</div></div>
       </div>
@@ -528,7 +530,7 @@ const mkWork = w => {
   el.innerHTML = `
     <img src="${w.img}" alt="${w.t}" loading="lazy">
     <span class="play"><svg viewBox="0 0 24 24" fill="#1B3A6B"><path d="M8 5v14l11-7z"/></svg></span>
-    <span class="cap">${w.t}</span>`;
+    `;
   return el;
 };
 const wbox = document.getElementById("wtrack");
