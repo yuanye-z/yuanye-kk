@@ -1,11 +1,11 @@
 /* 今日看点：当日更新，滚动展示 */
 const TODAY_DATA = {
   "2026-12-25": [
-    ["人民日报","尽我所能，也敬我不能。","https://www.peopleapp.com/column/30053813311-500007838489","《年底回顾，收藏人民日报这些好句子》人民日报客户端"],
-    ["人民日报","技术可以帮助人创造美，却不能代替人判断什么是美。","https://yn.people.com.cn/n2/2026/1217/c372441-41781344.html","《美好的生活，应有美的模样》人民日报 12-17 05版"],
-    ["人民日报","一个在晨光中从容吃完早餐、迈着轻快步伐走进校门的孩子，比一个睡眼惺忪、被闹钟拽起来塞进校门的孩子，更有可能长成我们期待的模样。","https://paper.people.com.cn/rmrb/pc/content/202612/24/content_30199274.html","《教育不是把每一分钟都填满》人民日报 12-24 05版 权若青"],
-    ["羊城晚报","向外求而不得，向内求，生生不息。","https://ep.ycwb.com/epaper/ycwb/h5/html5/2026-12/13/content_2980_775347.htm","《找到不惑的自己》羊城晚报 12-13 曹林"],
-    ["羊城晚报","防诈的最后一道闸门，是克制贪念、尊重常识——不贪意外之财，不图无本之利，不为虚幻的高回报孤注一掷。","https://ep.ycwb.com/epaper/ycwb/h5/html5/2026-12/24/content_2974_776580.htm","《“免费午餐”背后，往往藏着昂贵的账单》羊城晚报 12-24 林如敏"]
+["人民日报","尽我所能，也敬我不能。","https://www.peopleapp.com/column/30053813311-500007838489","《年底回顾，收藏人民日报这些好句子》人民日报客户端"],
+["人民日报","技术可以帮助人创造美，却不能代替人判断什么是美。","https://yn.people.com.cn/n2/2026/1217/c372441-41781344.html","《美好的生活，应有美的模样》人民日报 12-17 05版"],
+["人民日报","一个在晨光中从容吃完早餐、迈着轻快步伐走进校门的孩子，比一个睡眼惺忪、被闹钟拽起来塞进校门的孩子，更有可能长成我们期待的模样。","https://paper.people.com.cn/rmrb/pc/content/202612/24/content_30199274.html","《教育不是把每一分钟都填满》人民日报 12-24 05版 权若青"],
+["羊城晚报","向外求而不得，向内求，生生不息。","https://ep.ycwb.com/epaper/ycwb/h5/html5/2026-12/13/content_2980_775347.htm","《找到不惑的自己》羊城晚报 12-13 曹林"],
+["羊城晚报","防诈的最后一道闸门，是克制贪念、尊重常识——不贪意外之财，不图无本之利，不为虚幻的高回报孤注一掷。","https://ep.ycwb.com/epaper/ycwb/h5/html5/2026-12/24/content_2974_776580.htm","《“免费午餐”背后，往往藏着昂贵的账单》羊城晚报 12-24 林如敏"],
   ],
   "2026-12-26": [
     ["人民日报","人不是机器和数字，每一份劳动都应该被尊重和善待。","https://www.peopleapp.com/column/30053842456-500007843752","《“心疼打工人”，不仅是共情》人民日报 12-24"],
@@ -25,6 +25,24 @@ const _row = it => {
     : `<div class="today-item"><span class="src">${it[0]}</span><span class="tx">${it[1]}</span>${note}</div>`;
 };
 let _pickDay = "";   /* 空＝跟随当天；否则看指定往期 */
+
+/* 滚动距离按内容实际高度算：滚到最后一条就停住，不回绕、不重复 */
+function _calcScroll() {
+  const box = _track && _track.parentElement;
+  if (!box) return;
+  _track.classList.remove("scrolling");
+  box.classList.remove("isfade");
+  _track.style.removeProperty("--scroll-dist");
+  requestAnimationFrame(() => {
+    const dist = _track.scrollHeight - box.clientHeight + 12;   /* 多走 12px，最后一条不被底部渐隐压住 */
+    if (dist <= 16) return;                                     /* 不满一屏就静止，也不加渐隐 */
+    _track.style.setProperty("--scroll-dist", "-" + dist + "px");
+    _track.style.setProperty("--scroll-dur", Math.max(10, Math.round(dist / 16)) + "s");
+    _track.classList.add("scrolling");
+    box.classList.add("isfade");
+  });
+}
+
 function renderToday() {
   _curDay = _pickDay || _fmtDay(new Date());
   if (_td) _td.textContent = _curDay + " · 每日更新";
@@ -39,7 +57,8 @@ function renderToday() {
     : (hasToday ? _curDay + " · 每日更新" : _curDay + " · 收录至 " + useDay);
   const back = document.getElementById("today-back");
   if (back) back.hidden = !_pickDay;
-  _track.innerHTML = items.map(_row).join("") + items.map(_row).join("");   /* 双份，滚动到一半无缝接回 */
+  _track.innerHTML = items.map(_row).join("");   /* 单份，不复制；滚到底停住 */
+  _calcScroll();
 }
 renderToday();
 

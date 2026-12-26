@@ -163,19 +163,25 @@
   .today-head .tt{font-size:12px;font-weight:700;letter-spacing:.22em;color:#FFC061}
   .today-head .td{font-size:11px;color:#A9C6F0;letter-spacing:.1em}
   .today-box{
-    position:relative;height:166px;overflow:hidden;
+    position:relative;height:auto;max-height:166px;overflow:hidden;
     border-left:2px solid rgba(242,152,28,.85);padding-left:14px;
   }
+  /* 上下渐隐只在真的需要滚动时出现；2 条不满屏时不加，免得压住字 */
   .today-box::before,.today-box::after{
-    content:"";position:absolute;left:0;right:0;height:22px;z-index:2;pointer-events:none;
+    content:"";position:absolute;left:0;right:0;height:22px;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s;
   }
+  .today-box.isfade::before,.today-box.isfade::after{opacity:1}
   .today-box::before{top:0;background:linear-gradient(180deg,#33639F 0%,rgba(51,99,159,0) 100%)}
   .today-box::after{bottom:0;background:linear-gradient(0deg,#2C5AA0 0%,rgba(44,90,160,0) 100%)}
-  .today-track{display:flex;flex-direction:column;gap:8px;padding-right:6px;animation:todayScroll 26s linear infinite}
-  .today-box:hover .today-track{animation-play-state:paused}
+  .today-track{display:flex;flex-direction:column;gap:8px;padding-right:6px;will-change:transform}
+  /* 滚动：从顶滚到底就停住，不回绕；距离由脚本按内容实测写入 */
+  .today-track.scrolling{
+    animation:todayScroll var(--scroll-dur,26s) linear 1.6s 1 normal forwards;
+  }
+  .today-box:hover .today-track.scrolling{animation-play-state:paused}
   @keyframes todayScroll{
     0%{transform:translateY(0)}
-    100%{transform:translateY(-50%)}
+    100%{transform:translateY(var(--scroll-dist,-50%))}
   }
   .today-item{display:flex;align-items:baseline;gap:10px;font-size:13px;color:#EAF2FE;line-height:1.6}
   .today-item .src{
