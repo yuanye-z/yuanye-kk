@@ -12,6 +12,8 @@ const TODAY_DATA = {
     ["羊城晚报","我们在“既要又要”前的无力、委屈与内耗，往往源于没有那个自洽的内核。","https://ep.ycwb.com/epaper/ycwb/h5/html5/2026-12/20/content_2980_776032.htm","《“既要、又要、还要”是一个伪问题》羊城晚报 12-20 曹林"]
   ]
 };
+const _pad = n => String(n).padStart(2, "0");
+const _fmtDay = d => `${d.getFullYear()}-${_pad(d.getMonth() + 1)}-${_pad(d.getDate())}`;
 let _curDay = "";
 const _td = document.getElementById("today-date");
 const _track = document.getElementById("today-track");
@@ -28,10 +30,13 @@ function renderToday() {
   if (_td) _td.textContent = _curDay + " · 每日更新";
   if (!_track) return;
   const keys = Object.keys(TODAY_DATA).sort();
-  /* 当天有就用当天；当天还没补入，就延用最近一天，不显示空白 */
-  const useDay = TODAY_DATA[_curDay] ? _curDay : keys[keys.length - 1];
+  /* 当天没有条目：不拿旧日期冒充今天，日期照实显示今天，并标注"收录至某日" */
+  const hasToday = !!TODAY_DATA[_curDay];
+  const useDay = hasToday ? _curDay : keys[keys.length - 1];
   const items = (useDay && TODAY_DATA[useDay]) || [];
-  _td.textContent = useDay + (_pickDay ? " · 往期" : " · 每日更新");
+  _td.textContent = _pickDay
+    ? _curDay + " · 往期"
+    : (hasToday ? _curDay + " · 每日更新" : _curDay + " · 收录至 " + useDay);
   const back = document.getElementById("today-back");
   if (back) back.hidden = !_pickDay;
   _track.innerHTML = items.map(_row).join("") + items.map(_row).join("");   /* 双份，滚动到一半无缝接回 */

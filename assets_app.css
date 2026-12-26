@@ -185,7 +185,7 @@
   .today-item .tx{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   /* 出处：媒体 + 日期 + 作者，跟在金句后，浅一档不抢话 */
   .today-item .cite{
-    flex:0 0 auto;white-space:nowrap;
+    flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
     font-size:10.5px;color:rgba(255,255,255,.46);letter-spacing:.02em;
   }
   /* 可点条目：文字下加虚底线，悬停转橙并冒出小箭头 */
@@ -212,6 +212,8 @@
     padding:9px 10px;border-radius:10px;background:rgba(12,30,60,.35);
     border:1px solid rgba(255,255,255,.16);
   }
+  /* display:flex 会盖掉 hidden 属性，必须显式压回去 */
+  .today-archive[hidden]{display:none}
   .today-archive button{
     font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;
     color:#EAF2FE;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);
