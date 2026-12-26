@@ -186,8 +186,8 @@
   .content{max-width:1060px;margin:0 auto;padding:0 clamp(18px,3.4vw,48px) 64px}
 
   /* 三数：上浮压住横幅下沿 */
-  .kpis-row{display:flex;align-items:stretch;gap:16px;margin-top:8px;position:relative;z-index:2}
-  .kpi-avatar{height:100%;width:auto;aspect-ratio:1/1;flex:0 0 auto;align-self:stretch;display:block;object-fit:contain;border-radius:0;background:transparent}
+  .kpis-row{display:flex;align-items:center;gap:16px;margin-top:8px;position:relative;z-index:2}
+  .kpi-avatar{width:auto;height:var(--kpi-h,96px);aspect-ratio:1/1;flex:0 0 auto;display:block;object-fit:contain;border-radius:0;background:transparent}
   .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1 1 auto;min-width:0}
   .kpi{
     background:linear-gradient(150deg,#FFB347,#F2981C);border-radius:16px;padding:16px 24px 18px;position:relative;
@@ -556,6 +556,16 @@ const wbox = document.getElementById("wtrack");
   wbox.appendChild(g);
 });
 /* 链接未配：作品区只展示封面，点击不跳转 */
+
+/* 标签前头像高度 = 标签卡实际高度（标签尺寸不动，只让头像与卡片上下平行） */
+const syncKpiAvatar = () => {
+  const card = document.querySelector(".kpi");
+  if(!card) return;
+  document.documentElement.style.setProperty("--kpi-h", card.getBoundingClientRect().height + "px");
+};
+syncKpiAvatar();
+window.addEventListener("resize", syncKpiAvatar);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(syncKpiAvatar);
 
 /* 刷新小标签：带时间戳强刷，绕过缓存 */
 const rt = document.getElementById("refreshTag");
