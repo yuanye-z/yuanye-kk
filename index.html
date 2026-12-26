@@ -263,6 +263,10 @@
   .foot-note{font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--blue);line-height:1.95;max-width:58em}
   .foot-note b{color:var(--blue-ink);font-weight:700}
   .sign{font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--blue)}
+  .foot-mark{
+    flex:0 0 100%;text-align:center;margin-top:2px;
+    font-size:11.5px;font-weight:600;letter-spacing:.14em;color:var(--muted);
+  }
 
   .reveal{opacity:0;transform:translateY(14px);transition:opacity .65s ease,transform .65s ease}
   .reveal.in{opacity:1;transform:none}
@@ -481,6 +485,7 @@
       <footer class="foot" id="about">
         <p class="foot-note">内部阅览</p>
         <p class="sign">原野朝.知识库</p>
+        <p class="foot-mark" id="footMark"></p>
       </footer>
 
     </div>
@@ -574,6 +579,19 @@ const syncKpiAvatar = () => {
 syncKpiAvatar();
 window.addEventListener("resize", syncKpiAvatar);
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(syncKpiAvatar);
+
+/* 页脚落款：本机当前日期 + 中国·广州（英文大写），每日自动随日期变 */
+function renderFootMark(){
+  const d = new Date();
+  const el = document.getElementById("footMark");
+  if(el) el.textContent = `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日.ZHONG GUO.GUANGZHOU`;
+}
+renderFootMark();
+let _curD = (()=>{const d=new Date();return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();})();
+setInterval(()=>{
+  const d = new Date(); const k = d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();
+  if(k !== _curD){ _curD = k; renderFootMark(); }
+}, 30000);
 
 /* 刷新小标签：带时间戳强刷，绕过缓存 */
 const rt = document.getElementById("refreshTag");
