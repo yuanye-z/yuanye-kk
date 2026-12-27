@@ -134,13 +134,13 @@
 
   .works-head{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;height:17px}
   .works-head .wc{font-size:11px;color:#A9C6F0;letter-spacing:.08em}
-  .works-list{position:relative;overflow:hidden;height:368px}
+  .works-list{position:relative;overflow:hidden;height:318px}
   .works-list::before,.works-list::after{content:"";position:absolute;left:0;right:0;height:26px;z-index:3;pointer-events:none}
   .works-list::before{top:0;background:linear-gradient(180deg,#2F5FA6 0%,rgba(47,95,166,0) 100%)}
   .works-list::after{bottom:0;background:linear-gradient(0deg,#2C5AA0 0%,rgba(44,90,160,0) 100%)}
-  .wtrack{display:flex;flex-direction:column;gap:8px;animation:wScrollV 30s linear infinite}
-  .works-list:hover .wtrack{animation-play-state:paused}
-  @keyframes wScrollV{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+  /* 位移由脚本按「一份网格高 + 间距」写入 --wshift，保证每帧只露整卡 */
+  /* 作品区静止展示：容器高由脚本按网格实测写入，恰好装两行，不滚动不裁切 */
+  .wtrack{display:flex;flex-direction:column}
   .wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .work{
     position:relative;border-radius:10px;overflow:hidden;
@@ -241,16 +241,18 @@
 
   /* 三数：上浮压住横幅下沿 */
   .kpis-row{display:flex;align-items:center;justify-content:space-between;gap:0;margin-top:calc(var(--kpi-h,96px) / -2);position:relative;z-index:2}
+  /* 竖排三字：拆成单字用 gap 控字距，避免 letter-spacing 在末字后留空导致整体偏上 */
   .kpi-tag{
-    flex:0 0 auto;height:var(--kpi-h,96px);display:flex;align-items:center;justify-content:center;
-    writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.52em;
+    flex:0 0 auto;height:var(--kpi-h,96px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3em;
     font-size:13.5px;font-weight:800;color:#fff;white-space:nowrap;
-    padding:9px 8px;border-radius:12px;
+    padding:12px 7px;border-radius:12px;
     -webkit-text-stroke:1.1px #F2981C;
     paint-order:stroke fill;
     text-shadow:0 0 1.4px rgba(242,152,28,.95),0 1px 3px rgba(120,60,0,.3);
     background:rgba(242,152,28,.12);border:1.5px solid rgba(242,152,28,.75);
   }
+  .kpi-tag i{font-style:normal;line-height:1;display:block}
   .kpis{display:flex;align-items:stretch;justify-content:space-between;gap:0;flex:1 1 auto;min-width:0}
   .kpis .kpi{flex:1 1 0;min-width:0}
   .kpi-dot{
@@ -641,7 +643,9 @@
   .reveal.in{opacity:1;transform:none}
 
   @media (max-width:920px){
-    .wrap{flex-direction:column}
+    /* 竖排后交叉轴必须拉伸：align-items:flex-start 会让 .main 按内容宽撑开，窄屏横向溢出 */
+    .wrap{flex-direction:column;align-items:stretch}
+    .main{width:100%;min-width:0}
     .side{position:static;width:100%;height:auto;flex:none;flex-direction:row;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;overflow:visible}
     .brand{flex:0 0 100%}
     .navgroup{display:flex;flex-wrap:wrap;gap:6px}
@@ -651,15 +655,16 @@
     .sidefoot{display:none}
     .hero{padding:36px 18px 80px}
     .hero-in{flex-direction:column;gap:24px}
-    .works{flex:none;max-width:none;width:100%;flex-direction:column;margin-right:0}
-    .works-col,.mp{flex:none;max-width:none;width:100%}
+    .works{flex:none;max-width:none;width:100%;min-width:0;flex-direction:column;margin-right:0}
+    .works-col,.mp{flex:none;max-width:none;width:100%;min-width:0}
     .mp-box{height:auto;max-height:340px}
     .duo{grid-template-columns:1fr;gap:24px}
     .law{order:2}
   }
   @media (max-width:700px){
     .kpis-row{flex-direction:column;align-items:stretch;gap:12px;margin-top:0}
-    .kpi-tag{height:auto;writing-mode:horizontal-tb;letter-spacing:.2em;padding:6px 16px;align-self:center}
+    /* 窄屏改横排：单字结构转回一行 */
+    .kpi-tag{height:auto;flex-direction:row;gap:.2em;padding:6px 16px;align-self:center}
     .kpis{flex-direction:column;gap:12px;margin-top:0}
     .kpi-dot{display:none}
     .kpi{padding:14px 18px 16px}

@@ -127,20 +127,33 @@ const mkWork = (w, idx) => {
   const el = document.createElement("div");
   el.className = "work";
   el.innerHTML = `
-    <img src="${w.img}" alt="${w.t}" width="640" height="1136" loading="${idx < 3 ? "eager" : "lazy"}" decoding="async">
+    <img src="${w.img}" alt="${w.t}" width="640" height="1136" loading="eager" decoding="async">
     <span class="play"><svg viewBox="0 0 24 24" fill="#1B3A6B"><path d="M8 5v14l11-7z"/></svg></span>
     `;
   return el;
 };
 const wbox = document.getElementById("wtrack");
-/* 一排 3 个，整组双份上下循环，滚到一半无缝接回 */
-[WORKS, WORKS].forEach(group=>{
-  const g = document.createElement("div");
-  g.className = "wgrid";
-  group.forEach((w,i)=>g.appendChild(mkWork(w,i)));
-  wbox.appendChild(g);
-});
+/* 代表作品共 6 条，一行 3 张共两行；容器高度正好装两行，整块静止展示，
+   不滚动、不复制，因此任何时刻都是完整卡片，不会切出半张 */
+const gWorks = document.createElement("div");
+gWorks.className = "wgrid";
+WORKS.forEach((w,i)=>gWorks.appendChild(mkWork(w,i)));
+wbox.appendChild(gWorks);
 /* 链接未配：作品区只展示封面，点击不跳转 */
+
+/* 容器高 = 这份网格的实测高；公众号框取同一高度，两列底边齐平 */
+const syncWorksH = () => {
+  const list = document.querySelector(".works-list");
+  const mp = document.querySelector(".mp-box");
+  if(!list) return;
+  const gh = Math.round(gWorks.getBoundingClientRect().height);
+  if(!gh) return;
+  list.style.height = gh + "px";
+  if(mp) mp.style.height = gh + "px";
+};
+syncWorksH();
+window.addEventListener("resize", syncWorksH);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(syncWorksH);
 
 /* 标签前头像高度 = 标签卡实际高度（标签尺寸不动，只让头像与卡片上下平行） */
 const syncKpiAvatar = () => {
