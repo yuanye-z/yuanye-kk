@@ -26,23 +26,6 @@ const _row = it => {
 };
 let _pickDay = "";   /* 空＝跟随当天；否则看指定往期 */
 
-/* 滚动距离按内容实际高度算：滚到最后一条就停住，不回绕、不重复 */
-function _calcScroll() {
-  const box = _track && _track.parentElement;
-  if (!box) return;
-  _track.classList.remove("scrolling");
-  box.classList.remove("isfade");
-  _track.style.removeProperty("--scroll-dist");
-  requestAnimationFrame(() => {
-    const dist = _track.scrollHeight - box.clientHeight + 12;   /* 多走 12px，最后一条不被底部渐隐压住 */
-    if (dist <= 16) return;                                     /* 不满一屏就静止，也不加渐隐 */
-    _track.style.setProperty("--scroll-dist", "-" + dist + "px");
-    _track.style.setProperty("--scroll-dur", Math.max(10, Math.round(dist / 16)) + "s");
-    _track.classList.add("scrolling");
-    box.classList.add("isfade");
-  });
-}
-
 function renderToday() {
   _curDay = _pickDay || _fmtDay(new Date());
   if (_td) _td.textContent = _curDay + " · 每日更新";
@@ -57,8 +40,7 @@ function renderToday() {
     : (hasToday ? _curDay + " · 每日更新" : _curDay + " · 收录至 " + useDay);
   const back = document.getElementById("today-back");
   if (back) back.hidden = !_pickDay;
-  _track.innerHTML = items.map(_row).join("");   /* 单份，不复制；滚到底停住 */
-  _calcScroll();
+  _track.innerHTML = items.map(_row).join("");   /* 全部列出，不裁切、不滚动 */
 }
 renderToday();
 
