@@ -232,7 +232,9 @@ document.querySelectorAll(".toc .row-head, .law .row-head").forEach(h => {
   const secBtns = navs.filter(n => !n.dataset.lib);
   const libBtns = navs.filter(n => n.dataset.lib);
   const markSec = el => secBtns.forEach(n => n.classList.toggle("on", n === el));
+  /* 库按钮的高亮只由点击决定，滚动一律不动它；点区块按钮时才清空，避免两条竖线同时亮 */
   const markLib = el => libBtns.forEach(n => n.classList.toggle("on", n === el));
+  const clearLib = () => libBtns.forEach(n => n.classList.remove("on"));
 
   /* 区块锚点（知识库目录 / 日课节律 / 智慧阅读 / 本页说明） */
   const anchors = navs.filter(n => !n.dataset.lib);
@@ -246,16 +248,20 @@ document.querySelectorAll(".toc .row-head, .law .row-head").forEach(h => {
     if(Date.now() < lock) return;
     const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
     if(atBottom){ markSec(anchors[anchors.length - 1]); return; }
-    /* 判据：哪一节的顶边离「视口上沿 + 20%」最近，就点亮哪一节。
-       越线法在矮区块上会误判（日课节律只有 246px 高，滚到位其顶边仍在 75% 线以下）；
-       最近法对高矮区块一致成立。末节触底单列兜底。 */
-    const line = window.innerHeight * 0.2;
-    let best = null, bestD = Infinity;
+    /* 判据：视口顶部往下 80px 这一点，落在哪一个区块的上下边界内，就点亮哪一节。
+       不用「最近顶边」：区块高矮悬殊时矮区块会失准（日课节律 246px，滚到顶部对齐，
+       它的顶边离参考线 162px，反而比它下沿 84px 处的智慧阅读更远，会被判错）。
+       不用 offsetTop 硬比：末节 offsetTop 可能大于页面最大滚动量，永远命中不了。 */
+    const probe = 80;
+    let hit = null;
     targets.forEach((t,i) => {
-      const d = Math.abs(t.getBoundingClientRect().top - line);
-      if(d < bestD){ bestD = d; best = anchors[i]; }
+      const r = t.getBoundingClientRect();
+      if(r.top <= probe && r.bottom > probe) hit = anchors[i];
     });
-    if(best) markSec(best);
+    if(!hit){                       /* 落空（区块间空隙）时取最后一个已过顶部的区块 */
+      targets.forEach((t,i) => { if(t.getBoundingClientRect().top <= probe) hit = anchors[i]; });
+    }
+    if(hit) markSec(hit);
   };
   window.addEventListener("scroll", spy, {passive:true});
 
@@ -276,6 +282,7 @@ document.querySelectorAll(".toc .row-head, .law .row-head").forEach(h => {
       if(!lib){
         /* 区块锚点：原生滚动 + 立即高亮，并把锁期压低到短暂，避免滚动监听把高亮抢回去 */
         markSec(btn);
+        clearLib();
         lock = Date.now() + 500;
         return;
       }
