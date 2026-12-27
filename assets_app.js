@@ -220,6 +220,89 @@ document.querySelectorAll(".toc .row-head, .law .row-head").forEach(h => {
   h.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
 });
 
+/* ===== 左栏导航：点击先有反应，再滚动 =====
+   病因（2026-12-27 实测）：7 个库按钮的 href 全是 #toc，页面 URL 本就带 #toc，
+   哈希不变浏览器不做任何滚动，点击等于无反应；.on 高亮又是硬写在「知识库目录」上，
+   永不切换。此处改为：库按钮 → 展开对应行 + 滚到该行 + 高亮跟随。 */
+(function initSideNav(){
+  const navs = Array.from(document.querySelectorAll(".side .navgroup .navbtn"));
+  if(!navs.length) return;
+  /* 两组各管各的高亮：区块锚点（4 个）由滚动位置判定；库按钮（7 个）由点击判定。
+     两组共用一个 .on，若混用，滚动的滚动监听会把库按钮的高亮抢回区块按钮。 */
+  const secBtns = navs.filter(n => !n.dataset.lib);
+  const libBtns = navs.filter(n => n.dataset.lib);
+  const markSec = el => secBtns.forEach(n => n.classList.toggle("on", n === el));
+  const markLib = el => libBtns.forEach(n => n.classList.toggle("on", n === el));
+
+  /* 区块锚点（知识库目录 / 日课节律 / 智慧阅读 / 本页说明） */
+  const anchors = navs.filter(n => !n.dataset.lib);
+  /* 让 .side 内已高亮项与滚动位置同步 */
+  const secIds = anchors.map(a => (a.getAttribute("href") || "").slice(1)).filter(Boolean);
+  const targets = secIds.map(id => document.getElementById(id)).filter(Boolean);
+  let lock = 0;
+  /* 用「当前滚动位置落在哪个区块的上下边界内」判定，不用 offsetTop 硬比：
+     页尾那一段（本页说明）到底后 offsetTop 仍大于 y，硬比永远判不到，高亮会卡在上一节 */
+  const spy = () => {
+    if(Date.now() < lock) return;
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if(atBottom){ markSec(anchors[anchors.length - 1]); return; }
+    /* 判据：哪一节的顶边离「视口上沿 + 20%」最近，就点亮哪一节。
+       越线法在矮区块上会误判（日课节律只有 246px 高，滚到位其顶边仍在 75% 线以下）；
+       最近法对高矮区块一致成立。末节触底单列兜底。 */
+    const line = window.innerHeight * 0.2;
+    let best = null, bestD = Infinity;
+    targets.forEach((t,i) => {
+      const d = Math.abs(t.getBoundingClientRect().top - line);
+      if(d < bestD){ bestD = d; best = anchors[i]; }
+    });
+    if(best) markSec(best);
+  };
+  window.addEventListener("scroll", spy, {passive:true});
+
+  /* 库按钮点完后，滚动停止再校准一次高亮；若仍在锁定期内，等到解锁再判 */
+  let settle = 0;
+  const kick = () => {
+    if(Date.now() < lock) { settle = setTimeout(kick, 120); return; }
+    spy();
+  };
+  window.addEventListener("scroll", () => {
+    clearTimeout(settle);
+    settle = setTimeout(kick, 200);
+  }, {passive:true});
+
+  navs.forEach(btn => {
+    btn.addEventListener("click", e => {
+      const lib = btn.dataset.lib;
+      if(!lib){
+        /* 区块锚点：原生滚动 + 立即高亮，并把锁期压低到短暂，避免滚动监听把高亮抢回去 */
+        markSec(btn);
+        lock = Date.now() + 500;
+        return;
+      }
+      e.preventDefault();
+      markLib(btn);
+      const row = document.querySelector(`#toc-list .row[data-lib="${lib}"]`);
+      if(!row){
+        document.getElementById("toc").scrollIntoView({behavior:"smooth", block:"start"});
+        return;
+      }
+      /* 同组只留一行：先全部收起，再展开目标行 */
+      document.querySelectorAll("#toc-list .row").forEach(r => r.classList.remove("on"));
+      row.classList.add("on");
+      const cats = row.querySelectorAll(".cat");
+      cats.forEach((li,i) => {
+        li.style.animation = "none"; void li.offsetWidth;
+        li.style.animationDelay = (i * 42) + "ms";
+        li.style.animation = "";
+      });
+      lock = Date.now() + 900;               /* 平滑滚动期间不抢高亮 */
+      /* 用窗口绝对坐标滚，避开父级 overflow 容器对 scrollIntoView 的干扰 */
+      const top = row.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({top: Math.max(0, top - 140), behavior: "smooth"});
+    });
+  });
+})();
+
 const io = new IntersectionObserver(es=>{
   es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
 },{threshold:.08});

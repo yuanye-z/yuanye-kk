@@ -18,8 +18,8 @@
 <meta name="robots" content="index, follow, noarchive">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
-<link rel="preload" href="assets_app.css" as="style">
-<link rel="stylesheet" href="assets_app.css">
+<link rel="preload" href="assets_app.css?v=20261227e" as="style">
+<link rel="stylesheet" href="assets_app.css?v=20261227e">
 </head>
 <body>
 <div class="wrap">
@@ -39,7 +39,7 @@
     </div>
 
     <nav class="navgroup">
-      <a class="navbtn on has-ico" href="#toc"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 12h16M4 19h10"/></svg>知识库目录</span>
+      <a class="navbtn on has-ico" href="#toc"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 12h16M4 19h10"/></svg>知识库目录</a>
       <a class="navbtn has-ico" href="#rhythm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></svg>日课节律</a>
       <a class="navbtn has-ico" href="#read"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5C6 4.3 8 4.3 10 5.5v13c-2-1.2-4-1.2-6 0zM20 5.5c-2-1.2-4-1.2-6 0v13c2-1.2 4-1.2 6 0z"/></svg>智慧阅读</a>
       <a class="navbtn has-ico" href="#about"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11zM10 20h4"/></svg>本页说明</a>
@@ -47,13 +47,13 @@
 
     <nav class="navgroup">
       <p>知识库</p>
-      <a class="navbtn" href="#toc">00 灵感库</a>
-      <a class="navbtn" href="#toc">01 项目库</a>
-      <a class="navbtn" href="#toc">02 领域库</a>
-      <a class="navbtn" href="#toc">03 资源库</a>
-      <a class="navbtn" href="#toc">04 归档库</a>
-      <a class="navbtn" href="#toc">05 工具库</a>
-      <a class="navbtn" href="#toc">06 关于我</a>
+      <a class="navbtn" href="#toc" data-lib="00">00 灵感库</a>
+      <a class="navbtn" href="#toc" data-lib="01">01 项目库</a>
+      <a class="navbtn" href="#toc" data-lib="02">02 领域库</a>
+      <a class="navbtn" href="#toc" data-lib="03">03 资源库</a>
+      <a class="navbtn" href="#toc" data-lib="04">04 归档库</a>
+      <a class="navbtn" href="#toc" data-lib="05">05 工具库</a>
+      <a class="navbtn" href="#toc" data-lib="06">06 关于我</a>
     </nav>
 
     <div class="side-url">
@@ -140,7 +140,7 @@
         <div class="col">
         <div class="sec-head col-head"><span class="t">知识库</span></div>
         <div class="toc" id="toc-list">
-    <div class="row">
+    <div class="row" data-lib="00">
       <div class="row-head" role="button" tabindex="0">
         <span class="seq seq-a">00</span>
         <span class="row-name">灵感库</span>
@@ -150,7 +150,7 @@
       </div>
       <div class="row-body"><ul class="files cats"><li class="cat">随手记 · 待归类</li><li class="cat">选题与方向</li><li class="cat">看到的句子与案例</li></ul></div>
     </div>
-    <div class="row on">
+    <div class="row on" data-lib="01">
       <div class="row-head" role="button" tabindex="0">
         <span class="seq seq-a">01</span>
         <span class="row-name">项目库</span>
@@ -160,7 +160,7 @@
       </div>
       <div class="row-body"><ul class="files cats"><li class="cat">WorkBuddy 入门教材</li><li class="cat">原野朝视频</li><li class="cat">素材源调研</li><li class="cat">流程与工具笔记</li></ul></div>
     </div>
-    <div class="row">
+    <div class="row" data-lib="02">
       <div class="row-head" role="button" tabindex="0">
         <span class="seq seq-a">02</span>
         <span class="row-name">领域库</span>
@@ -170,7 +170,7 @@
       </div>
       <div class="row-body"><ul class="files cats"><li class="cat">宪法与规则细则</li><li class="cat">创作方法与复盘</li><li class="cat">卡片与周报</li><li class="cat">家庭关系</li><li class="cat">情报与拾贝</li><li class="cat">封面配色与文案技法</li></ul></div>
     </div>
-    <div class="row">
+    <div class="row" data-lib="03">
       <div class="row-head" role="button" tabindex="0">
         <span class="seq seq-a">03</span>
         <span class="row-name">资源库</span>
@@ -180,7 +180,7 @@
       </div>
       <div class="row-body"><ul class="files cats"><li class="cat">专题笔记</li><li class="cat">价值读后记</li><li class="cat">金句存档</li><li class="cat">音频存档</li></ul></div>
     </div>
-    <div class="row">
+    <div class="row" data-lib="04">
       <div class="row-head" role="button" tabindex="0">
         <span class="seq seq-a">04</span>
         <span class="row-name">归档库</span>
@@ -190,7 +190,7 @@
       </div>
       <div class="row-body"><ul class="files cats"><li class="cat">2026 年度归档</li><li class="cat">原野朝视频归档</li></ul></div>
     </div>
-    <div class="row">
+    <div class="row" data-lib="05">
       <div class="row-head" role="button" tabindex="0">
         <span class="seq seq-a">05</span>
         <span class="row-name">工具库</span>
@@ -200,7 +200,7 @@
       </div>
       <div class="row-body"><ul class="files cats"><li class="cat">GitHub 说明</li><li class="cat">取件与工作台</li><li class="cat">各类 SOP</li><li class="cat">自动化制度</li><li class="cat">数据复盘机制</li></ul></div>
     </div>
-    <div class="row">
+    <div class="row" data-lib="06">
       <div class="row-head" role="button" tabindex="0">
         <span class="seq seq-a">06</span>
         <span class="row-name">关于我</span>
@@ -528,6 +528,6 @@
   </div>
 </div>
 
-<script src="assets_app.js"></script>
+<script src="assets_app.js?v=20261227e"></script>
 </body>
 </html>
