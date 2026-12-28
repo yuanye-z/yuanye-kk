@@ -40,6 +40,7 @@
     box-shadow:0 6px 16px rgba(242,152,28,.38);
   }
   .logo svg{width:21px;height:21px}
+  .logo .logo-ai{font-family:var(--sans),"Arial Black",sans-serif;font-size:18px;font-weight:900;line-height:1;letter-spacing:.02em;color:#fff}
   .brand-name{font-size:15px;font-weight:800;letter-spacing:.06em;line-height:1.2;white-space:nowrap}
   .brand span{display:block;font-size:9.5px;letter-spacing:.24em;color:#A9C6F0;margin-top:2px}
    .brand.brand-sub{margin-top:0}
