@@ -107,7 +107,7 @@
   .hero{
     position:relative;overflow:hidden;color:#fff;
     background:linear-gradient(135deg,#3A6FBF 0%,#2C5AA0 55%,#1B3A6B 100%);
-    padding:56px clamp(18px,3.4vw,48px) 28px;
+    padding:28px clamp(18px,3.4vw,48px) 28px;
     display:flex;flex-direction:column;
   }
   .hero .hero-in{flex:0 0 auto;width:100%;align-items:stretch}
