@@ -76,6 +76,7 @@
   .main{flex:1;min-width:0}
   #toc,#rhythm,#about,#law{scroll-margin-top:18px}
   #short{scroll-margin-top:0}
+  #law{scroll-margin-top:40px}
   :focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:6px}
   .navbtn:focus-visible{outline-color:#FFC061}
 
