@@ -216,7 +216,7 @@
   }
   .work .play svg{width:12px;height:12px;margin-left:2px}
   /* 今日看点 · 全部列出，高度随内容 */
-  .today{margin-top:52px;width:calc(100% - 94.5px);max-width:none;margin-left:-16px}
+  .today{margin-top:52px;width:calc(100% - 113.4px);max-width:none;margin-left:-16px}
   .today-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
   .today-head .tt{font-size:12px;font-weight:700;letter-spacing:.22em;color:#FFC061}
   .today-head .td{font-size:11px;color:#A9C6F0;letter-spacing:.1em}
