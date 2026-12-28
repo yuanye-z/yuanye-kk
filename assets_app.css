@@ -162,6 +162,9 @@
   .works-head{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;height:17px}
   .works-head .wc{font-size:11px;color:#A9C6F0;letter-spacing:.08em}
   .works-list{position:relative;overflow:hidden;height:318px}
+  .works-list .wtrack{animation:wScrollV 30s linear infinite}
+  .works-list:hover .wtrack{animation-play-state:paused}
+  @keyframes wScrollV{from{transform:translateY(0)}to{transform:translateY(-50%)}}
   .works-list::before,.works-list::after{content:"";position:absolute;left:0;right:0;height:26px;z-index:3;pointer-events:none}
   .works-list::before{top:0;background:linear-gradient(180deg,#2F5FA6 0%,rgba(47,95,166,0) 100%)}
   .works-list::after{bottom:0;background:linear-gradient(0deg,#2C5AA0 0%,rgba(44,90,160,0) 100%)}
@@ -189,12 +192,21 @@
   .today-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
   .today-head .tt{font-size:12px;font-weight:700;letter-spacing:.22em;color:#FFC061}
   .today-head .td{font-size:11px;color:#A9C6F0;letter-spacing:.1em}
-  /* 高度完全随内容：几条就多高，不设上限、不裁切、不滚动 */
+  /* 高度封顶 + 超出一屏自动上移滚动；上下渐隐只在真的滚动时出现 */
   .today-box{
-    position:relative;
+    position:relative;height:auto;max-height:166px;overflow:hidden;
     border-left:2px solid rgba(242,152,28,.85);padding-left:14px;
   }
-  .today-track{display:flex;flex-direction:column;gap:8px;padding-right:6px}
+  .today-box::before,.today-box::after{
+    content:"";position:absolute;left:0;right:0;height:22px;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s;
+  }
+  .today-box.isfade::before,.today-box.isfade::after{opacity:1}
+  .today-box::before{top:0;background:linear-gradient(180deg,#33639F 0%,rgba(51,99,159,0) 100%)}
+  .today-box::after{bottom:0;background:linear-gradient(0deg,#2C5AA0 0%,rgba(44,90,160,0) 100%)}
+  .today-track{display:flex;flex-direction:column;gap:8px;padding-right:6px;will-change:transform}
+  .today-track.scrolling{animation:todayScroll var(--scroll-dur,26s) linear 1.6s 1 normal forwards}
+  .today-box:hover .today-track.scrolling{animation-play-state:paused}
+  @keyframes todayScroll{0%{transform:translateY(0)}100%{transform:translateY(var(--scroll-dist,-50%))}}
   /* 条目：来源徽标 / 金句 / 出处。高度自适应后不再单行截断，出处换到第二行右对齐 */
   .today-item{
     position:relative;

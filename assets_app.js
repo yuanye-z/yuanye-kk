@@ -41,6 +41,23 @@ const _row = it => {
 };
 let _pickDay = "";   /* 空＝跟随当天；否则看指定往期 */
 
+/* 滚动距离按内容实际高度算：滚到最后一条就停住，不回绕、不重复 */
+function _calcScroll() {
+  const box = _track && _track.parentElement;
+  if (!box) return;
+  _track.classList.remove("scrolling");
+  box.classList.remove("isfade");
+  _track.style.removeProperty("--scroll-dist");
+  requestAnimationFrame(() => {
+    const dist = _track.scrollHeight - box.clientHeight + 12;   /* 最后一条不被底部渐隐压住 */
+    if (dist <= 16) return;                                     /* 不满一屏就静止，也不加渐隐 */
+    _track.style.setProperty("--scroll-dist", "-" + dist + "px");
+    _track.style.setProperty("--scroll-dur", Math.max(10, Math.round(dist / 16)) + "s");
+    _track.classList.add("scrolling");
+    box.classList.add("isfade");
+  });
+}
+
 function renderToday() {
   _curDay = _pickDay || _fmtDay(new Date());
   if (_td) _td.textContent = _curDay + " · 每日更新";
@@ -55,7 +72,8 @@ function renderToday() {
     : (hasToday ? _curDay + " · 每日更新" : _curDay + " · 收录至 " + useDay);
   const back = document.getElementById("today-back");
   if (back) back.hidden = !_pickDay;
-  _track.innerHTML = items.map(_row).join("");   /* 全部列出，不裁切、不滚动 */
+  _track.innerHTML = items.map(_row).join("");   /* 单份，不复制；超一屏自动上移，滚到底停住 */
+  _calcScroll();
 }
 renderToday();
 
@@ -148,23 +166,26 @@ const mkWork = (w, idx) => {
   return el;
 };
 const wbox = document.getElementById("wtrack");
-/* 代表作品共 6 条，一行 3 张共两行；容器高度正好装两行，整块静止展示，
-   不滚动、不复制，因此任何时刻都是完整卡片，不会切出半张 */
+/* 代表作品 6 条一行 3 张共两行；网格复制成两份上下无缝循环，容器高装两行，
+   滚到半程接回开头；鼠标悬停暂停，拿走继续 */
 const gWorks = document.createElement("div");
 gWorks.className = "wgrid";
 WORKS.forEach((w,i)=>gWorks.appendChild(mkWork(w,i)));
+/* 网格双份：第二份用同一批卡片克隆，两份首尾相接供 50% 位移无缝回绕 */
 wbox.appendChild(gWorks);
+wbox.appendChild(gWorks.cloneNode(true));
 /* 链接未配：作品区只展示封面，点击不跳转 */
 
-/* 容器高 = 这份网格的实测高；公众号框取同一高度，两列底边齐平 */
+/* 容器高 = 一份网格实测高 + 行距，恰好装两行；公众号框取同一高度，两列底边齐平 */
 const syncWorksH = () => {
   const list = document.querySelector(".works-list");
   const mp = document.querySelector(".mp-box");
   if(!list) return;
-  const gh = Math.round(gWorks.getBoundingClientRect().height);
-  if(!gh) return;
-  list.style.height = gh + "px";
-  if(mp) mp.style.height = gh + "px";
+  const oneH = Math.round(gWorks.getBoundingClientRect().height);
+  if(!oneH) return;
+  /* 容器高只装一份网格（两行），滚动位移走另一份，正好 50% 回绕 */
+  list.style.height = oneH + "px";
+  if(mp) mp.style.height = oneH + "px";
 };
 syncWorksH();
 window.addEventListener("resize", syncWorksH);
