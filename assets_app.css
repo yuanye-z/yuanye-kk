@@ -40,7 +40,7 @@
     box-shadow:0 6px 16px rgba(242,152,28,.38);
   }
   .logo svg{width:21px;height:21px}
-  .brand-name{font-size:17px;font-weight:800;letter-spacing:.16em;line-height:1.2}
+  .brand-name{font-size:15px;font-weight:800;letter-spacing:.06em;line-height:1.2;white-space:nowrap}
   .brand span{display:block;font-size:9.5px;letter-spacing:.24em;color:#A9C6F0;margin-top:2px}
    .brand.brand-sub{margin-top:0}
 
@@ -237,7 +237,7 @@
     white-space:nowrap}
   .verse{margin-top:30px;padding-left:14px;border-left:2px solid rgba(242,152,28,.85)}
   .verse p{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:16px;font-weight:700;letter-spacing:.14em;color:#fff}
-  .title-stamp{width:24px;height:40px;object-fit:contain;display:block;opacity:.95;flex:0 0 auto}
+  .title-stamp{display:inline-block;flex:0 0 auto;font-family:var(--sans);font-size:26px;font-weight:800;line-height:1;letter-spacing:.02em;color:#FFC061;-webkit-text-stroke:0;text-shadow:0 2px 10px rgba(12,30,60,.35);transform:translateY(1px)}
   .verse small{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12px;letter-spacing:.24em;color:#A9C6F0;margin-top:6px}
 
   /* ============ 内容区 ============ */
