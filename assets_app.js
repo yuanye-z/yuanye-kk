@@ -187,9 +187,9 @@ const syncWorksH = () => {
   if(!list) return;
   const oneH = Math.round(gWorks.getBoundingClientRect().height);
   if(!oneH) return;
-  /* 容器高只装一份网格（两行），滚动位移走另一份，正好 50% 回绕；
-     公众号框改由 flex 撑满，与左侧「原野朝＋视野窗·知识库＋今日看点」综合区上下齐平 */
-  list.style.height = oneH + "px";
+  /* 容器高 = 一份网格（两行）＋下端加长 1cm（37.8px），滚动位移走另一份正好 50% 回绕；
+     公众号框由 flex 撑满，与左侧「原野朝＋视野窗·知识库＋今日看点」综合区上下齐平 */
+  list.style.height = (oneH + 37.8) + "px";
 };
 syncWorksH();
 window.addEventListener("resize", syncWorksH);
