@@ -437,7 +437,8 @@
   .about-box{margin-top:52px}
   .about-text{
     background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
-    padding:20px 24px;font-size:13px;line-height:2;color:#3D5378;letter-spacing:.02em;
+    padding:38.9px 24px;font-size:14px;font-weight:700;font-family:"Microsoft YaHei","PingFang SC","Heiti SC",SimHei,sans-serif;
+    line-height:2;color:#3D5378;letter-spacing:.02em;
   }
 
   /* ===== 七库类目：逐条浮现 ===== */
@@ -698,7 +699,7 @@
 
   /* 页脚 */
   .foot{
-    margin-top:52px;padding-top:20px;border-top:1px solid var(--line);
+    margin-top:82.24px;padding-top:20px;border-top:1px solid var(--line);
     display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;
   }
   .foot-note{font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--blue);line-height:1.95;max-width:58em}
