@@ -115,7 +115,7 @@
   .hero .hero-in{flex:0 0 auto;width:100%;align-items:stretch}
   /* 天气预报：蓝区内长方形块，压在 hero 底部 */
   .wx{
-    position:relative;z-index:1;max-width:none;width:calc(100% - 49.14px);margin:31px 0 0 0;
+    position:relative;z-index:1;max-width:none;width:calc(min(1060px,100%) + 16px);margin:31px 0 0 calc((min(1060px,100%) - 100%) / 2 - 16px);
     background:linear-gradient(180deg,rgba(8,24,52,.12),rgba(8,24,52,.36));
     border:1px solid rgba(255,255,255,.20);border-top:1px solid rgba(255,192,97,.55);
     border-radius:14px;padding:3px 16px 4px;backdrop-filter:blur(6px);
@@ -768,4 +768,5 @@
   /* 公众号减宽 1cm 后右移 1cm（37.8px）：左缘回原左缘不动、右缘随右移 */
   .works .mp{margin-right:0;margin-left:37.8px}
   .mp{margin-left:0}
+  /* 天气块左右由基础规则里 width/margin-left 的公式定位：左缘＝.today 金线（版心左 -16px），右缘＝.works 右缘（公众号右边线） */
 }
