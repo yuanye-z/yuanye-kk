@@ -83,7 +83,7 @@
   }
   .side-url .urltext{cursor:default}
   .refresh-tag{
-    display:block;margin:13px auto 0;padding:4px 16px;border-radius:999px;cursor:pointer;
+    display:block;margin:0 auto;padding:4px 16px;border-radius:999px;cursor:pointer;
     font-family:inherit;font-size:11.5px;letter-spacing:.16em;color:#FFE7C2;
     background:rgba(242,152,28,.18);border:1px solid rgba(242,152,28,.55);transition:.2s;
   }
@@ -684,7 +684,7 @@
     .navgroup .navbtn[data-lib] .num{position:static;transform:none;margin-right:.18em;font-size:inherit;color:inherit}
     .navgroup .navbtn[data-lib] .nt{width:auto;text-align:center;text-align-last:auto;letter-spacing:.4em;margin-right:-.4em}
     .navbtn.on::before{display:none}
-    .side .refresh-tag{grid-column:1/-1;justify-self:center;width:max-content;margin:6px auto 0;padding:5px 20px}
+    .side .refresh-tag{grid-column:1/-1;justify-self:center;width:max-content;margin:7px auto 0;padding:5px 20px}
     .sidefoot{display:none}
     .hero{padding:36px 18px 80px}
     .hero-in{flex-direction:column;gap:24px}
