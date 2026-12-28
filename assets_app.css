@@ -65,7 +65,10 @@
   .navbtn.has-ico{display:flex;justify-content:flex-start;align-items:center;gap:8px;width:100%;margin:0;padding:5px 10px 5px 40px}
   /* 三字项：拉开字距，左右边界与四字项一致（4em 宽，末字贴右） */
   .navbtn.nav3 .nt{display:inline-block;width:4em;min-width:4em;text-align:justify;text-align-last:justify;flex:0 0 4em}
-  .navgroup .navbtn[data-lib]{justify-content:flex-end;width:100%;padding-left:0;padding-right:74px;text-align:right}
+  .navgroup .navbtn[data-lib]{justify-content:flex-end;width:100%;padding-left:0;padding-right:60px;text-align:right;gap:0}
+  /* 七库：三个字同样撑成 4em 宽两端对齐，序号留在块左，左右边界与四字项齐 */
+  .navgroup .navbtn[data-lib] .nt{display:inline-block;width:4em;min-width:4em;flex:0 0 4em;text-align:justify;text-align-last:justify}
+  .navgroup .navbtn[data-lib] .num{flex:0 0 auto;margin-right:.22em}
   .side .navgroup{display:flex;flex-direction:column;gap:8px;margin-top:0}
   .side .navgroup:first-of-type{margin-top:20px}
   .side-url{flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:8px 0 4px;margin-top:2px;min-width:0}
