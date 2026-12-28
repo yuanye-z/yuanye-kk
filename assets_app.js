@@ -266,6 +266,9 @@ document.querySelectorAll(".toc .row-head, .law .row-head").forEach(h => {
   /* 两组各管各的高亮：区块锚点（4 个）由滚动位置判定；库按钮（7 个）由点击判定。
      两组共用一个 .on，若混用，滚动的滚动监听会把库按钮的高亮抢回区块按钮。 */
   const secBtns = navs.filter(n => !n.dataset.lib);
+  /* 默认高亮：页面顶部时锚在「视野窗导览」；HTML 里 .on 硬写在知识库目录上，会误显示为公众号/目录 */
+  const markDefault = () => { const first = secBtns[0]; if(first) markSec(first); };
+
   const libBtns = navs.filter(n => n.dataset.lib);
   const markSec = el => secBtns.forEach(n => n.classList.toggle("on", n === el));
   /* 库按钮的高亮只由点击决定，滚动一律不动它；点区块按钮时才清空，避免两条竖线同时亮 */
@@ -282,6 +285,8 @@ document.querySelectorAll(".toc .row-head, .law .row-head").forEach(h => {
      页尾那一段（本页说明）到底后 offsetTop 仍大于 y，硬比永远判不到，高亮会卡在上一节 */
   const spy = () => {
     if(Date.now() < lock) return;
+    /* 页面回到最顶：默认高亮第一条「视野窗导览」，不落到公众号/目录 */
+    if(window.scrollY <= 4){ markDefault(); clearLib(); return; }
     const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
     if(atBottom){ markSec(anchors[anchors.length - 1]); return; }
     /* 判据：视口顶部往下 80px 这一点，落在哪一个区块的上下边界内，就点亮哪一节。
@@ -300,6 +305,9 @@ document.querySelectorAll(".toc .row-head, .law .row-head").forEach(h => {
     if(hit) markSec(hit);
   };
   window.addEventListener("scroll", spy, {passive:true});
+  /* 首屏默认：视野窗导览亮，其余灭 */
+  markDefault(); clearLib();
+  libBtns.forEach(n => n.classList.remove("on"));
 
   /* 库按钮点完后，滚动停止再校准一次高亮；若仍在锁定期内，等到解锁再判 */
   let settle = 0;
