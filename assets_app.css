@@ -93,7 +93,7 @@
   .sidefoot{margin-top:0;font-size:11px;color:#9DBBE8;padding:12px 0 0;border-top:1px dashed rgba(255,255,255,.22);line-height:1.9;text-align:center}
 
   .main{flex:1;min-width:0}
-  #toc,#rhythm,#about,#law{scroll-margin-top:18px}
+  #toc,#rhythm,#about,#law,#today{scroll-margin-top:18px}
   #short{scroll-margin-top:0}
   #law{scroll-margin-top:40px}
   #read{scroll-margin-top:40px}
