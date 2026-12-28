@@ -161,9 +161,14 @@ const WORKS = [
 ];
 const HOME_URL = "";
 const mkWork = (w, idx) => {
-  /* 只展示不跳转：链接一律不进页面 */
-  const el = document.createElement("div");
+  /* 有链接用 a 开新窗（noopener），没配链接退回 div 只展示 */
+  const el = document.createElement(w.href ? "a" : "div");
   el.className = "work";
+  if(w.href){
+    el.href = w.href;
+    el.target = "_blank";
+    el.rel = "noopener noreferrer";
+  }
   el.innerHTML = `
     <img src="${w.img}" alt="${w.t}" width="640" height="1136" loading="eager" decoding="async">
     <span class="play"><svg viewBox="0 0 24 24" fill="#1B3A6B"><path d="M8 5v14l11-7z"/></svg></span>
@@ -179,7 +184,7 @@ WORKS.forEach((w,i)=>gWorks.appendChild(mkWork(w,i)));
 /* 网格双份：第二份用同一批卡片克隆，两份首尾相接供 50% 位移无缝回绕 */
 wbox.appendChild(gWorks);
 wbox.appendChild(gWorks.cloneNode(true));
-/* 链接未配：作品区只展示封面，点击不跳转 */
+/* 六条已配视频号链接：点封面新窗跳作品页；克隆的第二份链接同样有效 */
 
 /* 容器高 = 一份网格实测高，恰好装两行；公众号框由 flex 撑满到同一综合区高度 */
 const syncWorksH = () => {
