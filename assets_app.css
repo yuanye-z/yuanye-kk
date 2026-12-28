@@ -56,6 +56,7 @@
   .navbtn.on::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:3px;border-radius:3px;background:var(--orange)}
   .navbtn .ico{width:16px;height:16px;flex:0 0 16px;opacity:.9}
   .navbtn.has-ico{display:flex;justify-content:center;align-items:center;gap:8px;width:calc(100% - 27px);margin:0 auto 1px;padding:5px 27px 5px 0}
+  .side .navgroup:first-of-type{margin-top:20px}
   .side-url{flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:8px 0 4px;margin-top:2px;min-width:0}
   .side-url .urltext{
     display:block;max-width:100%;text-align:center;font-size:11px;line-height:1.6;color:#BFD7F5;white-space:nowrap;
