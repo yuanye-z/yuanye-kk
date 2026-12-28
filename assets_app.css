@@ -309,7 +309,7 @@
   #toc{margin-top:-26px}
 
   /* 三数：上浮压住横幅下沿 */
-  .kpis-row{display:flex;align-items:stretch;justify-content:space-between;gap:0;margin-top:calc(var(--kpi-h,96px) / -2);position:relative;z-index:2}
+  .kpis-row{display:flex;align-items:center;justify-content:space-between;gap:0;margin-top:calc(var(--kpi-h,96px) / -2);position:relative;z-index:2}
   /* 竖排三字：拆成单字用 gap 控字距，避免 letter-spacing 在末字后留空导致整体偏上 */
   .kpi-tag{
     flex:0 0 auto;height:auto;align-self:center;
