@@ -412,7 +412,7 @@ const WX_CITIES = [
   const dt = document.getElementById("wx-date");
   if(!row) return;
   row.innerHTML = WX_CITIES.map(([c,t,w,h])=>
-    `<div class="wx-c"><span class="wx-n">${c}</span><span class="wx-tm">${t}<i>°</i></span><span class="wx-d">${w}</span><span class="wx-h">${h}</span></div>`
+    `<div class="wx-c"><span class="wx-n">${c}</span><span class="wx-tm ${t<=0?"cold":"warm"}">${t}<i>°</i></span><span class="wx-d">${w}</span><span class="wx-h">${h}</span></div>`
   ).join("");
   if(dt){
     const d = new Date();
