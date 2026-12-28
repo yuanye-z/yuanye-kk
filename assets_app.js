@@ -130,7 +130,8 @@ const MP_ARTICLES = [
   {title:"一位母亲告诫儿子：“娶妻，可以娶贫、娶拙、娶矮、娶丑，都无妨。唯独一种女人，千万别娶——心怨。”", src:"一生必读", url:"https://mp.weixin.qq.com/s/uN5PJpzVYNtF91AVPJbmrw", zone:"pub"},
   {title:"如何成为一个逻辑清晰的人？（8000字干货）", src:"Karen新品类研究", url:"https://mp.weixin.qq.com/s/JuQ2nDTh63Gz1R6uVnoW0w", zone:"pub"},
   {title:"00后男生在深圳手握500套房源，月入近百万；5年前到广东在工地打工、住城中村；创业时从6点干到23点，当二房东曾被吓坏，“人命最重要”", src:"南方都市报", url:"https://mp.weixin.qq.com/s/TAeLV6oRN36ud3hX8Nr0yw", zone:"pub"},
-  {title:"股票分析体系(从未如此详尽)", src:"VC/PE/MA金融圈", url:"https://mp.weixin.qq.com/s/CNVc5hLiH-2ygcGCnzc9Zw", zone:"pub"}
+  {title:"股票分析体系(从未如此详尽)", src:"VC/PE/MA金融圈", url:"https://mp.weixin.qq.com/s/CNVc5hLiH-2ygcGCnzc9Zw", zone:"pub"},
+  {title:"人到中年，停止内耗，适度外耗", src:"MBA管理学", url:"https://mp.weixin.qq.com/s/yDytZfyAwMUJmdVvwo9dNA", zone:"pub"}
 ];
 function renderMp(){
   const ai = document.getElementById("mpAiList"), pub = document.getElementById("mpPubList");
