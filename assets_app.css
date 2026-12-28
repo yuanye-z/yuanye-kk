@@ -32,10 +32,10 @@
     color:#fff;padding:16px 14px 14px;display:flex;flex-direction:column;gap:6px;
     overflow-y:auto;
   }
-  .brand{display:flex;flex-direction:column;gap:3px;align-items:center;padding:0;margin-top:16px;justify-content:center;width:100%}
+  .brand{display:flex;gap:9px;align-items:center;padding:0;margin-top:16px;justify-content:center;width:100%}
   .brand.brand-col{flex-direction:column;gap:5px;text-align:center;margin-top:24px}
   .brand.brand-col .logo{width:22px;height:18px;border-radius:6px;flex:0 0 18px;box-shadow:0 4px 12px rgba(242,152,28,.28);margin-top:11px}
-  .brand .logo{width:22px;height:18px;border-radius:6px;flex:0 0 18px;margin-top:2px;box-shadow:0 4px 12px rgba(242,152,28,.28)}
+  .brand .logo{width:22px;height:18px;border-radius:6px;flex:0 0 18px;margin-top:0;box-shadow:0 4px 12px rgba(242,152,28,.28)}
   .logo{
     width:38px;height:38px;border-radius:11px;flex:0 0 38px;
     background:linear-gradient(155deg,#FFC061,#F2981C);
@@ -61,7 +61,7 @@
   .navbtn.on::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:3px;border-radius:3px;background:var(--orange)}
   .navbtn .ico{width:16px;height:16px;flex:0 0 16px;opacity:.9}
   .navbtn.has-ico{display:flex;justify-content:center;align-items:center;gap:8px;width:calc(100% - 27px);margin:0 auto 1px;padding:3px 27px 3px 0}
-  .side .navgroup:first-of-type{margin-top:6px}
+  .side .navgroup:first-of-type{margin-top:10px}
   .side-url{flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:8px 0 4px;margin-top:2px;min-width:0}
   .side-url .urltext{
     display:block;max-width:100%;text-align:center;font-size:11px;line-height:1.6;color:#BFD7F5;white-space:nowrap;
