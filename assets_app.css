@@ -29,13 +29,13 @@
   .side{
     position:sticky;top:0;height:100vh;width:206px;flex:0 0 206px;
     background:linear-gradient(180deg,#2C5AA0 0%,#1B3A6B 100%);
-    color:#fff;padding:16px 14px 14px;display:flex;flex-direction:column;gap:6px;
+    color:#fff;padding:16px 14px 14px;display:flex;flex-direction:column;gap:8px;
     overflow-y:auto;
   }
-  .brand{display:flex;flex-direction:column;gap:3px;align-items:center;padding:0;margin-top:16px;justify-content:center;width:100%}
+  .brand{display:flex;flex-direction:column;gap:6px;align-items:center;padding:0;margin-top:16px;justify-content:center;width:100%}
   .brand.brand-col{flex-direction:column;gap:5px;text-align:center;margin-top:24px}
   .brand.brand-col .logo{width:22px;height:18px;border-radius:6px;flex:0 0 18px;box-shadow:0 4px 12px rgba(242,152,28,.28);margin-top:11px}
-  .brand .logo{width:22px;height:18px;border-radius:6px;flex:0 0 18px;margin-top:2px;box-shadow:0 4px 12px rgba(242,152,28,.28)}
+  .brand .logo{width:22px;height:18px;border-radius:6px;flex:0 0 18px;margin-top:0;box-shadow:0 4px 12px rgba(242,152,28,.28)}
   .logo{
     width:38px;height:38px;border-radius:11px;flex:0 0 38px;
     background:linear-gradient(155deg,#FFC061,#F2981C);
@@ -62,8 +62,7 @@
   .navbtn .ico{width:16px;height:16px;flex:0 0 16px;opacity:.9}
   .navbtn.has-ico{display:flex;justify-content:flex-start;align-items:center;gap:8px;width:100%;margin:0;padding:5px 10px 5px 40px}
   .navgroup .navbtn[data-lib]{justify-content:flex-start;padding-left:64px}
-  .side .navgroup{display:flex;flex-direction:column;gap:8px}
-  .side .navgroup:first-of-type{margin-top:0}
+  .side .navgroup{display:flex;flex-direction:column;gap:8px;margin-top:0}
   .side-url{flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:8px 0 4px;margin-top:2px;min-width:0}
   .side-url .urltext{
     display:block;max-width:100%;text-align:center;font-size:11px;line-height:1.6;color:#BFD7F5;white-space:nowrap;
@@ -73,7 +72,7 @@
   }
   .side-url .urltext{cursor:default}
   .refresh-tag{
-    display:block;margin:auto auto 1px;padding:4px 16px;border-radius:999px;cursor:pointer;
+    display:block;margin:0 auto;padding:4px 16px;border-radius:999px;cursor:pointer;
     font-family:inherit;font-size:11.5px;letter-spacing:.16em;color:#FFE7C2;
     background:rgba(242,152,28,.18);border:1px solid rgba(242,152,28,.55);transition:.2s;
   }
