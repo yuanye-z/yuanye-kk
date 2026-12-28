@@ -108,12 +108,12 @@
     position:relative;overflow:hidden;color:#fff;
     background:linear-gradient(135deg,#3A6FBF 0%,#2C5AA0 55%,#1B3A6B 100%);
     padding:56px clamp(18px,3.4vw,48px) 28px;
-    display:flex;flex-direction:column;min-height:100vh;
+    display:flex;flex-direction:column;
   }
   .hero .hero-in{flex:0 0 auto;width:100%;align-items:stretch}
   /* 天气预报：蓝区内长方形块，压在 hero 底部 */
   .wx{
-    position:relative;z-index:1;max-width:1060px;width:100%;margin:31px auto 0;
+    position:relative;z-index:1;max-width:1060px;width:calc(100% + 32px);margin:31px -16px 0;
     background:linear-gradient(180deg,rgba(8,24,52,.12),rgba(8,24,52,.36));
     border:1px solid rgba(255,255,255,.20);border-top:1px solid rgba(255,192,97,.55);
     border-radius:14px;padding:12px 16px 14px;backdrop-filter:blur(6px);
@@ -305,9 +305,11 @@
 
   /* ============ 内容区 ============ */
   .content{max-width:calc(1060px + 2 * clamp(18px,3.4vw,48px));margin:0 auto;padding:0 clamp(18px,3.4vw,48px) 64px}
+  /* 知识库及以下整体上提，与左栏「01 项目库」平行 */
+  #toc{margin-top:-26px}
 
   /* 三数：上浮压住横幅下沿 */
-  .kpis-row{display:flex;align-items:center;justify-content:space-between;gap:0;margin-top:calc(var(--kpi-h,96px) / -2);position:relative;z-index:2}
+  .kpis-row{display:flex;align-items:stretch;justify-content:space-between;gap:0;margin-top:calc(var(--kpi-h,96px) * -2 / 3);position:relative;z-index:2}
   /* 竖排三字：拆成单字用 gap 控字距，避免 letter-spacing 在末字后留空导致整体偏上 */
   .kpi-tag{
     flex:0 0 auto;height:var(--kpi-h,96px);
