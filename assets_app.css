@@ -35,6 +35,7 @@
   .brand{display:flex;gap:9px;align-items:center;padding:0;margin-top:16px;justify-content:center;width:100%}
   .brand.brand-col{flex-direction:column;gap:5px;text-align:center;margin-top:24px}
   .brand.brand-col .logo{width:22px;height:18px;border-radius:6px;flex:0 0 18px;box-shadow:0 4px 12px rgba(242,152,28,.28);margin-top:11px}
+  .brand .logo{width:22px;height:18px;border-radius:6px;flex:0 0 18px;margin-top:0;box-shadow:0 4px 12px rgba(242,152,28,.28)}
   .logo{
     width:38px;height:38px;border-radius:11px;flex:0 0 38px;
     background:linear-gradient(155deg,#FFC061,#F2981C);
@@ -45,6 +46,7 @@
   .logo .logo-ai{font-family:var(--sans),"Arial Black",sans-serif;font-size:12px;font-weight:800;line-height:1;letter-spacing:0;color:#fff}
   .brand-name{font-size:18px;font-weight:800;letter-spacing:.06em;line-height:1.2;white-space:nowrap}
   .brand span{display:block;font-size:9.5px;letter-spacing:.24em;color:#A9C6F0;margin-top:2px}
+  .brand-name .o{display:inline;font-size:inherit;letter-spacing:inherit;color:var(--orange);margin-top:0}
    .brand.brand-sub{margin-top:0}
 
   .navgroup>p{font-size:11px;letter-spacing:.22em;color:#9DBBE8;margin:0 0 6px 0;text-align:center}
