@@ -762,7 +762,7 @@
   .hero-in{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
   .hero-text,.works{max-width:none}
   .works{display:grid;grid-template-columns:248px minmax(0,1fr);gap:20px;align-items:stretch;margin-right:0;margin-left:-124.74px}
-  /* 公众号减宽 1cm（37.8px），视频号作品列宽不变 */
-  .works .mp{margin-right:37.8px}
+  /* 公众号减宽 1cm 后右移 1cm（37.8px）：左缘回原左缘不动、右缘随右移 */
+  .works .mp{margin-right:37.8px;margin-left:37.8px}
   .mp{margin-left:0}
 }
