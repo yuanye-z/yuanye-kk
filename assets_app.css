@@ -63,6 +63,8 @@
   .navbtn.on::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:3px;border-radius:3px;background:var(--orange)}
   .navbtn .ico{width:16px;height:16px;flex:0 0 16px;opacity:.9}
   .navbtn.has-ico{display:flex;justify-content:flex-start;align-items:center;gap:8px;width:100%;margin:0;padding:5px 10px 5px 40px}
+  /* 三字项：拉开字距，左右边界与四字项一致（4em 宽，末字贴右） */
+  .navbtn.nav3 .nt{display:inline-block;width:4em;min-width:4em;text-align:justify;text-align-last:justify;flex:0 0 4em}
   .navgroup .navbtn[data-lib]{justify-content:flex-end;width:100%;padding-left:0;padding-right:74px;text-align:right}
   .side .navgroup{display:flex;flex-direction:column;gap:8px;margin-top:0}
   .side .navgroup:first-of-type{margin-top:20px}
