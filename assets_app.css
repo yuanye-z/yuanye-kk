@@ -29,7 +29,7 @@
   .side{
     position:sticky;top:0;height:100vh;width:206px;flex:0 0 206px;
     background:linear-gradient(180deg,#2C5AA0 0%,#1B3A6B 100%);
-    color:#fff;padding:20px 14px 22px;display:flex;flex-direction:column;gap:11px;
+    color:#fff;padding:20px 14px 22px;display:flex;flex-direction:column;gap:8px;
     overflow-y:auto;
   }
   .brand{display:flex;gap:11px;align-items:center;padding:0 0 0 9px;margin-top:16px;justify-content:center}
@@ -47,15 +47,15 @@
   .navgroup>p{font-size:11px;letter-spacing:.22em;color:#9DBBE8;margin:0 0 6px 0;text-align:center}
   .navbtn{
     display:flex;align-items:center;justify-content:center;gap:8px;width:100%;text-align:left;cursor:pointer;text-decoration:none;
-    border:0;background:transparent;border-radius:10px;padding:9px 10px;
+    border:0;background:transparent;border-radius:10px;padding:5px 10px;
     font-size:13.5px;font-weight:600;color:#CFE0F8;font-family:var(--sans);
     margin-bottom:2px;position:relative;transition:background .18s,color .18s;
   }
   .navbtn:hover{background:transparent;color:#CFE0F8}
   .navbtn.on{background:rgba(255,255,255,.14);color:#fff}
-  .navbtn.on::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--orange)}
+  .navbtn.on::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:3px;border-radius:3px;background:var(--orange)}
   .navbtn .ico{width:16px;height:16px;flex:0 0 16px;opacity:.9}
-  .navbtn.has-ico{display:flex;justify-content:center;align-items:center;gap:8px;width:calc(100% - 27px);margin:0 auto 2px;padding:9px 27px 9px 0}
+  .navbtn.has-ico{display:flex;justify-content:center;align-items:center;gap:8px;width:calc(100% - 27px);margin:0 auto 1px;padding:5px 27px 5px 0}
   .side-url{flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:8px 0 4px;margin-top:2px;min-width:0}
   .side-url .urltext{
     display:block;max-width:100%;text-align:center;font-size:11px;line-height:1.6;color:#BFD7F5;white-space:nowrap;
