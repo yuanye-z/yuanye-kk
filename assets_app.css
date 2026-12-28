@@ -72,7 +72,9 @@
   .navgroup .navbtn[data-lib] .lib{display:inline-flex;align-items:baseline;width:4em;flex:0 0 4em}
   .navgroup .navbtn[data-lib] .num{position:absolute;left:38px;top:50%;transform:translateY(-50%);font-size:.72em;letter-spacing:0;color:#9DBBE8}
   .navgroup .navbtn[data-lib] .nt{flex:0 0 auto;display:inline-block;width:4em;white-space:nowrap;text-align:justify;text-align-last:justify}
-  .side .navgroup{display:flex;flex-direction:column;gap:7px;margin-top:0}
+  .side .navgroup{display:flex;flex-direction:column;gap:6px;margin-top:0}
+  /* 组内行距 7→6 略微收紧；第一组 7 个间隙共少 7px，第二组下移补 7px，知识库目录位置不动 */
+  .side .navgroup + .navgroup{margin-top:7px}
   .side .navgroup:first-of-type{margin-top:20px}
   .side-url{flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:8px 0 4px;margin-top:2px;min-width:0}
   .side-url .urltext{
