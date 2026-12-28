@@ -189,7 +189,7 @@
 
   .works-head{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;height:17px}
   .works-head .wc{font-size:11px;color:#A9C6F0;letter-spacing:.08em}
-  .works-list{position:relative;overflow:hidden;height:318px}
+  .works-list{position:relative;overflow:hidden;height:355.8px}
   .works-list .wtrack{animation:wScrollV 30s linear infinite}
   .works-list:hover .wtrack{animation-play-state:paused}
   @keyframes wScrollV{from{transform:translateY(0)}to{transform:translateY(-50%)}}
