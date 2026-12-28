@@ -309,13 +309,13 @@
   #toc{margin-top:-26px}
 
   /* 三数：上浮压住横幅下沿 */
-  .kpis-row{display:flex;align-items:stretch;justify-content:space-between;gap:0;margin-top:calc(var(--kpi-h,96px) * -2 / 3);position:relative;z-index:2}
+  .kpis-row{display:flex;align-items:stretch;justify-content:space-between;gap:0;margin-top:calc(var(--kpi-h,96px) / -2);position:relative;z-index:2}
   /* 竖排三字：拆成单字用 gap 控字距，避免 letter-spacing 在末字后留空导致整体偏上 */
   .kpi-tag{
-    flex:0 0 auto;height:var(--kpi-h,96px);
+    flex:0 0 auto;height:auto;align-self:center;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3em;
     font-size:13.5px;font-weight:800;color:#fff;white-space:nowrap;
-    padding:12px 7px;border-radius:12px;
+    padding:4px 7px;border-radius:12px;
     -webkit-text-stroke:1.1px #F2981C;
     paint-order:stroke fill;
     text-shadow:0 0 1.4px rgba(242,152,28,.95),0 1px 3px rgba(120,60,0,.3);

@@ -199,8 +199,8 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(syncWorksH)
 const syncKpiAvatar = () => {
   const card = document.querySelector(".kpi");
   if(!card) return;
-  /* 三数卡与「短视频」竖标签高度提高一半（原高 × 1.5），上下留白同步按比例 */
-  document.documentElement.style.setProperty("--kpi-h", Math.round(card.getBoundingClientRect().height * 1.5) + "px");
+  /* 三数卡恢复原高；「短视频」竖标签改自适应高度、只收紧上下空白 */
+  document.documentElement.style.setProperty("--kpi-h", Math.round(card.getBoundingClientRect().height) + "px");
 };
 syncKpiAvatar();
 window.addEventListener("resize", syncKpiAvatar);
