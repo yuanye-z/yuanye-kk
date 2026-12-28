@@ -754,3 +754,11 @@
     .reveal{opacity:1;transform:none;transition:none}
     .bar{transition:none}
   }
+
+/* 公众号区与左主栏综合区（原野朝+视野窗·知识库+今日看点）等大：左右各 520，上下等高由 stretch 撑满 */
+@media (min-width:921px){
+  .hero-in{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+  .hero-text,.works{max-width:none}
+  .works{display:grid;grid-template-columns:248px minmax(0,1fr);gap:20px;align-items:stretch;margin-right:0}
+  .mp{margin-left:0}
+}
