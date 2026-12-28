@@ -75,7 +75,7 @@
   }
   .side-url .urltext{cursor:default}
   .refresh-tag{
-    display:block;margin:4px auto 0;padding:4px 16px;border-radius:999px;cursor:pointer;
+    display:block;margin:13px auto 0;padding:4px 16px;border-radius:999px;cursor:pointer;
     font-family:inherit;font-size:11.5px;letter-spacing:.16em;color:#FFE7C2;
     background:rgba(242,152,28,.18);border:1px solid rgba(242,152,28,.55);transition:.2s;
   }
