@@ -761,6 +761,6 @@
 @media (min-width:921px){
   .hero-in{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
   .hero-text,.works{max-width:none}
-  .works{display:grid;grid-template-columns:248px minmax(0,1fr);gap:20px;align-items:stretch;margin-right:0;margin-left:-86.94px}
+  .works{display:grid;grid-template-columns:248px minmax(0,1fr);gap:20px;align-items:stretch;margin-right:0;margin-left:-124.74px}
   .mp{margin-left:0}
 }
