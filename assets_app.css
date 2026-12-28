@@ -155,8 +155,8 @@
   .mp{flex:1 1 auto;min-width:0;margin-left:-0.6mm;display:flex;flex-direction:column}
   /* 公众号区域与左主栏综合区同宽（左列 1060 版心内与 hero-text 等宽） */
   .hero-in{gap:20px}
-  .hero-text{flex:1 1 0}
-  .works{flex:1 1 0}
+  .hero-text{flex:1 1 0;max-width:520px}
+  .works{flex:1 1 0;max-width:520px}
   .mp-head{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;height:17px}
   .mp-head .wc{font-size:11px;color:#A9C6F0;letter-spacing:.08em}
   .mp-box{
