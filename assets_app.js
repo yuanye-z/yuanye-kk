@@ -180,16 +180,15 @@ wbox.appendChild(gWorks);
 wbox.appendChild(gWorks.cloneNode(true));
 /* 链接未配：作品区只展示封面，点击不跳转 */
 
-/* 容器高 = 一份网格实测高 + 行距，恰好装两行；公众号框取同一高度，两列底边齐平 */
+/* 容器高 = 一份网格实测高，恰好装两行；公众号框由 flex 撑满到同一综合区高度 */
 const syncWorksH = () => {
   const list = document.querySelector(".works-list");
-  const mp = document.querySelector(".mp-box");
   if(!list) return;
   const oneH = Math.round(gWorks.getBoundingClientRect().height);
   if(!oneH) return;
-  /* 容器高只装一份网格（两行），滚动位移走另一份，正好 50% 回绕 */
+  /* 容器高只装一份网格（两行），滚动位移走另一份，正好 50% 回绕；
+     公众号框改由 flex 撑满，与左侧「原野朝＋视野窗·知识库＋今日看点」综合区上下齐平 */
   list.style.height = oneH + "px";
-  if(mp) mp.style.height = oneH + "px";
 };
 syncWorksH();
 window.addEventListener("resize", syncWorksH);
@@ -199,7 +198,8 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(syncWorksH)
 const syncKpiAvatar = () => {
   const card = document.querySelector(".kpi");
   if(!card) return;
-  document.documentElement.style.setProperty("--kpi-h", card.getBoundingClientRect().height + "px");
+  /* 三数卡与「短视频」竖标签高度提高一半（原高 × 1.5），上下留白同步按比例 */
+  document.documentElement.style.setProperty("--kpi-h", Math.round(card.getBoundingClientRect().height * 1.5) + "px");
 };
 syncKpiAvatar();
 window.addEventListener("resize", syncKpiAvatar);
