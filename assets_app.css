@@ -65,10 +65,10 @@
   .navbtn.has-ico{display:flex;justify-content:flex-start;align-items:center;gap:8px;width:100%;margin:0;padding:5px 10px 5px 40px}
   /* 三字项：拉开字距，左右边界与四字项一致（4em 宽，末字贴右） */
   .navbtn.nav3 .nt{display:inline-block;width:4em;min-width:4em;text-align:justify;text-align-last:justify;flex:0 0 4em}
-  .navgroup .navbtn[data-lib]{justify-content:flex-end;width:100%;padding-left:0;padding-right:60px;text-align:right;gap:0}
-  /* 七库：三个字同样撑成 4em 宽两端对齐，序号留在块左，左右边界与四字项齐 */
-  .navgroup .navbtn[data-lib] .nt{display:inline-block;width:4em;min-width:4em;flex:0 0 4em;text-align:justify;text-align-last:justify}
-  .navgroup .navbtn[data-lib] .num{flex:0 0 auto;margin-right:.22em}
+  /* 七库：整行文字块从左 64px 起到右 131.5px 止，左右边界与视野窗导览、知识库目录两项文字齐 */
+  .navgroup .navbtn[data-lib]{justify-content:flex-start;width:100%;padding-left:64px;padding-right:46.5px;text-align:left;gap:0}
+  .navgroup .navbtn[data-lib] .nt{display:inline-block;flex:1 1 auto;min-width:0;width:auto;text-align:justify;text-align-last:justify}
+  .navgroup .navbtn[data-lib] .num{flex:0 0 auto;margin-right:.18em}
   .side .navgroup{display:flex;flex-direction:column;gap:8px;margin-top:0}
   .side .navgroup:first-of-type{margin-top:20px}
   .side-url{flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:8px 0 4px;margin-top:2px;min-width:0}
@@ -673,6 +673,7 @@
     .side{position:static;width:100%;height:auto;flex:none;display:grid;grid-template-columns:max-content max-content;justify-content:center;justify-items:center;align-items:start;row-gap:10px;column-gap:18px;padding:12px 10px 16px;overflow:visible;text-align:center}
     .brand{grid-column:1/-1;justify-self:center;width:100%}
     .side .navgroup,.navgroup{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:auto;height:auto;gap:8px;margin-top:0}
+    .side .navgroup:nth-of-type(2){padding-top:23px}
     .navgroup>p{display:none}
     .navbtn,.navbtn.has-ico,.navgroup .navbtn[data-lib]{width:auto;justify-content:center;padding:7px 11px;font-size:13px;text-align:center}
     .navbtn .nt,.navgroup .navbtn[data-lib] .nt{width:auto;min-width:0;flex:0 0 auto;text-align:center;text-align-last:auto;letter-spacing:inherit}
