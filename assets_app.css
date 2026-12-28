@@ -670,13 +670,15 @@
     /* 竖排后交叉轴必须拉伸：align-items:flex-start 会让 .main 按内容宽撑开，窄屏横向溢出 */
     .wrap{flex-direction:column;align-items:stretch}
     .main{width:100%;min-width:0}
-    .side{position:static;width:100%;height:auto;flex:none;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px;align-items:center;padding:12px;overflow:visible;text-align:center}
+    .side{position:static;width:100%;height:auto;flex:none;flex-direction:row;flex-wrap:wrap;justify-content:center;row-gap:10px;column-gap:18px;align-items:center;padding:12px 12px 16px;overflow:visible;text-align:center}
     .brand{flex:0 0 100%}
-    .navgroup{display:flex;flex-wrap:wrap;justify-content:center;width:100%;gap:6px}
+    .side .navgroup,.navgroup{display:flex;flex-wrap:wrap;justify-content:center;width:100%;gap:8px;margin-top:0}
     .navgroup>p{display:none}
     .navbtn,.navbtn.has-ico,.navgroup .navbtn[data-lib]{width:auto;justify-content:center;padding:7px 11px;font-size:13px;text-align:center}
     .navbtn .nt,.navgroup .navbtn[data-lib] .nt{width:auto;min-width:0;flex:0 0 auto;text-align:center;text-align-last:auto;letter-spacing:inherit}
+    .navgroup .navbtn[data-lib] .num{margin-right:.18em}
     .navbtn.on::before{display:none}
+    .side .refresh-tag{flex:0 0 100%;width:max-content;margin:4px auto 0;padding:5px 20px}
     .sidefoot{display:none}
     .hero{padding:36px 18px 80px}
     .hero-in{flex-direction:column;gap:24px}
