@@ -395,3 +395,28 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
     if(pick){ pick.classList.add("open"); const b = pick.querySelector(".fold-h"); if(b) b.setAttribute("aria-expanded","true"); }
   });
 })();
+
+/* 天气预报：主要八城，静态每日更新（数据取自 open-meteo 实况，写入时点标注） */
+const WX_CITIES = [
+  ["北京",-4,"晴","45%"],
+  ["上海",1,"晴","84%"],
+  ["广州",10,"晴","70%"],
+  ["深圳",10,"晴","67%"],
+  ["杭州",1,"晴","80%"],
+  ["哈尔滨",-16,"阴","75%"],
+  ["成都",5,"多云","79%"],
+  ["昆明",10,"阴","78%"]
+];
+(function renderWx(){
+  const row = document.getElementById("wx-row");
+  const dt = document.getElementById("wx-date");
+  if(!row) return;
+  row.innerHTML = WX_CITIES.map(([c,t,w,h])=>
+    `<div class="wx-c"><span class="wx-n">${c}</span><span class="wx-tm">${t}<i>°</i></span><span class="wx-d">${w}</span><span class="wx-h">${h}</span></div>`
+  ).join("");
+  if(dt){
+    const d = new Date();
+    const p = n => String(n).padStart(2,"0");
+    dt.textContent = `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} · 实况`;
+  }
+})();

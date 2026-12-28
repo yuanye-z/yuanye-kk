@@ -24,7 +24,7 @@
   a{color:inherit;text-decoration:none}
 
   /* ============ 骨架：左目录 + 右主区（界面版工作台同款） ============ */
-  .wrap{display:flex;min-height:100vh;align-items:flex-start}
+  .wrap{display:flex;min-height:100vh;align-items:stretch}
 
   .side{
     position:sticky;top:0;height:100vh;width:206px;flex:0 0 206px;
@@ -108,7 +108,25 @@
     position:relative;overflow:hidden;color:#fff;
     background:linear-gradient(135deg,#3A6FBF 0%,#2C5AA0 55%,#1B3A6B 100%);
     padding:56px clamp(18px,3.4vw,48px) 84px;
+    display:flex;flex-direction:column;min-height:calc(100vh - 0px);
   }
+  .hero .hero-in{flex:0 0 auto}
+  /* 天气预报：蓝区内长方形块，压在 hero 底部 */
+  .wx{
+    position:relative;z-index:1;max-width:1060px;width:100%;margin:26px auto 0;
+    background:rgba(10,28,58,.28);border:1px solid rgba(255,255,255,.22);
+    border-radius:12px;padding:10px 14px 12px;backdrop-filter:blur(4px);
+  }
+  .wx-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+  .wx-t{font-size:11.5px;font-weight:800;letter-spacing:.24em;color:#FFC061}
+  .wx-date{font-size:10.5px;color:#A9C6F0;letter-spacing:.08em}
+  .wx-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+  .wx-c{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+  .wx-n{font-size:11.5px;color:#EAF2FE;font-weight:700;letter-spacing:.02em}
+  .wx-tm{font-size:17px;font-weight:800;color:#FFC061;line-height:1.15}
+  .wx-tm i{font-style:normal;font-size:11px;vertical-align:super}
+  .wx-d{font-size:10.5px;color:#A9C6F0}
+  .wx-h{font-size:10px;color:rgba(255,255,255,.5)}
   .hero::before{
     content:"";position:absolute;inset:0;pointer-events:none;
     background:
@@ -703,6 +721,7 @@
     .works{flex:none;max-width:none;width:100%;min-width:0;flex-direction:column;margin-right:0}
     .works-col,.mp{flex:none;max-width:none;width:100%;min-width:0}
     .mp-box{height:auto;max-height:340px}
+    .wx-row{grid-template-columns:repeat(4,minmax(0,1fr))}
     .duo{grid-template-columns:1fr;gap:24px}
     .law{order:2}
   }
