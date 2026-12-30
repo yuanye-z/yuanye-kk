@@ -1,4 +1,14 @@
 /* 今日看点：当日更新，滚动展示 */
+/* 统一转义：所有插入 DOM 的外部文本与链接都先过这里，防注入 */
+const esc = s => String(s == null ? "" : s)
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+/* 仅放行 http(s) 链接，挡掉 javascript: / data: 等协议 */
+const safeUrl = u => {
+  const v = String(u == null ? "" : u).trim();
+  if (!/^https?:\/\//i.test(v)) return "";
+  return esc(v);
+};
 const TODAY_DATA = {
   "2026-12-25": [
 ["人民日报","尽我所能，也敬我不能。","https://www.peopleapp.com/column/30053813311-500007838489","《年底回顾，收藏人民日报这些好句子》人民日报客户端"],
@@ -51,11 +61,11 @@ let _curDay = "";
 const _td = document.getElementById("today-date");
 const _track = document.getElementById("today-track");
 const _row = it => {
-  const link = it[2] || "";
-  const note = it[3] ? `<span class="cite">${it[3]}</span>` : "";
+  const link = safeUrl(it[2] || "");
+  const note = it[3] ? `<span class="cite">${esc(it[3])}</span>` : "";
   return link
-    ? `<a class="today-item can" href="${link}" target="_blank" rel="noopener"><span class="src">${it[0]}</span><span class="tx">${it[1]}</span>${note}</a>`
-    : `<div class="today-item"><span class="src">${it[0]}</span><span class="tx">${it[1]}</span>${note}</div>`;
+    ? `<a class="today-item can" href="${link}" target="_blank" rel="noopener noreferrer"><span class="src">${esc(it[0])}</span><span class="tx">${esc(it[1])}</span>${note}</a>`
+    : `<div class="today-item"><span class="src">${esc(it[0])}</span><span class="tx">${esc(it[1])}</span>${note}</div>`;
 };
 let _pickDay = "";   /* 空＝跟随当天；否则看指定往期 */
 
@@ -155,14 +165,16 @@ const MP_ARTICLES = [
 function renderMp(){
   const ai = document.getElementById("mpAiList"), pub = document.getElementById("mpPubList");
   if(!ai || !pub) return;
-  const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   const mk = (list, zone) => {
     const arr = (MP_ARTICLES || []).filter(x => (x.zone || "pub") === zone);
     if(!arr.length){
       list.innerHTML = `<div class="mp-empty">${zone==="ai" ? "暂无 AI 智能类文章。" : "暂无文章。"}</div>`;
       return;
     }
-    list.innerHTML = arr.map(a => `<a class="mp-item" href="${esc(a.url)}" target="_blank" rel="noopener" title="${esc(a.title)}"><span class="mt">${esc(a.title)}</span><span class="ms">${esc(a.src || "公众号")}</span></a>`).join("");
+    list.innerHTML = arr.map(a => {
+      const href = safeUrl(a.url);
+      return `<a class="mp-item" href="${href}" target="_blank" rel="noopener noreferrer" title="${esc(a.title)}"><span class="mt">${esc(a.title)}</span><span class="ms">${esc(a.src || "公众号")}</span></a>`;
+    }).join("");
   };
   mk(ai, "ai");
   mk(pub, "pub");
@@ -184,12 +196,12 @@ const mkWork = (w, idx) => {
   const el = document.createElement(w.href ? "a" : "div");
   el.className = "work";
   if(w.href){
-    el.href = w.href;
+    el.href = safeUrl(w.href);
     el.target = "_blank";
     el.rel = "noopener noreferrer";
   }
   el.innerHTML = `
-    <img src="${w.img}" alt="${w.t}" width="640" height="1136" loading="eager" decoding="async">
+    <img src="${esc(w.img)}" alt="${esc(w.t)}" width="640" height="1136" loading="lazy" decoding="async">
     <span class="play"><svg viewBox="0 0 24 24" fill="#1B3A6B"><path d="M8 5v14l11-7z"/></svg></span>
     `;
   return el;
@@ -237,6 +249,19 @@ function renderFootMark(){
 }
 renderFootMark();
 
+/* 页面内容更新日：取今日看点里最新一条的日期，侧栏与页脚各标一处，避免访客误以为实时 */
+function renderUpdated(){
+  const days = Object.keys(TODAY_DATA || {}).sort();
+  const last = days[days.length - 1];
+  if(!last) return;
+  const label = "内容更新至 " + last;
+  const side = document.getElementById("sideUpdated");
+  if(side){ side.textContent = label; side.hidden = false; }
+  const fm = document.getElementById("footMark");
+  if(fm) fm.textContent = "建站 2026年12月25日 · " + label;
+}
+renderUpdated();
+
 /* 刷新小标签：带时间戳强刷，绕过缓存 */
 const rt = document.getElementById("refreshTag");
 if(rt) rt.addEventListener("click", () => {
@@ -244,6 +269,39 @@ if(rt) rt.addEventListener("click", () => {
   u.searchParams.set("v", Date.now());
   location.replace(u.toString());
 });
+
+/* 回到顶部：滚动超过一屏显示，点击平滑回顶 */
+(function initToTop(){
+  const btn = document.getElementById("toTop");
+  if(!btn) return;
+  const sync = () => btn.classList.toggle("show", window.scrollY > window.innerHeight);
+  window.addEventListener("scroll", sync, {passive:true});
+  sync();
+  btn.addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
+})();
+
+/* 移动端导航折叠：窄屏下把两列导航收进「导航」按钮，点开再显示 */
+(function initNavToggle(){
+  const btn = document.getElementById("navToggle");
+  const side = document.getElementById("sideNav");
+  if(!btn || !side) return;
+  const mq = window.matchMedia("(max-width:920px)");
+  const setOpen = open => {
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "收起导航菜单" : "展开导航菜单");
+    side.classList.toggle("nav-open", open);
+  };
+  btn.addEventListener("click", () => {
+    setOpen(btn.getAttribute("aria-expanded") !== "true");
+  });
+  /* 点导航项后自动收起（窄屏） */
+  side.querySelectorAll(".navbtn").forEach(a => {
+    a.addEventListener("click", () => { if (mq.matches) setOpen(false); });
+  });
+  /* 断点变化时回到收起态，避免宽屏残留状态 */
+  mq.addEventListener("change", () => setOpen(false));
+  setOpen(false);
+})();
 
 const RHYTHM = [{d:"12-20",n:6},{d:"12-21",n:6},{d:"12-22",n:6},{d:"12-23",n:6},{d:"12-24",n:6},{d:"12-25",n:6}];
 const bars = document.getElementById("bars");
@@ -278,8 +336,15 @@ document.querySelectorAll(".toc .row-head, .law .row-head").forEach(h => {
     const row = h.closest(".row");
     const open = row.classList.contains("on");
     const scope = h.closest(".law") || h.closest(".toc");
-    scope.querySelectorAll(".row").forEach(r => r.classList.remove("on"));
-    if (!open) row.classList.add("on");
+    scope.querySelectorAll(".row").forEach(r => {
+      r.classList.remove("on");
+      const rh = r.querySelector(".row-head");
+      if (rh) rh.setAttribute("aria-expanded", "false");
+    });
+    if (!open) {
+      row.classList.add("on");
+      h.setAttribute("aria-expanded", "true");
+    }
   };
   h.addEventListener("click", toggle);
   h.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
@@ -299,9 +364,17 @@ document.querySelectorAll(".toc .row-head, .law .row-head").forEach(h => {
   const markDefault = () => { const first = secBtns[0]; if(first) markSec(first); };
 
   const libBtns = navs.filter(n => n.dataset.lib);
-  const markSec = el => secBtns.forEach(n => n.classList.toggle("on", n === el));
+  const markSec = el => secBtns.forEach(n => {
+    const on = n === el;
+    n.classList.toggle("on", on);
+    if (on) n.setAttribute("aria-current", "true"); else n.removeAttribute("aria-current");
+  });
   /* 库按钮的高亮只由点击决定，滚动一律不动它；点区块按钮时才清空，避免两条竖线同时亮 */
-  const markLib = el => libBtns.forEach(n => n.classList.toggle("on", n === el));
+  const markLib = el => libBtns.forEach(n => {
+    const on = n === el;
+    n.classList.toggle("on", on);
+    if (on) n.setAttribute("aria-current", "true"); else n.removeAttribute("aria-current");
+  });
   const clearLib = () => libBtns.forEach(n => n.classList.remove("on"));
 
   /* 区块锚点（知识库目录 / 日课节律 / 智慧阅读 / 本页说明） */
@@ -367,8 +440,14 @@ document.querySelectorAll(".toc .row-head, .law .row-head").forEach(h => {
         return;
       }
       /* 同组只留一行：先全部收起，再展开目标行 */
-      document.querySelectorAll("#toc-list .row").forEach(r => r.classList.remove("on"));
+      document.querySelectorAll("#toc-list .row").forEach(r => {
+        r.classList.remove("on");
+        const rh = r.querySelector(".row-head");
+        if (rh) rh.setAttribute("aria-expanded", "false");
+      });
       row.classList.add("on");
+      const rh = row.querySelector(".row-head");
+      if (rh) rh.setAttribute("aria-expanded", "true");
       const cats = row.querySelectorAll(".cat");
       cats.forEach((li,i) => {
         li.style.animation = "none"; void li.offsetWidth;
@@ -433,7 +512,9 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
   });
 })();
 
-/* 天气预报：主要八城，静态每日更新（数据取自 open-meteo 实况，写入时点标注） */
+/* 天气预报：主要八城，静态每日更新（数据取自 open-meteo，写入时点标注）
+   日期固定为数据写入日，不再用浏览器当天冒充「实况」，避免日期与数值脱节 */
+const WX_DATE = "2026-12-30";
 const WX_CITIES = [
   ["北京",-5,"阴","50%"],
   ["上海",8,"阴","82%"],
@@ -449,11 +530,7 @@ const WX_CITIES = [
   const dt = document.getElementById("wx-date");
   if(!row) return;
   row.innerHTML = WX_CITIES.map(([c,t,w,h])=>
-    `<div class="wx-c"><span class="wx-n">${c}</span><span class="wx-tm ${t<=0?"cold":"warm"}">${t}<i>°</i></span><span class="wx-d">${w}</span><span class="wx-h">${h}</span></div>`
+    `<div class="wx-c"><span class="wx-n">${esc(c)}</span><span class="wx-tm ${t<=0?"cold":"warm"}">${esc(t)}<i>°</i></span><span class="wx-d">${esc(w)}</span><span class="wx-h">${esc(h)}</span></div>`
   ).join("");
-  if(dt){
-    const d = new Date();
-    const p = n => String(n).padStart(2,"0");
-    dt.textContent = `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} · 实况`;
-  }
+  if(dt) dt.textContent = `${WX_DATE} · 数据截至`;
 })();
