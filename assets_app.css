@@ -285,7 +285,7 @@
   .today-box::before{top:0;background:linear-gradient(180deg,#33639F 0%,rgba(51,99,159,0) 100%)}
   .today-box::after{bottom:0;background:linear-gradient(0deg,#2C5AA0 0%,rgba(44,90,160,0) 100%)}
   .today-track{display:flex;flex-direction:column;gap:8px;padding-right:6px;will-change:transform}
-  .today-track.scrolling{animation:todayScroll var(--scroll-dur,26s) linear 1.6s 1 normal forwards}
+  .today-track.scrolling{animation:todayScroll var(--scroll-dur,26s) linear 1.6s infinite alternate}
   .today-box:hover .today-track.scrolling{animation-play-state:paused}
   @keyframes todayScroll{0%{transform:translateY(0)}100%{transform:translateY(var(--scroll-dist,-50%))}}
   /* 条目：来源徽标 / 金句 / 出处。高度自适应后不再单行截断，出处换到第二行右对齐 */

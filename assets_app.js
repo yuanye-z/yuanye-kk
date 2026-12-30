@@ -75,7 +75,7 @@ const _row = it => {
 };
 let _pickDay = "";   /* 空＝跟随当天；否则看指定往期 */
 
-/* 滚动距离按内容实际高度算：滚到最后一条就停住，不回绕、不重复 */
+/* 滚动距离按内容实际高度算：超出一屏就上下往返持续滚动（alternate infinite），悬停暂停 */
 function _calcScroll() {
   const box = _track && _track.parentElement;
   if (!box) return;
@@ -86,7 +86,7 @@ function _calcScroll() {
     const dist = _track.scrollHeight - box.clientHeight + 12;   /* 最后一条不被底部渐隐压住 */
     if (dist <= 16) return;                                     /* 不满一屏就静止，也不加渐隐 */
     _track.style.setProperty("--scroll-dist", "-" + dist + "px");
-    /* 速度定死不随条数变：每秒 16px，缓冲 1.6s 秒内可滚完 */
+    /* 速度定死不随条数变：每秒 16px，单程走完即折返，往返不停 */
     _track.style.setProperty("--scroll-dur", Math.max(8, Math.round(dist / 16)) + "s");
     _track.classList.add("scrolling");
     box.classList.add("isfade");
