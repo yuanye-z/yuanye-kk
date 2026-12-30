@@ -451,10 +451,20 @@ document.querySelectorAll(".toc .row-head, .law .row-head").forEach(h => {
     btn.addEventListener("click", e => {
       const lib = btn.dataset.lib;
       if(!lib){
-        /* 区块锚点：原生滚动 + 立即高亮，并把锁期压低到短暂，避免滚动监听把高亮抢回去 */
+        /* 区块锚点：移动端点完导航立即收起，被隐藏链接的原生 #hash 跳转会被浏览器取消，
+           且同 hash 再点也不滚；改为收起后按目标实际位置显式滚动，每次点击都有反应 */
+        e.preventDefault();
         markSec(btn);
         clearLib();
-        lock = Date.now() + 500;
+        const id = (btn.getAttribute("href") || "").slice(1);
+        const target = id && document.getElementById(id);
+        if(target){
+          const off = (id === "law" || id === "read") ? 40 : (id === "short" ? 0 : 18);
+          const top = target.getBoundingClientRect().top + window.scrollY - off;
+          window.scrollTo({top: Math.max(0, top), behavior: "smooth"});
+          lock = Date.now() + 900;
+          if(history.replaceState) history.replaceState(null, "", "#" + id);
+        }
         return;
       }
       e.preventDefault();
