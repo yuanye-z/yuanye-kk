@@ -942,4 +942,6 @@
   .side .navgroup .navbtn,
   .side .navgroup .navbtn.has-ico,
   .side .navgroup .navbtn[data-lib]{padding:7px 10px!important}
+  /* 移动端右列（知识库目录）比左列少一行：拉开右列行间距，两列底部齐平 */
+  .side.nav-open #navGroup2{gap:7.5px!important}
 }
