@@ -166,13 +166,28 @@ document.getElementById('lightbox').addEventListener('click',function(){
 (function(){
   var a=document.getElementById('bgm'), b=document.getElementById('bgmBtn');
   a.volume=0.075; /* H5 0.15 再减半，为视频配乐 0.45 的六分之一 */
-  b.addEventListener('click',function(){
-    if(a.paused){
-      var p=a.play(); if(p&&p.catch) p.catch(function(){});
-      b.textContent='♪ 暂停配乐'; b.classList.add('red');
-    }else{
-      a.pause(); b.textContent='♪ 苏珊娜 · 轻音'; b.classList.remove('red');
-    }
+  var userOff=false;
+  function sync(){
+    var on=!a.paused;
+    b.textContent= on ? '♪ 暂停配乐' : '♪ 苏珊娜 · 轻音';
+    b.classList.toggle('red',on);
+  }
+  function start(){
+    if(a.paused){ var p=a.play(); if(p&&p.catch) p.catch(function(){}); }
+    sync();
+  }
+  b.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(a.paused){ userOff=false; start(); }
+    else { userOff=true; a.pause(); sync(); }
+  });
+  a.addEventListener('play',sync);
+  a.addEventListener('pause',sync);
+  /* 进入信笺页即尝试起播；若浏览器拦截，首次点击页面任意处补播 */
+  start();
+  document.addEventListener('click',function once(){
+    document.removeEventListener('click',once);
+    if(!userOff && a.paused) start();
   });
 })();
 </script>
