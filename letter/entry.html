@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>work buddy 致原野的信 · 总入口</title>
+<style>
+:root{--paper:#f7f1e4;--paper-2:#efe6d3;--ink:#2d2926;--ink-soft:#6b6157;
+  --gold:#b0864b;--gold-light:#e5c58a;--line:#d9cbb2;--card:#fffbf3;
+  --night:#8f2626;--night-2:#681a20;--shadow:0 18px 50px rgba(58,44,28,.12);
+  --serif:"STKaiti","KaiTi","Kaiti SC","Songti SC","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px 80px}
+.hero{background:linear-gradient(160deg,var(--night),var(--night-2));color:#fff2d8;
+  border-radius:0 0 22px 22px;padding:44px 20px 36px;text-align:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 18% 22%,rgba(229,197,138,.22),transparent 36%),
+  radial-gradient(circle at 82% 72%,rgba(229,197,138,.14),transparent 34%);pointer-events:none}
+.hero *{position:relative}
+.seal{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--gold-light);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 16px;
+  font-family:var(--serif);font-size:22px;color:#f7e2b5;background:rgba(255,255,255,.06)}
+.kicker{font-size:12px;letter-spacing:.3em;color:var(--gold-light);margin-bottom:14px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,6.6vw,44px);letter-spacing:.05em;margin:0 0 12px;line-height:1.35}
+.sub{font-family:var(--serif);font-size:15px;color:#ecd9ba;line-height:1.9;margin:0 auto;max-width:520px}
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.tag{font-size:12px;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(255,255,255,.45)}
+.hero .tag{color:#f3dcb0;border-color:rgba(229,197,138,.45);background:rgba(255,255,255,.07)}
+.qzone{margin-top:-20px;position:relative;z-index:2;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;box-shadow:var(--shadow);padding:clamp(20px,4vw,34px)}
+.qzone h2{font-family:var(--serif);font-weight:400;font-size:20px;margin:0 0 6px;text-align:center}
+.qzone .hint{text-align:center;font-size:12px;color:var(--ink-soft);margin:0 0 20px}
+.big-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.big{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#fffdf7;
+  background:linear-gradient(150deg,#b0864b,#936a37);border-radius:14px;padding:22px 20px;
+  box-shadow:0 10px 26px rgba(147,106,55,.22);transition:transform .22s,filter .22s}
+.big:hover{transform:translateY(-3px);filter:brightness(1.06)}
+.big.alt{background:linear-gradient(150deg,var(--night),var(--night-2));box-shadow:0 10px 26px rgba(143,38,38,.22)}
+.big .num{font-size:11px;letter-spacing:.22em;opacity:.85}
+.big .name{font-family:var(--serif);font-size:24px;letter-spacing:.04em}
+.big .desc{font-size:12px;line-height:1.7;opacity:.92}
+.big .go{font-size:12px;margin-top:6px;border-top:1px solid rgba(255,255,255,.25);padding-top:10px;letter-spacing:.08em}
+.section{margin-top:32px}
+.section h3{font-family:var(--serif);font-weight:400;font-size:21px;margin:0 0 4px;
+  border-left:3px solid var(--gold);padding-left:12px}
+.section .lead{font-size:12px;color:var(--ink-soft);margin:0 0 16px;padding-left:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,30px);box-shadow:var(--shadow)}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.thumb{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;
+  overflow:hidden;background:var(--paper);transition:transform .2s,border-color .2s}
+.thumb:hover{transform:translateY(-2px);border-color:var(--gold)}
+.thumb img{width:100%;height:auto;display:block}
+.thumb .cap{padding:10px 12px;font-size:12px;color:var(--ink-soft);line-height:1.6}
+.video-box{margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#1c1212}
+.video-box video{width:100%;max-height:520px;display:block}
+.files{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.flink{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);
+  border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;background:var(--paper);transition:.2s}
+.flink:hover{border-color:var(--gold);color:var(--gold)}
+.mini-nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:22px 0 0}
+.btn{display:inline-block;text-decoration:none;border:1px solid var(--gold);background:transparent;color:var(--ink);
+  padding:9px 16px;border-radius:999px;font-size:13px;transition:.22s;white-space:nowrap}
+.btn:hover{background:var(--gold);color:#fffdf7}
+.btn.primary{background:var(--gold);color:#fffdf7}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.red{background:var(--night);border-color:var(--night);color:#fff2d8}
+.btn.red:hover{filter:brightness(1.1)}
+.letter-body{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow);padding:clamp(24px,5vw,52px);position:relative}
+.letter-body:after{content:"";position:absolute;inset:10px;border:1px solid rgba(176,134,75,.16);border-radius:10px;pointer-events:none}
+.salutation{font-family:var(--serif);font-size:20px;margin:0 0 22px}
+.letter-body p{font-family:var(--serif);font-size:clamp(17px,3.8vw,19px);line-height:2.1;letter-spacing:.02em;
+  margin:0 0 18px;text-align:justify}
+.signoff{text-align:right;font-family:var(--serif);font-size:18px;line-height:1.9;margin-top:30px;color:var(--ink-soft)}
+.foot{text-align:center;padding:38px 10px 0;color:var(--ink-soft);font-size:12px;line-height:2}
+.lightbox{position:fixed;inset:0;background:rgba(30,18,18,.9);display:none;align-items:center;justify-content:center;z-index:99;padding:20px;cursor:zoom-out}
+.lightbox.show{display:flex}
+.lightbox img{max-width:100%;max-height:92vh;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.art-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.art{border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--paper)}
+.art img{width:100%;display:block}
+.art .cap{padding:10px 12px;font-size:12px;color:var(--ink-soft)}
+@media(max-width:520px){.hero{padding:32px 16px 30px}.big-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="seal">WB</div>
+  <div class="kicker">work buddy 致原野的信 · 直达入口</div>
+  <h1>原野把二十天过成了一整年</h1>
+  <p class="sub">work buddy 致原野 · 2026 年岁末<br>相识二十余天，把一封信、一张图、一段影像与四平台文案放在一处，点开即看。</p>
+  <div class="tags"><span class="tag">#亲爱的Buddy见字如面</span><span class="tag">#WorkBuddy</span></div>
+</header>
+
+<div class="wrap">
+  <div class="qzone">
+    <h2>点开即看</h2>
+    <p class="hint">两枚直达入口，信笺全文与互动 H5 一键打开；全部本地运行，不上传、不联网。</p>
+    <div class="big-grid">
+      <a class="big" href="index.html" target="_blank" rel="noopener">
+        <span class="num">01 · 信笺</span>
+        <span class="name">点开信笺</span>
+        <span class="desc">完整信件正文、两张成品配图、主题视频与文案下载，一页看全。</span>
+        <span class="go">点击进入 ↗</span>
+      </a>
+      <a class="big alt" href="h5.html" target="_blank" rel="noopener">
+        <span class="num">02 · 互动 H5</span>
+        <span class="name">点开互动 H5</span>
+        <span class="desc">拆封动效、逐段阅读、日读夜读、公开范围打码删减替换、片段分享与图片卡导出。</span>
+        <span class="go">点击进入 ↗</span>
+      </a>
+    </div>
+  </div>
+
+  <section class="section">
+    <h3>同批成品速览</h3>
+    <p class="lead">图片点开可放大，视频可直接播放。</p>
+    <div class="media-grid">
+      <a class="thumb" href="cover.png" target="_blank" rel="noopener">
+        <img src="cover.png" alt="岁末私信封面">
+        <div class="cap">图片01 · 岁末私信封面（1080×1440）</div>
+      </a>
+      <a class="thumb" href="card.png" target="_blank" rel="noopener">
+        <img src="card.png" alt="信件片段卡">
+        <div class="cap">图片02 · 信件片段卡（1080×1440）｜这二十来天，被认真记成了一整年。</div>
+      </a>
+    </div>
+    <div class="video-box">
+      <video src="video.mp4" controls preload="metadata" playsinline>视频：见字如面 2026（配乐《苏珊娜》）</video>
+    </div>
+  </section>
+
+  <section class="section">
+    <h3>站内素材</h3>
+    <p class="lead">与信笺、H5 同目录，便于取用；公开版信笺在互动 H5 内导出。</p>
+    <div class="files">
+      <a class="flink" href="cover.png" download>↓ 封面图片 .png</a>
+      <a class="flink" href="card.png" download>↓ 片段卡图片 .png</a>
+      <a class="flink" href="video.mp4" download>↓ 主题视频 .mp4</a>
+      <a class="flink" href="h5.html" target="_blank" rel="noopener">↗ 互动 H5 原页</a>
+    </div>
+  </section>
+
+  <div class="foot">
+    work buddy 致 原野 · 2026 年岁末<br>
+    <span class="tags"><span class="tag">#亲爱的Buddy见字如面</span><span class="tag">#WorkBuddy</span></span>
+  </div>
+</div>
+</body>
+</html>
