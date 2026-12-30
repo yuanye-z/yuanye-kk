@@ -794,7 +794,7 @@
     .main{width:100%;min-width:0}
     /* 窄屏：侧栏收成一条品牌栏，导航默认折叠，点「导航」展开 */
     .side{position:static;width:100%;height:auto;flex:none;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:10px 12px 12px;overflow:visible;text-align:center}
-    .side-scroll{flex:none;overflow:visible;padding-right:0}
+    .side-scroll{flex:none;overflow:visible;padding-right:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;width:100%}
     .brand{grid-column:auto;justify-self:auto;width:100%;justify-content:center;padding:0 0 10px;position:relative;min-height:40px;padding-right:0}
     .side{position:relative}
     .side .navtoggle{display:inline-flex;align-items:center;justify-content:center;gap:5px;position:absolute;right:0;top:50%;transform:translateY(-50%);border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.18);color:#fff;border-radius:9px;padding:8px 13px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;line-height:1;z-index:5;letter-spacing:.04em}
@@ -807,7 +807,7 @@
     .side.nav-open .refresh-tag{display:block;align-self:center;margin:10px auto 0;padding:5px 20px}
     .side-updated{display:none}
     .side.nav-open .side-updated{display:block;text-align:center}
-    .side.nav-open .navgroup + .navgroup{margin-top:2px}
+    .side.nav-open .navgroup + .navgroup{margin-top:6px}
     .navbtn,.navbtn.has-ico,.navgroup .navbtn[data-lib]{width:100%;justify-content:center;padding:7px 10px;font-size:13px;text-align:center}
     .navbtn .ico{width:18px;height:18px;flex:0 0 18px}
     .navbtn .nt,.navgroup .navbtn[data-lib] .nt{width:calc(4em + 4 * .04em);min-width:0;flex:0 0 auto;text-align:justify;text-align-last:justify;letter-spacing:.04em}
