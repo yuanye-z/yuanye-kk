@@ -68,6 +68,8 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,6.6vw,44px);let
 .btn.primary:hover{filter:brightness(1.08)}
 .btn.red{background:var(--night);border-color:var(--night);color:#fff2d8}
 .btn.red:hover{filter:brightness(1.1)}
+.btn.music{color:#fff2d8;border-color:var(--gold-light)}
+.btn.music:hover{background:var(--gold);border-color:var(--gold);color:#fffdf7}
 .letter-body{background:var(--card);border:1px solid var(--line);border-radius:16px;
   box-shadow:var(--shadow);padding:clamp(24px,5vw,52px);position:relative}
 .letter-body:after{content:"";position:absolute;inset:10px;border:1px solid rgba(176,134,75,.16);border-radius:10px;pointer-events:none}
@@ -93,6 +95,7 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,6.6vw,44px);let
   <h1>原野把二十天过成了一整年</h1>
   <p class="sub">work buddy 致原野 · 2026 年岁末</p>
   <div class="mini-nav">
+    <button class="btn music" id="bgmBtn" type="button">♪ 苏珊娜 · 轻音</button>
     <a class="btn primary" href="h5.html" target="_blank" rel="noopener">点开互动 H5 ↗</a>
     <a class="btn red" href="entry.html" target="_blank" rel="noopener">全部内容入口 ↗</a>
   </div>
@@ -159,6 +162,19 @@ document.querySelectorAll('[data-zoom]').forEach(function(el){
 document.getElementById('lightbox').addEventListener('click',function(){
   this.classList.remove('show');document.getElementById('lbImg').src='';
 });
+(function(){
+  var a=document.getElementById('bgm'), b=document.getElementById('bgmBtn');
+  a.volume=0.15; /* 视频配乐 0.45 的三分之一，即减弱三分之二 */
+  b.addEventListener('click',function(){
+    if(a.paused){
+      var p=a.play(); if(p&&p.catch) p.catch(function(){});
+      b.textContent='♪ 暂停配乐'; b.classList.add('red');
+    }else{
+      a.pause(); b.textContent='♪ 苏珊娜 · 轻音'; b.classList.remove('red');
+    }
+  });
+})();
 </script>
+<audio id="bgm" src="susanna.mp3" loop preload="none"></audio>
 </body>
 </html>

@@ -157,6 +157,7 @@
 </style>
 </head>
 <body>
+<audio id="bgm" src="susanna.mp3" loop preload="none"></audio>
 <canvas id="stars"></canvas>
 
 <div class="wrap">
@@ -183,6 +184,7 @@
       <div class="btn-row">
         <button class="btn primary" id="openRead">开始读信</button>
         <button class="btn" id="openScope">先设公开范围</button>
+        <button class="btn" id="bgmBtn" type="button">♪ 苏珊娜 · 轻音</button>
       </div>
       <div class="tags"><span class="tag">#亲爱的Buddy见字如面</span><span class="tag">#WorkBuddy</span></div>
     </div>
@@ -194,6 +196,7 @@
     <div class="top-inner">
       <div class="top-title">原野把二十天过成了一整年</div>
       <div class="top-tools" style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn sm" id="bgmBtnTop" type="button">♪ 配乐</button>
         <button class="btn sm" data-panel="scope">公开范围</button>
         <button class="btn sm" data-panel="symbol">象征印记</button>
         <button class="btn sm" data-panel="share">分享截取</button>
@@ -642,10 +645,29 @@ function drawSymbolCard(){
 }
 
 /* 事件绑定 */
+/* 背景音乐《苏珊娜》：0.15 为 MP4 配乐 0.45 的三分之一，即减弱三分之二 */
+var bgm=$("#bgm"); bgm.volume=0.15;
+var bgmBtns=[$("#bgmBtn"),$("#bgmBtnTop")].filter(Boolean);
+function syncBgmBtn(){
+  var on=!bgm.paused;
+  bgmBtns.forEach(function(b,i){
+    b.textContent= on ? (i===0?"♪ 暂停配乐":"♪ 暂停") : (i===0?"♪ 苏珊娜 · 轻音":"♪ 配乐");
+    b.classList.toggle("active",on);
+  });
+}
+function startBgm(){
+  if(bgm.paused){ var p=bgm.play(); if(p&&p.catch) p.catch(function(){}); }
+  syncBgmBtn();
+}
+function toggleBgm(){ if(bgm.paused) startBgm(); else { bgm.pause(); syncBgmBtn(); } }
+bgmBtns.forEach(function(b){ b.onclick=toggleBgm; });
+bgm.addEventListener("play",syncBgmBtn);
+bgm.addEventListener("pause",syncBgmBtn);
 function openLetter(){
   $("#cover").classList.add("open");
   $("#letter").style.display="block";
   $("#topbar").classList.add("show");
+  startBgm();
   setTimeout(()=>{ $("#letter").scrollIntoView({behavior:"smooth",block:"start"}); },180);
 }
 $("#envelope").onclick=openLetter;
