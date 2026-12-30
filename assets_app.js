@@ -60,12 +60,18 @@ const _fmtDay = d => `${d.getFullYear()}-${_pad(d.getMonth() + 1)}-${_pad(d.getD
 let _curDay = "";
 const _td = document.getElementById("today-date");
 const _track = document.getElementById("today-track");
+/* 出处可查证：有原文链接直达原文；没有的，用引文＋出处生成检索链接，明确标注「检索出处」 */
+const _searchUrl = it => "https://www.bing.com/search?q=" +
+  encodeURIComponent(((it[1] || "") + " " + (it[3] || it[0] || "")).trim());
 const _row = it => {
   const link = safeUrl(it[2] || "");
-  const note = it[3] ? `<span class="cite">${esc(it[3])}</span>` : "";
-  return link
-    ? `<a class="today-item can" href="${link}" target="_blank" rel="noopener noreferrer"><span class="src">${esc(it[0])}</span><span class="tx">${esc(it[1])}</span>${note}</a>`
-    : `<div class="today-item"><span class="src">${esc(it[0])}</span><span class="tx">${esc(it[1])}</span>${note}</div>`;
+  const bdg = link
+    ? '<span class="bdg bdg-orig">原文</span>'
+    : '<span class="bdg bdg-find">检索出处</span>';
+  const cite = it[3] ? `<span class="cite">${esc(it[3])}</span>` : "";
+  const meta = (cite || link) ? `<span class="meta">${bdg}${cite}</span>` : "";
+  const href = link || esc(_searchUrl(it));
+  return `<a class="today-item can${link ? "" : " srch"}" href="${href}" target="_blank" rel="noopener noreferrer"><span class="src">${esc(it[0])}</span><span class="tx">${esc(it[1])}</span>${meta}</a>`;
 };
 let _pickDay = "";   /* 空＝跟随当天；否则看指定往期 */
 
@@ -220,8 +226,11 @@ const syncWorksH = () => {
   if(!list) return;
   const oneH = Math.round(gWorks.getBoundingClientRect().height);
   if(!oneH) return;
-  /* 容器高 = 一份网格实测高，恰好装两行，不滚动不裁切 */
+  /* 作品列高度 = 一份网格实测高；公众号列表限高与作品区齐平，内部滚动 */
   list.style.height = oneH + "px";
+  document.querySelectorAll(".more .mp-list").forEach(el => {
+    el.style.maxHeight = Math.max(140, oneH - 56) + "px";
+  });
 };
 syncWorksH();
 window.addEventListener("resize", syncWorksH);
@@ -265,6 +274,21 @@ if(rt) rt.addEventListener("click", () => {
   u.searchParams.set("v", Date.now());
   location.replace(u.toString());
 });
+
+/* 阅读进度条：顶部细线随滚动推进 */
+(function initReadBar(){
+  const bar = document.getElementById("readBar");
+  if(!bar) return;
+  let ticking = false;
+  const sync = () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + "%";
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => { if(!ticking){ ticking = true; requestAnimationFrame(sync); } }, {passive:true});
+  window.addEventListener("resize", sync);
+  sync();
+})();
 
 /* 回到顶部：滚动超过一屏显示，点击平滑回顶 */
 (function initToTop(){
@@ -458,11 +482,6 @@ document.querySelectorAll(".toc .row-head, .law .row-head").forEach(h => {
   });
 })();
 
-const io = new IntersectionObserver(es=>{
-  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
-},{threshold:.08});
-document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
-
 /* ===== 七库类目：每次展开时逐条错峰浮现（rleonardi 式「点开有反应」） ===== */
 (function animateCats(){
   const stagger = row => {
@@ -525,8 +544,9 @@ const WX_CITIES = [
   const row = document.getElementById("wx-row");
   const dt = document.getElementById("wx-date");
   if(!row) return;
-  row.innerHTML = WX_CITIES.map(([c,t,w,h])=>
-    `<div class="wx-c"><span class="wx-n">${esc(c)}</span><span class="wx-tm ${t<=0?"cold":"warm"}">${esc(t)}<i>°</i></span><span class="wx-d">${esc(w)}</span><span class="wx-h">${esc(h)}</span></div>`
-  ).join("");
+  row.innerHTML = WX_CITIES.map(([c,t,w,h])=>{
+    const sun = w === "晴";
+    return `<div class="wx-c${sun ? " is-sun" : ""}"><span class="wx-n">${esc(c)}</span><svg class="wx-i" aria-hidden="true"><use href="#w-${sun ? "sun" : "cloud"}"/></svg><span class="wx-tm ${t<=0?"cold":"warm"}">${esc(t)}<i>°</i></span><span class="wx-d">${esc(w)}</span><span class="wx-h">${esc(h)}</span></div>`;
+  }).join("");
   if(dt) dt.textContent = `${WX_DATE} · 数据截至`;
 })();
