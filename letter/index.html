@@ -152,6 +152,7 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,6.6vw,44px);let
 </div>
 
 <div class="lightbox" id="lightbox"><img id="lbImg" alt="放大查看"></div>
+<audio id="bgm" src="susanna.mp3" loop preload="none"></audio>
 <script>
 document.querySelectorAll('[data-zoom]').forEach(function(el){
   el.addEventListener('click',function(){
@@ -164,7 +165,7 @@ document.getElementById('lightbox').addEventListener('click',function(){
 });
 (function(){
   var a=document.getElementById('bgm'), b=document.getElementById('bgmBtn');
-  a.volume=0.15; /* 视频配乐 0.45 的三分之一，即减弱三分之二 */
+  a.volume=0.075; /* H5 0.15 再减半，为视频配乐 0.45 的六分之一 */
   b.addEventListener('click',function(){
     if(a.paused){
       var p=a.play(); if(p&&p.catch) p.catch(function(){});
@@ -175,6 +176,5 @@ document.getElementById('lightbox').addEventListener('click',function(){
   });
 })();
 </script>
-<audio id="bgm" src="susanna.mp3" loop preload="none"></audio>
 </body>
 </html>

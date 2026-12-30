@@ -645,8 +645,8 @@ function drawSymbolCard(){
 }
 
 /* 事件绑定 */
-/* 背景音乐《苏珊娜》：0.15 为 MP4 配乐 0.45 的三分之一，即减弱三分之二 */
-var bgm=$("#bgm"); bgm.volume=0.15;
+/* 背景音乐《苏珊娜》：0.075 为前值 0.15 的一半，即 MP4 配乐 0.45 的六分之一 */
+var bgm=$("#bgm"); bgm.volume=0.075;
 var bgmBtns=[$("#bgmBtn"),$("#bgmBtnTop")].filter(Boolean);
 function syncBgmBtn(){
   var on=!bgm.paused;
