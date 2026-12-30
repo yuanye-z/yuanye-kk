@@ -207,15 +207,12 @@ const mkWork = (w, idx) => {
   return el;
 };
 const wbox = document.getElementById("wtrack");
-/* 代表作品 6 条一行 3 张共两行；网格复制成两份上下无缝循环，容器高装两行，
-   滚到半程接回开头；鼠标悬停暂停，拿走继续 */
+/* 代表作品 6 条一行 3 张共两行，静态展示 */
 const gWorks = document.createElement("div");
 gWorks.className = "wgrid";
 WORKS.forEach((w,i)=>gWorks.appendChild(mkWork(w,i)));
-/* 网格双份：第二份用同一批卡片克隆，两份首尾相接供 50% 位移无缝回绕 */
+/* 单份网格，静态展示六张；点封面新窗跳作品页 */
 wbox.appendChild(gWorks);
-wbox.appendChild(gWorks.cloneNode(true));
-/* 六条已配视频号链接：点封面新窗跳作品页；克隆的第二份链接同样有效 */
 
 /* 容器高 = 一份网格实测高，恰好装两行；公众号框由 flex 撑满到同一综合区高度 */
 const syncWorksH = () => {
@@ -223,9 +220,8 @@ const syncWorksH = () => {
   if(!list) return;
   const oneH = Math.round(gWorks.getBoundingClientRect().height);
   if(!oneH) return;
-  /* 容器高 = 一份网格（两行）＋下端加长 1cm（37.8px），滚动位移走另一份正好 50% 回绕；
-     公众号框由 flex 撑满，与左侧「原野朝＋视野窗·知识库＋今日看点」综合区上下齐平 */
-  list.style.height = (oneH + 37.8) + "px";
+  /* 容器高 = 一份网格实测高，恰好装两行，不滚动不裁切 */
+  list.style.height = oneH + "px";
 };
 syncWorksH();
 window.addEventListener("resize", syncWorksH);

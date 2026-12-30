@@ -166,15 +166,15 @@
     mask-image:radial-gradient(92% 82% at 50% 0%,#000,transparent);
     -webkit-mask-image:radial-gradient(92% 82% at 50% 0%,#000,transparent);
   }
-  .hero-in{position:relative;z-index:1;max-width:1060px;margin:0 auto;display:flex;gap:24px;align-items:flex-start;justify-content:space-between}
-  .hero-text{min-width:0;flex:0 1 auto;display:flex;flex-direction:column}
+  .hero-in{position:relative;z-index:1;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:0;align-items:stretch;justify-content:flex-start}
+  .hero-text{min-width:0;flex:0 0 auto;display:flex;flex-direction:column}
   .works{flex:1 1 auto;max-width:calc(574px + 0.6cm);display:flex;gap:calc(14px + 0.6cm);align-items:stretch;margin-right:0}
   .works-col{flex:0 0 248px;max-width:248px}
   /* 公众号文章区：长方形，上下两域 */
   .mp{flex:1 1 auto;min-width:0;margin-left:-0.6mm;display:flex;flex-direction:column}
   /* 公众号区域与左主栏综合区同宽（左列 1060 版心内与 hero-text 等宽） */
-  .hero-in{gap:20px}
-  .hero-text{flex:1 1 0;max-width:520px}
+  .hero-in{gap:0}
+  .hero-text{flex:0 0 auto;max-width:none}
   .works{flex:1 1 0;max-width:520px}
   .mp-head{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;height:17px}
   .mp-head .wc{font-size:11px;color:#A9C6F0;letter-spacing:.08em}
@@ -206,12 +206,41 @@
     letter-spacing:.02em;text-align:center;opacity:.92;
   }
 
+
+  /* ===== 更多内容：作品 / 公众号 / 天气（首屏之下，独立浅色区） ===== */
+  .more{background:#F5F8FC;border-bottom:1px solid var(--line)}
+  .more-in{max-width:1060px;margin:0 auto;padding:26px clamp(18px,3.4vw,48px) 30px}
+  .more-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+  .more-t{font-size:15px;font-weight:800;letter-spacing:.14em;color:var(--blue-ink)}
+  .more-c{font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .more .works{max-width:none;display:grid;grid-template-columns:248px minmax(0,1fr);gap:20px;align-items:stretch;margin:0}
+  .more .works-col{flex:none;max-width:none}
+  .more .mp{margin-left:0}
+  .more .works-head .wc,.more .mp-head .wc{color:var(--blue-ink)}
+  .more .mp-box{border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+  .more .mp-zone .zt{color:var(--blue-deep)}
+  .more .mp-zone .zh::after{background:var(--line)}
+  .more .mp-item{background:#F7FAFE;border-color:var(--line)}
+  .more .mp-item .mt{color:var(--blue-ink)}
+  .more .mp-item .ms{color:var(--muted)}
+  .more .mp-item:hover{background:var(--orange-soft);border-color:var(--orange)}
+  .more .mp-disc{color:var(--muted);opacity:1}
+  .more .works-list::before{background:linear-gradient(180deg,#F5F8FC 0%,rgba(245,248,252,0) 100%)}
+  .more .works-list::after{background:linear-gradient(0deg,#F5F8FC 0%,rgba(245,248,252,0) 100%)}
+  .more .wx{width:auto;margin:22px 0 0;background:linear-gradient(180deg,#F7FAFE,#EEF4FC);border:1px solid var(--line);border-top:1px solid var(--orange);box-shadow:var(--shadow)}
+  .more .wx-t{color:var(--orange-deep)}
+  .more .wx-date{color:var(--muted)}
+  .more .wx-c{background:#fff;border-color:var(--line)}
+  .more .wx-c:hover{background:var(--orange-soft);border-color:var(--orange)}
+  .more .wx-n{color:var(--blue-ink)}
+  .more .wx-d{color:var(--muted)}
+  .more .wx-h{color:var(--muted)}
+  .more .wx-tm.cold{color:#2C5AA0}
+  .more .wx-tm.warm{color:var(--orange-deep)}
+
   .works-head{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;height:17px}
   .works-head .wc{font-size:11px;color:#A9C6F0;letter-spacing:.08em}
   .works-list{position:relative;overflow:hidden;height:318px;margin-top:3.78px}
-  .works-list .wtrack{animation:wScrollV 30s linear infinite}
-  .works-list:hover .wtrack{animation-play-state:paused}
-  @keyframes wScrollV{from{transform:translateY(0)}to{transform:translateY(-50%)}}
   .works-list::before,.works-list::after{content:"";position:absolute;left:0;right:0;height:26px;z-index:3;pointer-events:none}
   .works-list::before{top:0;background:linear-gradient(180deg,#2F5FA6 0%,rgba(47,95,166,0) 100%)}
   .works-list::after{bottom:0;background:linear-gradient(0deg,#2C5AA0 0%,rgba(44,90,160,0) 100%)}
@@ -235,13 +264,13 @@
   }
   .work .play svg{width:12px;height:12px;margin-left:2px}
   /* 今日看点 · 全部列出，高度随内容 */
-  .today{margin-top:33.1px;width:calc(100% - 113.4px);max-width:none;margin-left:-16px}
+  .today{margin-top:30px;width:100%;max-width:none;margin-left:0}
   .today-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
   .today-head .tt{font-size:12px;font-weight:700;letter-spacing:.22em;color:#FFC061}
   .today-head .td{font-size:11.5px;color:#A9C6F0;letter-spacing:.1em}
   /* 高度封顶 + 超出一屏自动上移滚动；上下渐隐只在真的滚动时出现 */
   .today-box{
-    position:relative;height:auto;max-height:166px;overflow:hidden;
+    position:relative;height:auto;max-height:300px;overflow:hidden;
     border-left:2px solid rgba(242,152,28,.85);padding-left:14px;
   }
   .today-box::before,.today-box::after{
@@ -762,10 +791,20 @@
     .hero-in{flex-direction:column;gap:24px}
     .works{flex:none;max-width:none;width:100%;min-width:0;flex-direction:column;margin-right:0}
     .works-col,.mp{flex:none;max-width:none;width:100%;min-width:0}
-    .mp-box{height:auto;max-height:340px}
+    .mp-box{height:auto;max-height:340px;min-height:260px}
+    .more .mp-box{min-height:0;height:auto}
+    .more .mp-zone{flex:0 0 auto}
+    .more .mp-list{max-height:150px}
     .wx-row{grid-template-columns:repeat(4,minmax(0,1fr))}
     .duo{grid-template-columns:1fr;gap:24px}
     .law{order:2}
+    /* 更多内容：窄屏纵向堆叠 */
+    .more-in{padding:20px 14px 24px}
+    .more .works{display:flex;flex-direction:column;gap:18px}
+    .more .works-col{flex:none;max-width:none;width:100%}
+    .more .mp{flex:none;width:100%;margin-left:0}
+    .more .wx{margin-top:18px}
+    .more .wx-row{grid-template-columns:repeat(4,minmax(0,1fr))}
   }
   @media (max-width:700px){
     .kpis-row{flex-direction:column;align-items:stretch;gap:12px;margin-top:0}
@@ -784,18 +823,15 @@
   }
   @media (prefers-reduced-motion:reduce){
     .bar{transition:none}
-    .works-list .wtrack{animation:none}
     .today-track.scrolling{animation:none}
     .to-top{transition:none}
   }
 
 /* 公众号区与左主栏综合区（原野朝+视野窗·知识库+今日看点）等大：左右各 520，上下等高由 stretch 撑满 */
 @media (min-width:921px){
-  .hero-in{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
-  .hero-text,.works{max-width:none}
-  .works{display:grid;grid-template-columns:248px minmax(0,1fr);gap:20px;align-items:stretch;margin-right:0;margin-left:-124.74px}
-  /* 公众号减宽 1cm 后右移 1cm（37.8px）：左缘回原左缘不动、右缘随右移 */
-  .works .mp{margin-right:0;margin-left:37.8px}
+  .hero-in{display:flex;flex-direction:column;gap:0;align-items:stretch}
+  .hero-text{max-width:none}
+  .works{display:grid;grid-template-columns:248px minmax(0,1fr);gap:20px;align-items:stretch;margin-right:0;margin-left:0}
+  .works .mp{margin-right:0;margin-left:0}
   .mp{margin-left:0}
-  /* 天气块左右由基础规则里 width/margin-left 的公式定位：左缘＝.today 金线（版心左 -16px），右缘＝.works 右缘（公众号右边线） */
 }
