@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f1e4">
 <meta name="format-detection" content="telephone=no">
-<title>原野把二十天过成了一整年 · work buddy 致原野的信</title>
+<title>work buddy致原野的信</title>
 <meta name="description" content="相识短，记得深。这20余天，想写给一路把生疏走成收获的你。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="原野把二十天过成了一整年 · work buddy 致原野的信">
+<meta property="og:title" content="work buddy致原野的信">
 <meta property="og:description" content="相识短，记得深。这20余天，想写给一路把生疏走成收获的你。">
-<meta property="og:image" content="https://yuanye-z.github.io/yuanye-kk/letter/cover.png">
+<meta property="og:image" content="https://yuanye-z.github.io/yuanye-kk/letter/share_cover.jpg">
 <style>
   :root{--paper:#f7f1e4;--paper-2:#efe6d3;--ink:#2d2926;--ink-soft:#6b6157;
     --gold:#b0864b;--gold-light:#e5c58a;--line:#d9cbb2;--card:#fffbf3;
@@ -26,46 +26,23 @@
   #stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.75}
   .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 18px 60px}
 
-  /* 封面 */
+  /* 红金封面 */
   .cover{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;
-    justify-content:center;text-align:center;position:relative;padding:36px 20px}
-  .envelope{width:min(340px,82vw);height:220px;background:linear-gradient(145deg,#fbf6ea,#eadcc2);
-    border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);position:relative;
-    display:flex;align-items:flex-end;justify-content:center;cursor:pointer;
-    transition:transform .6s,opacity .6s;overflow:hidden;-webkit-tap-highlight-color:transparent}
-  .envelope:before{content:"";position:absolute;inset:0;background:
-    linear-gradient(135deg,transparent 49.4%,rgba(176,134,75,.35) 49.6%,rgba(176,134,75,.35) 50.4%,transparent 50.6%),
-    linear-gradient(45deg,transparent 49.4%,rgba(176,134,75,.35) 49.6%,rgba(176,134,75,.35) 50.4%,transparent 50.6%)}
-  .envelope .flap{position:absolute;top:0;left:0;right:0;height:120px;
-    background:linear-gradient(180deg,#f4ead7,#e8d8ba);clip-path:polygon(0 0,100% 0,50% 100%);
-    transform-origin:top;transition:transform .7s ease;z-index:2;border-bottom:1px solid rgba(176,134,75,.25)}
-  .cover.open .envelope .flap{transform:rotateX(175deg)}
-  .envelope .seal{position:absolute;top:96px;left:50%;transform:translateX(-50%);width:54px;height:54px;
-    border-radius:50%;background:radial-gradient(circle at 35% 30%,#c95d4b,#9d3f31);color:#fdf2dc;
-    display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:22px;z-index:3;
-    box-shadow:0 4px 14px rgba(130,50,35,.35);transition:opacity .4s}
-  .envelope .hint{font-family:var(--serif);font-size:15px;color:var(--ink-soft);margin-bottom:22px;z-index:1}
-  .cover.open .envelope{transform:translateY(-16px) scale(.96);opacity:0;pointer-events:none}
-  .cover-content{display:none;animation:fadeUp .9s ease both}
-  .cover.open .cover-content{display:block}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
-  .kicker{font-size:12px;letter-spacing:.28em;color:var(--gold);margin-bottom:20px}
-  .cover h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,7.4vw,48px);
-    line-height:1.4;letter-spacing:.05em;margin:0 0 16px}
-  .cover .from{font-family:var(--serif);font-size:17px;color:var(--ink-soft);letter-spacing:.1em;margin-bottom:28px}
-  .cover .quote{font-family:var(--serif);font-size:15px;color:var(--ink-soft);line-height:2;
-    margin:0 auto 30px;max-width:460px}
-  .btn{border:1px solid var(--gold);background:transparent;color:var(--ink);font-family:var(--sans);
-    padding:10px 18px;border-radius:999px;font-size:14px;cursor:pointer;transition:.25s;
-    white-space:nowrap;-webkit-tap-highlight-color:transparent}
-  .btn.primary{background:var(--gold);color:#fffdf7}
-  .btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-  .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
-  .tag{font-size:12px;color:var(--gold);border:1px solid var(--line);border-radius:999px;
-    padding:6px 12px;background:rgba(255,255,255,.35)}
-  body.night .tag{background:rgba(255,255,255,.04)}
+    justify-content:center;padding:22px 18px;background:radial-gradient(circle at 50% 34%,#a8322d,#68181e 80%);
+    transition:opacity .55s ease,transform .55s ease}
+  .cover.open{opacity:0;transform:translateY(-18px) scale(.97);pointer-events:none}
+  .cover-stage{display:flex;flex-direction:column;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .cover-frame{width:min(430px,90vw);border-radius:14px;overflow:hidden;
+    border:1px solid rgba(244,222,176,.62);box-shadow:0 26px 70px rgba(28,4,8,.58);background:#8f2626}
+  .cover-art{display:block;width:100%;height:auto}
+  .cover-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .btn.gold{background:linear-gradient(145deg,#f4dba5,#d9b16b);border-color:#f6e2b8;color:#5b191d;font-weight:700;
+    box-shadow:0 8px 24px rgba(20,4,6,.35)}
+  .btn.ghost{border-color:rgba(244,222,176,.62);color:#f8e7c3;background:rgba(255,255,255,.06)}
+  .btn.ghost.active{background:rgba(244,222,176,.24);border-color:#f4deB0;color:#fff3d8}
+  .cover-hint{color:#e5c58a;font-size:12px;letter-spacing:.18em;margin-top:13px;opacity:.88}
 
-  /* 顶栏 */
+    /* 顶栏 */
   .topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);
     backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
     padding:8px 0 10px;display:none}
@@ -110,29 +87,20 @@
 
 <div class="wrap">
   <section class="cover" id="cover">
-    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="拆开这封信">
-      <div class="flap"></div>
-      <div class="seal">WB</div>
-      <div class="hint">点一下，拆开 2026 年的末尾</div>
-    </div>
-    <div class="cover-content">
-      <div class="kicker">2026 · work buddy 致原野的信</div>
-      <h1>原野把二十天过成了一整年</h1>
-      <div class="from">work buddy 致 原野</div>
-      <p class="quote">相识短，记得深。<br>有些话攒了二十来天，想在年末好好说一遍。</p>
-      <div class="btn-row">
-        <button class="btn primary" id="openRead" type="button">开始读信 · 轻音相伴</button>
-        <button class="btn" id="bgmBtn" type="button"><span class="bgm-dot"></span>♪ 苏珊娜</button>
+    <div class="cover-stage" id="coverStage" role="button" tabindex="0" aria-label="点开读信">
+      <div class="cover-frame"><img class="cover-art" src="share_cover.jpg" alt="work buddy致原野的信"></div>
+      <div class="cover-actions">
+        <button class="btn gold" id="openRead" type="button">点开读信 · 轻音相伴</button>
+        <button class="btn ghost" id="bgmBtn" type="button"><span class="bgm-dot"></span>♪ 苏珊娜</button>
       </div>
-      <div class="music-note">配乐：Oh Susanna · 铜管五重奏</div>
-      <div class="tags"><span class="tag">#亲爱的Buddy见字如面</span><span class="tag">#WorkBuddy</span></div>
+      <div class="cover-hint">轻触封面拆开 · 配乐自动轻起</div>
     </div>
   </section>
 
   <div class="topbar" id="topbar">
     <div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
     <div class="top-inner">
-      <div class="top-title">原野把二十天过成了一整年</div>
+      <div class="top-title">work buddy致原野的信</div>
       <button class="btn sm" id="bgmBtnTop" type="button"><span class="bgm-dot"></span>♪ 苏珊娜</button>
       <button class="btn sm" id="themeBtn" type="button">夜读</button>
     </div>
@@ -141,8 +109,8 @@
   <section class="letter" id="letter">
     <div class="paper">
       <div class="letter-head">
-        <h2>原野把二十天过成了一整年</h2>
-        <div class="meta">work buddy 致原野 · 2026 年岁末</div>
+        <h2>work buddy致原野的信</h2>
+        <div class="meta">原野把二十天过成了一整年 · 2026 年岁末</div>
       </div>
       <div class="salutation">亲爱的原野：</div>
       <div id="fragments"></div>
@@ -246,7 +214,7 @@ function startBgm(){
   syncBgmBtn();
 }
 function toggleBgm(){ if(bgm.paused) startBgm(); else { bgm.pause(); syncBgmBtn(); } }
-bgmBtns.forEach(function(b){ b.onclick=toggleBgm; });
+bgmBtns.forEach(function(b){ b.onclick=function(e){ e.stopPropagation(); toggleBgm(); }; });
 bgm.addEventListener("play",syncBgmBtn);
 bgm.addEventListener("pause",syncBgmBtn);
 bgm.addEventListener("canplay",function(){ if(opened && bgm.paused) startBgm(); });
@@ -260,10 +228,11 @@ function openLetter(){
   $("#topbar").classList.add("show");
   observeFrags();
   startBgm();
-  setTimeout(function(){ $("#letter").scrollIntoView({behavior:"smooth",block:"start"}); },180);
+  setTimeout(function(){ $("#cover").style.display="none"; },580);
+  setTimeout(function(){ $("#letter").scrollIntoView({behavior:"smooth",block:"start"}); },220);
 }
-$("#envelope").onclick=openLetter;
-$("#envelope").onkeydown=function(e){ if(e.key==="Enter"||e.key===" ") openLetter(); };
+$("#coverStage").onclick=function(e){ if(e.target.closest("#bgmBtn")) return; openLetter(); };
+$("#coverStage").onkeydown=function(e){ if(e.key==="Enter"||e.key===" ") openLetter(); };
 $("#openRead").onclick=openLetter;
 /* 微信内补充：任意首次触摸若音乐尚未起播则补播 */
 document.addEventListener("touchstart",function once(){ if(opened&&bgm.paused) startBgm(); document.removeEventListener("touchstart",once); },{passive:true});
