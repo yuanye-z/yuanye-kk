@@ -944,4 +944,6 @@
   .side .navgroup .navbtn[data-lib]{padding:7px 10px!important}
   /* 移动端右列（知识库目录）比左列少一行：拉开右列行间距，两列底部齐平 */
   .side.nav-open #navGroup2{gap:7.5px!important}
+  /* 移动端法律库单列失去双栏高度参照：取消均分压缩，五行按内容自然高，未展开行不再塌成 1px */
+  .law > .row{flex:0 0 auto;min-height:auto;justify-content:flex-start}
 }
