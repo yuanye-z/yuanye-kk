@@ -79,7 +79,7 @@
   /* 侧栏统一栅格：18px 图标/序号列 + 10px 间距 + 文字，所有项文字起点对齐 */
   .navbtn{
     display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;text-align:left;cursor:pointer;text-decoration:none;
-    border:0;background:transparent;border-radius:9px;padding:7px 10px;
+    border:0;background:transparent;border-radius:9px;padding:5px 10px;
     font-size:13px;font-weight:600;color:#D3E1F7;font-family:var(--sans);
     margin-bottom:0;position:relative;transition:background .18s,color .18s;
   }
@@ -87,19 +87,19 @@
   .navbtn.on{background:rgba(255,255,255,.15);color:#fff}
   .navbtn.on::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:3px;background:var(--orange)}
   .navbtn .ico{width:18px;height:18px;flex:0 0 18px;opacity:.85}
-  .navbtn.has-ico{padding:7px 10px}
+  .navbtn.has-ico{padding:5px 10px}
   .navbtn.nav3 .nt,
   .navgroup .navbtn[data-lib] .nt{
     display:inline-block;flex:0 0 auto;white-space:nowrap;
     width:calc(4em + 4 * .04em);   /* 与四字条目同宽，三字用两端分散把字距撑开，左右边界对齐 */
     letter-spacing:.04em;text-align:justify;text-align-last:justify;text-justify:inter-ideograph;
   }
-  .navgroup .navbtn[data-lib]{padding:6px 10px}
+  .navgroup .navbtn[data-lib]{padding:4px 10px}
   .navgroup .navbtn[data-lib] .lib{display:flex;align-items:center;gap:10px;width:100%}
   .navgroup .navbtn[data-lib] .num{flex:0 0 18px;width:18px;text-align:center;font-size:11px;font-weight:700;letter-spacing:0;color:#C2D5F2}
-  .side .navgroup{display:flex;flex-direction:column;gap:3px;margin-top:0}
-  .side .navgroup + .navgroup{margin-top:10px}
-  .side .navgroup:first-of-type{margin-top:6px}
+  .side .navgroup{display:flex;flex-direction:column;gap:2px;margin-top:0}
+  .side .navgroup + .navgroup{margin-top:8px}
+  .side .navgroup:first-of-type{margin-top:4px}
   .side-url{flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:8px 0 4px;margin-top:2px;min-width:0}
   .side-url .urltext{
     display:block;max-width:100%;text-align:center;font-size:11px;line-height:1.6;color:#BFD7F5;white-space:nowrap;
@@ -109,7 +109,7 @@
   }
   .side-url .urltext{cursor:default}
   .refresh-tag{
-    display:block;margin:12px auto 0;padding:5px 16px;border-radius:999px;cursor:pointer;
+    display:block;margin:8px auto 0;padding:5px 16px;border-radius:999px;cursor:pointer;
     font-family:inherit;font-size:12px;letter-spacing:.16em;color:#FFE7C2;
     background:rgba(242,152,28,.18);border:1px solid rgba(242,152,28,.55);transition:.2s;
   }
