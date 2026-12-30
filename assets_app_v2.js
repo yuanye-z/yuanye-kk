@@ -75,19 +75,19 @@ const _row = it => {
 };
 let _pickDay = "";   /* 空＝跟随当天；否则看指定往期 */
 
-/* 滚动距离按内容实际高度算：超出一屏就上下往返持续滚动（alternate infinite），悬停暂停 */
+/* 滚动时长按单份实际高度算：两份内容首尾相接，-50% 位移无缝回绕，永不停；悬停暂停 */
 function _calcScroll() {
   const box = _track && _track.parentElement;
   if (!box) return;
   _track.classList.remove("scrolling");
   box.classList.remove("isfade");
-  _track.style.removeProperty("--scroll-dist");
+  _track.style.removeProperty("--scroll-dur");
   requestAnimationFrame(() => {
-    const dist = _track.scrollHeight - box.clientHeight + 12;   /* 最后一条不被底部渐隐压住 */
-    if (dist <= 16) return;                                     /* 不满一屏就静止，也不加渐隐 */
-    _track.style.setProperty("--scroll-dist", "-" + dist + "px");
-    /* 速度定死不随条数变：每秒 16px，单程走完即折返，往返不停 */
-    _track.style.setProperty("--scroll-dur", Math.max(8, Math.round(dist / 16)) + "s");
+    const set = _track.querySelector(".today-set");
+    const oneH = set ? set.getBoundingClientRect().height : 0;
+    if (!oneH || oneH <= box.clientHeight) return;   /* 不满一屏就静止，也不加渐隐 */
+    /* 速度定死不随条数变：每秒 16px，走完一份即接回第二份 */
+    _track.style.setProperty("--scroll-dur", Math.max(10, Math.round((oneH + 8) / 16)) + "s");
     _track.classList.add("scrolling");
     box.classList.add("isfade");
   });
@@ -107,7 +107,10 @@ function renderToday() {
     : (hasToday ? _curDay + " · 每日更新" : _curDay + " · 收录至 " + useDay);
   const back = document.getElementById("today-back");
   if (back) back.hidden = !_pickDay;
-  _track.innerHTML = items.map(_row).join("");   /* 单份，不复制；超一屏自动上移，滚到底停住 */
+  const html = items.map(_row).join("");
+  /* 两份相同条目：第二份仅视觉衔接，对读屏隐藏且不可聚焦，避免重复链接 */
+  const clone = html.replace(/class="today-item can/g, 'class="today-item can" aria-hidden="true" tabindex="-1');
+  _track.innerHTML = `<div class="today-set">${html}</div><div class="today-set" aria-hidden="true">${clone}</div>`;
   _calcScroll();
 }
 renderToday();

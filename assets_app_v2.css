@@ -284,10 +284,12 @@
   .today-box.isfade::before,.today-box.isfade::after{opacity:1}
   .today-box::before{top:0;background:linear-gradient(180deg,#33639F 0%,rgba(51,99,159,0) 100%)}
   .today-box::after{bottom:0;background:linear-gradient(0deg,#2C5AA0 0%,rgba(44,90,160,0) 100%)}
+  /* 今日看点：两份内容首尾相接，向上无缝循环，永不停止；悬停暂停 */
   .today-track{display:flex;flex-direction:column;gap:8px;padding-right:6px;will-change:transform}
-  .today-track.scrolling{animation:todayScroll var(--scroll-dur,26s) linear 1.6s infinite alternate}
+  .today-set{display:flex;flex-direction:column;gap:8px}
+  .today-track.scrolling{animation:todayScroll var(--scroll-dur,26s) linear infinite}
   .today-box:hover .today-track.scrolling{animation-play-state:paused}
-  @keyframes todayScroll{0%{transform:translateY(0)}100%{transform:translateY(var(--scroll-dist,-50%))}}
+  @keyframes todayScroll{0%{transform:translateY(0)}100%{transform:translateY(calc(-50% - 4px))}}
   /* 条目：来源徽标 / 金句 / 出处。高度自适应后不再单行截断，出处换到第二行右对齐 */
   .today-item{
     position:relative;
