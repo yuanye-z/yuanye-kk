@@ -245,9 +245,13 @@
   .works-list::before,.works-list::after{content:"";position:absolute;left:0;right:0;height:26px;z-index:3;pointer-events:none}
   .works-list::before{top:0;background:linear-gradient(180deg,#2F5FA6 0%,rgba(47,95,166,0) 100%)}
   .works-list::after{bottom:0;background:linear-gradient(0deg,#2C5AA0 0%,rgba(44,90,160,0) 100%)}
-  /* 位移由脚本按「一份网格高 + 间距」写入 --wshift，保证每帧只露整卡 */
-  /* 作品区静止展示：容器高由脚本按网格实测写入，恰好装两行，不滚动不裁切 */
-  .wtrack{display:flex;flex-direction:column}
+  /* 作品区：网格双份上下无缝循环，容器高装两行；悬停暂停，移开继续。
+     两网格间留 8px 与网格内行距一致，
+     位移 = 半程再补半个间距（-50% - 4px），接回开头时看不出接缝 */
+  .works-list .wtrack{animation:wScrollV 30s linear infinite}
+  .works-list:hover .wtrack{animation-play-state:paused}
+  @keyframes wScrollV{from{transform:translateY(0)}to{transform:translateY(calc(-50% - 4px))}}
+  .wtrack{display:flex;flex-direction:column;gap:8px}
   .wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .work{
     position:relative;border-radius:10px;overflow:hidden;
@@ -271,7 +275,7 @@
   .today-head .td{font-size:12px;color:#C2D5F2;letter-spacing:.1em}
   /* 高度封顶 + 超出一屏自动上移滚动；上下渐隐只在真的滚动时出现 */
   .today-box{
-    position:relative;height:auto;max-height:none;overflow:visible;
+    position:relative;height:auto;max-height:196px;overflow:hidden;
     border-left:2px solid rgba(242,152,28,.85);padding-left:14px;
   }
   .today-box::before,.today-box::after{
@@ -844,6 +848,7 @@
   @media (prefers-reduced-motion:reduce){
     .bar{transition:none}
     .today-track.scrolling{animation:none}
+    .works-list .wtrack{animation:none}
     .to-top{transition:none}
   }
 

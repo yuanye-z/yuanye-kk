@@ -213,20 +213,22 @@ const mkWork = (w, idx) => {
   return el;
 };
 const wbox = document.getElementById("wtrack");
-/* 代表作品 6 条一行 3 张共两行，静态展示 */
+/* 代表作品 6 条一行 3 张共两行；网格复制两份上下无缝循环，容器高装两行，
+   滚到半程接回开头；鼠标悬停暂停，移开继续 */
 const gWorks = document.createElement("div");
 gWorks.className = "wgrid";
 WORKS.forEach((w,i)=>gWorks.appendChild(mkWork(w,i)));
-/* 单份网格，静态展示六张；点封面新窗跳作品页 */
+/* 网格双份：第二份克隆同一批卡片，首尾相接供 -50% 位移无缝回绕 */
 wbox.appendChild(gWorks);
+wbox.appendChild(gWorks.cloneNode(true));
 
 /* 容器高 = 一份网格实测高，恰好装两行；公众号框由 flex 撑满到同一综合区高度 */
 const syncWorksH = () => {
   const list = document.querySelector(".works-list");
   if(!list) return;
-  const oneH = Math.round(gWorks.getBoundingClientRect().height);
+  const oneH = Math.ceil(gWorks.getBoundingClientRect().height);
   if(!oneH) return;
-  /* 作品列高度 = 一份网格实测高；公众号列表限高与作品区齐平，内部滚动 */
+  /* 容器高 = 一份网格实测高（两行），位移走第二份正好 -50% 回绕 */
   list.style.height = oneH + "px";
   document.querySelectorAll(".more .mp-list").forEach(el => {
     el.style.maxHeight = Math.max(140, oneH - 56) + "px";
