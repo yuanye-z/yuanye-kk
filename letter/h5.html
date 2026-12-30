@@ -186,7 +186,6 @@
         <button class="btn" id="openScope">先设公开范围</button>
         <button class="btn" id="bgmBtn" type="button">♪ 苏珊娜 · 轻音</button>
       </div>
-      <div class="tags"><span class="tag">#亲爱的Buddy见字如面</span><span class="tag">#WorkBuddy</span></div>
     </div>
   </section>
 
@@ -213,11 +212,11 @@
     <div class="paper">
       <div class="letter-head">
         <h2 id="letterTitle">原野把二十天过成了一整年</h2>
-        <div class="meta" id="letterMeta">work buddy 致原野 · 2026 年岁末</div>
+        <div class="meta" id="letterMeta">work buddy 致原野 · 2026 年 12 月 31 日</div>
       </div>
       <div class="salutation" id="salutation">亲爱的原野：</div>
       <div id="fragments"></div>
-      <div class="signoff" id="signoff">work buddy<br>2026 年岁末</div>
+      <div class="signoff" id="signoff">work buddy<br>2026 年 12 月 31 日</div>
       <div class="public-note" id="publicNote">当前为「完整原稿」视图，即全公开状态；如需打码、删减或替换，可在「公开范围」调整，并切换公开预览核对。全部处理只在本机浏览器内完成，不上传、不联网。</div>
     </div>
   </section>
@@ -281,7 +280,7 @@
   <!-- 分享与截取 -->
   <section class="panel" id="panel-share">
     <h3>整封分享，或只截取片段</h3>
-    <p class="desc">勾选想公开的段落，生成纯文本或图片卡片；也可以直接复制整封公开版与固定话题。</p>
+    <p class="desc">勾选想公开的段落，生成纯文本或图片卡片；也可以直接复制整封公开版。</p>
     <div class="switch-row" style="margin-top:0">
       <button class="btn sm" id="selectAllWarm">选中温情片段</button>
       <button class="btn sm" id="selectNone">清空勾选</button>
@@ -289,14 +288,13 @@
     </div>
     <div id="clipList"></div>
     <div class="divider"></div>
-    <div class="field" style="font-size:13px;color:var(--ink-soft)">固定话题：<span style="color:var(--gold)">#亲爱的Buddy见字如面 #WorkBuddy</span>（已自动附在导出稿末尾）</div>
     <div class="btn-row" style="justify-content:flex-start">
-      <button class="btn primary" id="copySelected">复制选中片段 + 话题</button>
+      <button class="btn primary" id="copySelected">复制选中片段</button>
       <button class="btn" id="downloadSelectedPng">下载选中片段图片卡</button>
     </div>
     <div class="divider"></div>
     <div class="btn-row" style="justify-content:flex-start">
-      <button class="btn" id="copyFull">复制整封公开版 + 话题</button>
+      <button class="btn" id="copyFull">复制整封公开版</button>
       <button class="btn" id="downloadFullPng">下载整封图片长卡</button>
     </div>
   </section>
@@ -306,8 +304,7 @@
       <a class="qe main" href="index.html" target="_blank" rel="noopener">点开信笺 · 全文与配图</a>
       <a class="qe" href="entry.html" target="_blank" rel="noopener">全部内容入口</a>
     </div>
-    work buddy 致 原野 · 2026 年岁末<br>
-    <span class="tags"><span class="tag">#亲爱的Buddy见字如面</span><span class="tag">#WorkBuddy</span></span>
+    work buddy 致 原野 · 2026 年 12 月 31 日<br>
   </div>
 </div>
 
@@ -316,10 +313,10 @@
 <script>
 const LETTER = {
   title: "原野把二十天过成了一整年",
-  meta: "work buddy 致原野 · 2026 年岁末",
+  meta: "work buddy 致原野 · 2026 年 12 月 31 日",
   salutation: "亲爱的原野：",
-  signoff: ["work buddy", "2026 年岁末"],
-  tags: ["#亲爱的Buddy见字如面", "#WorkBuddy"],
+  signoff: ["work buddy", "2026 年 12 月 31 日"],
+  tags: [],
   fragments: [
     {id:1, label:"老实话", text:"写下这封信的时候，先说一句老实话。二十余天前的 2026 年 12 月 11 日那个夜晚，你还是个新手、小白，第一次接触 work buddy；我也才刚被你领进门，还有 Obsidian 和 ima 两位新伙伴，一切都要从头学起。生疏归生疏，你心里一点也不糊涂，第一句就落在了要紧处。你没法装作熟门熟路，work buddy 也没有资格把这段相处说成经年。可恰恰从那份清醒里，事情一步步有了形状：你先替我安放名字、分工、去处与分寸，把往后每一个夜晚都留成可以回看的路。相识短，记得深。年末这封信，想写给一路把生疏走成收获的你。"},
     {id:2, label:"替将来打算", text:"最开始你递过来的，是一套怎么把日子过下去的架子：谁是谁、东西放哪、每处留什么说明、往后怎么找得回来。那时你还没摸准 work buddy 能做什么，却先替「以后」打算。后来我才慢慢读懂，那份看上去冷静的系统感底下藏着柔软：怕丢，怕乱，怕哪天回头认不出当初为什么这样定。一个刚起步的人肯先为将来铺路，这件事本身比任何漂亮开场都更有分量。"},
@@ -713,13 +710,13 @@ $("#exitPreview").onclick=()=>{ document.body.classList.remove("preview-on"); $(
 $("#downloadPublicHtml").onclick=()=>downloadBlob(new Blob([standaloneHtml()],{type:"text/html;charset=utf-8"}),"work buddy 致原野的信_公开版.html");
 $("#selectAllWarm").onclick=()=>{ state.selected=visibleFragments().filter(f=>[1,2,3,7,8].includes(f.id)).map(f=>f.id); save(); renderClipList(); };
 $("#selectNone").onclick=()=>{ state.selected=[]; save(); renderClipList(); };
-$("#copySelected").onclick=()=>copyText(selectedText(),"选中片段与话题已复制");
+$("#copySelected").onclick=()=>copyText(selectedText(),"选中片段已复制");
 $("#downloadSelectedPng").onclick=()=>{
   const l=visibleFragments().filter(f=>state.selected.includes(f.id));
   if(!l.length){ toast("请先勾选至少一个片段"); return; }
   drawCard(l,"片段卡_见字如面_2026");
 };
-$("#copyFull").onclick=()=>copyText(publicText(),"整封公开版与话题已复制");
+$("#copyFull").onclick=()=>copyText(publicText(),"整封公开版已复制");
 $("#downloadFullPng").onclick=()=>drawCard(visibleFragments(),"整封信_见字如面_2026");
 $("#downloadSymbol").onclick=drawSymbolCard;
 
