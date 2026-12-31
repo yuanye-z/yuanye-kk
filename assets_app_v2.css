@@ -950,20 +950,17 @@
 
 /* 2026-12-31 第二枚 H5 入口：2027 第一封信（在原「点开互动 H5」下方另起一行） */
 .letter-entry .le-acts2{flex:0 0 100%;margin:2px 0 0}
-.letter-entry .le-acts2 .le-spark{flex:0 0 16px;width:16px;height:16px;font-size:12px}
 .letter-entry .le-acts2 .le-btn{flex:0 1 auto;padding:7px 16px}
 @media(max-width:700px){
   .letter-entry .le-acts2{flex:0 0 100%}
   .letter-entry .le-acts2 .le-btn{flex:1}
 }
 
-/* 2026-12-31 二创短片入口：岁末私信卡第三行（金色呼应短片红金信笺，不改动原有两行） */
+/* 2026-12-31 二创短片入口：岁末私信卡第三行（纯按钮，无闪光点与小封面） */
 .letter-entry .le-acts3{flex:0 0 100%;margin:3px 0 0}
-.letter-entry .le-acts3 .le-spark{flex:0 0 16px;width:16px;height:16px;font-size:12px}
 .letter-entry .le-acts3 .le-btn{flex:0 1 auto;padding:7px 14px;font-size:11.5px;
   border-color:#F0D49B;color:#F8E7C3;background:rgba(240,212,155,.10)}
 .letter-entry .le-acts3 .le-btn:hover{background:rgba(240,212,155,.24)}
-.letter-entry .le-cover2{border-color:#F0D49B}
 @media(max-width:700px){
   .letter-entry .le-acts3{flex:0 0 100%}
   .letter-entry .le-acts3 .le-btn{flex:1}
