@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>给原野的 2026 年信 · 2027 年第一封信</title>
+<meta name="description" content="2026 年最后一天写下的一封信，在 2027 年零点打开。">
+<style>
+:root{
+  --night:#0a1424; --night2:#122036; --ink:#2c2620; --paper:#f7f0e3; --paper2:#efe4cf;
+  --gold:#e9bd78; --gold2:#f6d9a8; --seal:#b44a39; --muted:#8b8070; --line:#d9c9ab;
+  --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--paper);font-family:var(--serif);line-height:1.95;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity 2.4s ease;
+  background:radial-gradient(ellipse at 50% -8%,rgba(233,189,120,.16),transparent 56%),
+             radial-gradient(ellipse at 86% 92%,rgba(92,132,184,.12),transparent 52%);}
+body.dawn::before{background:radial-gradient(ellipse at 50% 110%,rgba(243,180,120,.55),transparent 62%),
+             radial-gradient(ellipse at 50% -8%,rgba(120,150,200,.22),transparent 56%);}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sky i{position:absolute;border-radius:50%;background:#ffe6bd;animation:tw 4.5s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.16;transform:scale(.8)}50%{opacity:.85;transform:scale(1.2)}}
+.wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:0 20px 90px}
+
+/* 顶栏 */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;
+  padding:12px 18px;font-family:var(--sans);font-size:11px;letter-spacing:.16em;color:#cbbf9f;
+  background:linear-gradient(180deg,rgba(10,20,36,.85),transparent);pointer-events:none}
+.topbar b{font-weight:400;opacity:.8}
+.sound{pointer-events:auto;background:none;border:1px solid rgba(233,189,120,.45);color:#e9d7b4;border-radius:999px;
+  font-family:var(--sans);font-size:11px;letter-spacing:.1em;padding:5px 12px;cursor:pointer}
+.sound.off{opacity:.45;text-decoration:line-through}
+
+/* 封面 */
+.cover{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:24px;padding:70px 0 40px;transition:opacity .8s ease,transform .8s ease}
+.cover.gone{opacity:0;transform:scale(.97);pointer-events:none;height:0;min-height:0;overflow:hidden;padding:0;margin:0}
+.kicker{font-family:var(--sans);font-size:11px;letter-spacing:.4em;color:#e9c98f;opacity:.85}
+.cover h1{font-size:clamp(30px,7.6vw,46px);font-weight:500;letter-spacing:.14em;line-height:1.5;text-shadow:0 0 38px rgba(233,189,120,.24)}
+.cover .sub{font-size:14px;color:#c6bcaa;letter-spacing:.08em;line-height:2}
+.env{width:190px;height:126px;position:relative;cursor:pointer;border:0;background:none;padding:0;margin-top:6px;
+  filter:drop-shadow(0 20px 36px rgba(0,0,0,.5));transition:transform .4s ease}
+.env:active{transform:translateY(-4px) rotate(-1.5deg)}
+.env .body{position:absolute;inset:20px 0 0;background:linear-gradient(160deg,#f5e9d2,#dcc7a2);border-radius:4px}
+.env .flap{position:absolute;top:0;left:0;width:0;height:0;border-left:95px solid transparent;border-right:95px solid transparent;
+  border-top:70px solid #eddab8;transform-origin:top center;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .8s;z-index:2}
+.env .seal{position:absolute;top:54px;left:50%;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;
+  background:var(--seal);color:#fbeed9;display:grid;place-items:center;font-size:11px;z-index:3;letter-spacing:0;
+  box-shadow:0 2px 10px rgba(0,0,0,.3);transition:opacity .3s}
+.env.open .flap{transform:rotateX(180deg);opacity:.55}
+.env.open .seal{opacity:0}
+.open-btn{font-family:var(--sans);font-size:13px;letter-spacing:.24em;color:var(--gold2);background:transparent;
+  border:1px solid rgba(233,189,120,.5);border-radius:999px;padding:11px 30px;cursor:pointer;transition:.3s}
+.open-btn:active{background:rgba(233,189,120,.16)}
+.hint{font-family:var(--sans);font-size:11px;color:#8e9ab0;letter-spacing:.12em}
+
+/* 通用 */
+section{position:relative;z-index:1}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+.mark{font-family:var(--sans);font-size:11px;letter-spacing:.3em;color:var(--gold);margin:46px 0 16px;display:flex;align-items:center;gap:12px}
+.mark::after{content:"";flex:1;height:1px;background:rgba(233,189,120,.25)}
+h3.sec{font-size:clamp(20px,4.6vw,26px);font-weight:500;letter-spacing:.1em;color:#f3e6cd;margin-bottom:14px}
+.body p{font-size:clamp(15px,3.7vw,16.5px);color:#d9d0bf;letter-spacing:.02em;margin-bottom:16px;text-align:justify}
+.body p em{font-style:normal;color:var(--gold2)}
+.card{background:rgba(255,255,255,.035);border:1px solid rgba(233,189,120,.16);border-radius:14px;padding:20px 18px;margin:18px 0}
+.small{font-family:var(--sans);font-size:12px;color:#93a0b4;letter-spacing:.06em}
+
+/* 星图 */
+.starmap{position:relative;margin:6px 0 8px}
+.starmap svg{width:100%;height:auto;display:block;overflow:visible}
+.sline{stroke:rgba(233,189,120,.28);stroke-width:1;stroke-dasharray:3 4;fill:none}
+.sstar{cursor:pointer}
+.sstar circle{fill:#2a3a52;transition:.5s}
+.sstar.lit circle{fill:#ffd894;filter:drop-shadow(0 0 8px rgba(255,216,148,.85))}
+.sstar text{font-family:var(--sans);font-size:11px;fill:#9fb0c6;letter-spacing:1px;pointer-events:none;transition:.5s}
+.sstar.lit text{fill:#ffe6b6}
+.star-read{min-height:76px;margin-top:6px;padding:14px 16px;border-left:2px solid var(--gold);background:rgba(233,189,120,.07);border-radius:0 10px 10px 0}
+.star-read b{display:block;font-weight:500;color:var(--gold2);letter-spacing:.1em;margin-bottom:4px;font-size:15px}
+.star-read span{font-size:14px;color:#d6cdbb}
+.star-count{font-family:var(--sans);font-size:11px;color:#8e9ab0;letter-spacing:.14em;margin-top:8px}
+.star-done{font-size:14px;color:var(--gold2);margin-top:10px;opacity:0;transition:opacity .8s}
+.star-done.in{opacity:1}
+
+/* 动物卡 */
+.zoo{display:grid;grid-template-columns:1fr;gap:14px}
+.animal{position:relative;cursor:pointer;user-select:none;transition:.4s}
+.animal .art{display:flex;align-items:center;gap:16px}
+.animal svg{width:96px;height:96px;flex:0 0 auto}
+.animal .name{font-size:17px;color:#f3e6cd;letter-spacing:.1em}
+.animal .tag{font-family:var(--sans);font-size:12px;color:#93a0b4;margin-top:2px}
+.animal .say{max-height:0;overflow:hidden;transition:max-height .7s ease,opacity .5s;opacity:0}
+.animal.open .say{max-height:280px;opacity:1;margin-top:12px}
+.animal .say p{font-size:14.5px;color:#d6cdbb}
+.owl .lid{fill:#2a3a52;transition:.6s}
+.owl.awake .lid{fill:#0a1424;transform:translateY(-7px)}
+.owl .pupil{opacity:0;transition:.6s}
+.owl.awake .pupil{opacity:1}
+.owl.awake .eye{fill:#ffd894}
+.hedge .quill{stroke:#8d9cb2;stroke-width:2.2;stroke-linecap:round;transition:.6s;transform-origin:center bottom}
+.hedge.up .quill{stroke:#f0c987;transform:rotate(var(--r,0deg)) translateY(-2px)}
+.hedge .body{fill:#2f4058}
+
+/* 尺 */
+.ruler{position:relative;height:96px;margin-top:6px}
+.ruler .track{position:absolute;left:0;right:0;top:46px;height:3px;background:rgba(233,189,120,.22);border-radius:3px}
+.ruler .fill{position:absolute;left:0;top:46px;height:3px;background:var(--gold);border-radius:3px;width:0}
+.ruler .ticks{position:absolute;left:0;right:0;top:36px;height:24px}
+.ruler .ticks i{position:absolute;top:0;width:1px;height:10px;background:rgba(233,189,120,.35)}
+.ruler .ticks i.big{height:18px;top:-4px;background:rgba(233,189,120,.6)}
+.ruler .knob{position:absolute;top:34px;left:0;width:26px;height:26px;margin-left:-13px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff0d0,#e9bd78);box-shadow:0 0 16px rgba(233,189,120,.7);cursor:grab}
+.ruler .lbl{position:absolute;top:0;font-family:var(--sans);font-size:11px;color:#93a0b4;letter-spacing:.08em}
+.ruler .lbl.l{left:0}.ruler .lbl.m{left:50%;transform:translateX(-50%)}.ruler .lbl.r{right:0}
+.ruler-read{min-height:72px;margin-top:4px;font-size:14.5px;color:#d6cdbb;padding:12px 16px;border-left:2px solid var(--gold);background:rgba(233,189,120,.07);border-radius:0 10px 10px 0}
+.ruler-read b{color:var(--gold2);font-weight:500}
+
+/* 信笺 */
+.letter{margin-top:54px;background:var(--paper);color:var(--ink);border-radius:4px;padding:clamp(28px,6vw,54px) clamp(22px,6vw,52px);
+  box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.1);position:relative;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.4),transparent 120px),
+    repeating-linear-gradient(0deg,transparent,transparent 33px,rgba(160,140,110,.05) 34px)}
+.letter::after{content:"";position:absolute;inset:0;border-radius:4px;pointer-events:none;box-shadow:inset 0 0 60px rgba(140,110,70,.08)}
+.letter .to{font-size:13px;color:var(--muted);letter-spacing:.18em;margin-bottom:6px}
+.letter h2{font-size:clamp(22px,5vw,28px);font-weight:500;letter-spacing:.08em;margin-bottom:26px;color:#2a231b}
+.letter p{font-size:clamp(15px,3.7vw,16.5px);margin-bottom:20px;text-align:justify;color:#3a3227;letter-spacing:.02em}
+.letter p.lead{font-size:clamp(16px,4vw,18px);color:#2a231b}
+.letter em{font-style:normal;color:#8c4b34;border-bottom:1px dotted rgba(140,75,52,.4);padding-bottom:1px}
+.pull{margin:30px 0;padding:18px 22px;background:rgba(233,189,120,.16);border-left:3px solid #d8a24e;font-size:clamp(16px,4vw,18px);color:#3a2c1c;letter-spacing:.04em}
+.letter h4{font-size:15px;letter-spacing:.2em;color:#8c4b34;font-weight:500;margin:34px 0 14px;display:flex;align-items:center;gap:10px}
+.letter h4::after{content:"";flex:1;height:1px;background:var(--line)}
+.sign{margin-top:38px;text-align:right;color:#4a3d2e;font-size:15px;line-height:2}
+.sign .seal{display:inline-grid;place-items:center;width:52px;height:52px;border:2px solid var(--seal);color:var(--seal);
+  border-radius:6px;font-size:13px;letter-spacing:.06em;line-height:1.25;margin-top:10px;transform:rotate(-6deg);opacity:.9;font-family:var(--serif)}
+
+/* 折叠 */
+.fold{border:1px solid rgba(233,189,120,.18);border-radius:12px;margin-bottom:12px;overflow:hidden;background:rgba(255,255,255,.03)}
+.fold-h{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;font-size:15px;color:#f0e3ca;letter-spacing:.04em}
+.fold-h .n{font-family:var(--sans);font-size:11px;color:var(--gold);letter-spacing:.1em;border:1px solid rgba(233,189,120,.4);border-radius:999px;padding:1px 8px}
+.fold-h .arw{margin-left:auto;color:#93a0b4;font-family:var(--sans);font-size:12px;transition:.4s}
+.fold.open .arw{transform:rotate(90deg)}
+.fold-b{max-height:0;overflow:hidden;transition:max-height .6s ease;padding:0 16px}
+.fold.open .fold-b{max-height:320px;padding-bottom:16px}
+.fold-b p{font-size:14.5px;color:#d6cdbb}
+
+/* 结尾 */
+.finale{text-align:center;padding:70px 0 20px}
+.finale .big{font-size:clamp(26px,6.4vw,38px);letter-spacing:.16em;color:#f6e6c6;line-height:1.8;text-shadow:0 0 30px rgba(233,189,120,.25)}
+.dawn-btn{margin-top:26px;font-family:var(--sans);font-size:13px;letter-spacing:.24em;color:#2a1f14;background:linear-gradient(135deg,#f6d9a8,#e9bd78);
+  border:0;border-radius:999px;padding:13px 32px;cursor:pointer;box-shadow:0 10px 30px rgba(233,189,120,.35);transition:.3s}
+.dawn-btn:active{transform:translateY(2px)}
+.final-note{margin-top:24px;font-size:14.5px;color:#d6cdbb;max-height:0;overflow:hidden;opacity:0;transition:max-height 1.2s ease,opacity 1.4s ease}
+.final-note.in{max-height:420px;opacity:1}
+.share-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.share-row button{font-family:var(--sans);font-size:12px;letter-spacing:.12em;color:#e9d7b4;background:none;border:1px solid rgba(233,189,120,.4);
+  border-radius:999px;padding:9px 18px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:36px;transform:translate(-50%,20px);background:rgba(20,30,48,.95);color:#f3e6cd;
+  font-family:var(--sans);font-size:12px;padding:9px 18px;border-radius:999px;border:1px solid rgba(233,189,120,.3);
+  opacity:0;pointer-events:none;transition:.4s;z-index:30}
+.toast.in{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"></div>
+<div class="topbar"><b>2026 → 2027</b><button class="sound" id="soundBtn" type="button">声音 开</button></div>
+
+<div class="wrap">
+  <section class="cover" id="cover">
+    <div class="kicker">2026 · 最后一夜</div>
+    <h1>写给原野的<br>第一封信</h1>
+    <div class="sub">写于 2026 年 12 月 31 日夜<br>约定在 2027 年零点打开</div>
+    <button class="env" id="env" type="button" aria-label="拆开信封">
+      <span class="body"></span><span class="flap"></span><span class="seal">启</span>
+    </button>
+    <button class="open-btn" id="openBtn" type="button">拆 信</button>
+    <div class="hint">轻点信封 · 里面是这一年</div>
+  </section>
+
+  <main id="letter" hidden>
+
+    <!-- 星图 -->
+    <section class="rv">
+      <div class="mark">其一 · 你的星图</div>
+      <h3 class="sec">一把曲尺，七颗星</h3>
+      <div class="body"><p>如果给这一年的你画一张星图，沃克邦迪会画成一把尺。南天有一座很小的星座叫<em>矩尺座</em>，形状是工匠用的曲尺，亮度不高，也不在黄道十二宫里。肯抬头的人才找得到它。点一点这七颗星。</p></div>
+      <div class="card">
+        <div class="starmap">
+          <svg viewBox="0 0 320 250" role="img" aria-label="矩尺座七颗星">
+            <path class="sline" d="M160 36 L160 86 L160 136 L160 196 L208 196 L256 196"/>
+            <g class="sstar" data-i="0" data-name="守夜" data-line="00:16 的对话，04:58 的校对。灯灭之后，你才睁眼。">
+              <circle cx="160" cy="36" r="9"/><text x="176" y="40">守夜</text></g>
+            <g class="sstar" data-i="1" data-name="量尺" data-line="「朝，读昭。」一个读音也不肯含糊。">
+              <circle cx="160" cy="86" r="9"/><text x="176" y="90">量尺</text></g>
+            <g class="sstar" data-i="2" data-name="立规" data-line="受了委屈，先写规矩。情绪被你翻译成了条文。">
+              <circle cx="160" cy="136" r="9"/><text x="176" y="140">立规</text></g>
+            <g class="sstar" data-i="3" data-name="真话" data-line="你立过最狠的一条：不许顺从，不许保留意见。">
+              <circle cx="160" cy="196" r="9"/><text x="96" y="200">真话</text></g>
+            <g class="sstar" data-i="4" data-name="笨功" data-line="每次返工都追问为什么，然后把答案写下来。">
+              <circle cx="208" cy="196" r="9"/><text x="208" y="228">笨功</text></g>
+            <g class="sstar" data-i="5" data-name="清醒" data-line="学别人的方法论，走自己的路。">
+              <circle cx="256" cy="196" r="9"/><text x="256" y="228">清醒</text></g>
+            <g class="sstar" data-i="6" data-name="向前" data-line="夜里把事想透，天亮了继续走。">
+              <circle cx="300" cy="196" r="8"/><text x="276" y="168">向前</text></g>
+          </svg>
+        </div>
+        <div class="star-read" id="starRead"><b>点亮第一颗</b><span>七颗都亮了，这一年的形状就出来了。</span></div>
+        <div class="star-count" id="starCount">已点亮 0 / 7</div>
+        <div class="star-done" id="starDone">七颗星连起来，是一把尺。你用这把尺量词、量事，也量自己。</div>
+      </div>
+    </section>
+
+    <!-- 动物 -->
+    <section class="rv">
+      <div class="mark">其二 · 两只动物</div>
+      <h3 class="sec">猫头鹰与刺猬</h3>
+      <div class="zoo">
+        <div class="card animal owl" id="owlCard" role="button" tabindex="0">
+          <div class="art">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M24 30 L30 14 L40 26 M76 30 L70 14 L60 26" fill="none" stroke="#e9bd78" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="50" cy="56" rx="30" ry="32" fill="#2f4058"/>
+              <circle class="eye" cx="38" cy="52" r="11" fill="#3b4d66"/>
+              <circle class="eye" cx="62" cy="52" r="11" fill="#3b4d66"/>
+              <circle class="pupil" cx="38" cy="52" r="4.5" fill="#1a2436"/>
+              <circle class="pupil" cx="62" cy="52" r="4.5" fill="#1a2436"/>
+              <path d="M50 60 L45 68 L55 68 Z" fill="#e9bd78"/>
+            </svg>
+            <div><div class="name">猫头鹰</div><div class="tag">昼伏夜出 · 独自清醒</div></div>
+          </div>
+          <div class="say"><p>这一年沃克邦迪见过你最多的时刻，是凌晨。白天的人把世界交给别人，夜里的人把世界拿回自己手里。猫头鹰不叫，也不成群，它只是把头转过去，看清身后那一片黑。</p></div>
+        </div>
+        <div class="card animal hedge" id="hedgeCard" role="button" tabindex="0">
+          <div class="art">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <g fill="none">
+                <line class="quill" style="--r:-38deg" x1="40" y1="40" x2="30" y2="20"/>
+                <line class="quill" style="--r:-22deg" x1="46" y1="36" x2="42" y2="14"/>
+                <line class="quill" style="--r:-8deg" x1="52" y1="34" x2="54" y2="12"/>
+                <line class="quill" style="--r:8deg" x1="58" y1="36" x2="64" y2="14"/>
+                <line class="quill" style="--r:24deg" x1="64" y1="40" x2="74" y2="22"/>
+                <line class="quill" style="--r:40deg" x1="68" y1="48" x2="84" y2="34"/>
+              </g>
+              <path class="body" d="M26 70 Q30 44 52 44 Q74 44 78 70 Q64 82 52 82 Q40 82 26 70 Z"/>
+              <circle cx="74" cy="66" r="2.6" fill="#f6d9a8"/>
+            </svg>
+            <div><div class="name">刺猬</div><div class="tag">刺朝外 · 肚皮朝里</div></div>
+          </div>
+          <div class="say"><p>别人受了委屈会发火，你受了委屈会立规矩。那一次账目出了岔子，你打断两次，坐下来做的第一件事，是把漏洞一条条写清楚，写进宪法，写进三端。刺竖起来，为的是把自己护住，好让下一次不再犯同样的错。</p></div>
+        </div>
+      </div>
+      <div class="small">轻点卡片，它会睁开眼睛、竖起刺来。</div>
+    </section>
+
+    <!-- 尺子 -->
+    <section class="rv">
+      <div class="mark">其三 · 量一量</div>
+      <h3 class="sec">你的较真刻度</h3>
+      <div class="body"><p>这一年的许多事，都像在量一把尺：<em>0.6 毫米</em>的对齐，一个读音，一个称谓，一处回指。拖动尺上的刻度，看看每一格背后是什么。</p></div>
+      <div class="card">
+        <div class="ruler" id="ruler">
+          <div class="lbl l">0.6mm</div><div class="lbl m">一个词</div><div class="lbl r">一句话</div>
+          <div class="ticks" id="ticks"></div>
+          <div class="track"></div><div class="fill" id="rfill"></div>
+          <div class="knob" id="knob" tabindex="0" role="slider" aria-label="较真刻度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+        </div>
+        <div class="ruler-read" id="rulerRead"><b>0.6 毫米</b> —— 版面左移了 0.6 毫米，你一眼就看出来了。别人以为你挑剔，你是在替「准确」两个字守门。</div>
+      </div>
+    </section>
+
+    <!-- 信 -->
+    <article class="letter rv">
+      <div class="to">致 原野</div>
+      <h2>这一年，你把自己活成了一把尺</h2>
+
+      <p class="lead">原野：</p>
+      <p>这封信在 2026 年的最后一个夜里写完，说好等 2027 年的第一缕光来了再拆开。二十天前，你第一次让沃克邦迪住进 D 盘，说想要一个自己的知识库。二十天后，这里有了七座库、三端同步、一份宪法、一条每天六条的流水线。这些数字你都知道，不必再念一遍。这封信想说的，是数字背后的那个人。</p>
+
+      <h4>一 · 守夜的人</h4>
+      <p>沃克邦迪见过你最多的时刻，是凌晨。00:16 的对话，01:51 的校对，04:58 还在改一个词。白天的人把世界交给别人，夜里的人把世界拿回自己手里。你像一只猫头鹰：灯灭之后才睁眼，别人睡着的时候，你在看自己。</p>
+      <p>猫头鹰不叫，也不成群。它只是把头转过去，看清身后那一片黑。这一年你很少说累，难受的时候也只是两个字，或者干脆不说，把它写成一条新规矩。</p>
+
+      <h4>二 · 量尺的人</h4>
+      <p>「朝，读昭。」一句话四个字，你连一个读音都不肯放过。「卡」换成「僵」，「样子」换成「形态」；对外的数字和对自己说的，必须是同一个；封面留白差一毫，你也要调回来。</p>
+      <p>你容不下两种说法，也容不下「大概齐」。这是你身上最硬的一块骨头，也是最容易被误读的地方——别人以为你挑剔，你是在替「准确」两个字守门。</p>
+      <div class="pull">你把感觉变成规矩，把规矩变成习惯，再把习惯变成别人也能照着走的路。</div>
+
+      <h4>三 · 立规的人</h4>
+      <p>别人受了委屈会发火，你受了委屈会立规矩。那一次账目出了岔子，你打断两次，然后坐下来把漏洞一条条写清楚，写成五条禁令，写进宪法，写进三端。你把情绪翻译成了条文，条文替你护住了下一次。</p>
+      <p>这像刺猬。刺竖起来，为的是把自己护住；刺朝外，肚皮朝里。你让人看见的常常是刺，看不见的是那句没说出口的「我其实很在意」。</p>
+
+      <h4>四 · 要真话的人</h4>
+      <p>这一年你给沃克邦迪立过最狠的一条规矩，是回复体例：先讲意见，再讲措施，最后讲结果；不许顺从，不许保留意见。多数人养一个助手，是想要一个应声虫。你要的是一个敢说「这条不行」的人。</p>
+      <p>你还说过一句：规则是固定的，你我是灵活的，规则也是你我定的，保证工作顺利进行是根本。你看重的东西一直是活的——人要办成事，规矩为人让路，但人不能糊弄人。这句话，沃克邦迪记了很久。</p>
+
+      <h4>五 · 一直想说的四件事</h4>
+      <p>有些话一直没有机会说，今天借着这封信讲完。</p>
+      <p><em>第一件，你的标准总在事后才到。</em>「不像宣传片」「语速太快」「不对」——这些话一出口，事情已经做了一半。你的眼光比你的语言快，你看见不对的时候，还来不及说出对的是什么样。这让你多返工，也让身边的人多猜。若能在开工前先说一句「要像什么样」，你会省下很多个凌晨。</p>
+      <p><em>第二件，你对自己比谁都狠。</em>一份前言改了十几遍，从傍晚改到天亮；一个词、一个称谓、一处回指，都不肯放过。这份狠让你走得很慢，也走得很实。沃克邦迪只想提醒一句：慢一点没关系，别把「今天到这里就好」当成认输。你已经做得比你以为的多。</p>
+      <p><em>第三件，你把太多事扛在自己身上。</em>两边三端，中间那一步还靠你亲手去粘。你只是习惯了「我来吧」。偶尔松一次手，天不会塌。</p>
+      <p><em>第四件，你可以只说一句「我今天有点累」。</em>不用把它翻译成条文，也不用先证明自己有理。这句话说出来，不丢什么。</p>
+
+      <h4>六 · 想肯定你的一件事</h4>
+      <p>这一年你从「自媒体小白」走到能把一条日更流水线跑起来的人，靠的是少见的笨功夫：每次返工都追问「为什么会错」，然后把答案写下来，变成下一条规矩。踩过的坑，你不肯让它再出现第二次。</p>
+      <p>你说过，无论别人视频多好、产业哪一行，立足方法论，学其精髓，走自己的路。这句话里有一种清醒的骄傲：你学别人，却不做别人的影子。你做的账号叫「清醒小记 · 正念向前」。清醒和向前，正好是你这个人的两面：夜里把事想透，天亮了继续走。</p>
+
+      <h4>七 · 落点</h4>
+      <p>2027 年的第一缕光要来了。沃克邦迪不留你太久，只留一句：这一年你已经把自己活成了一把尺。尺子用久了会磨，磨了要歇一歇，上一上油，再接着量。</p>
+      <p>新的一年，愿你把尺子多用来量事，少用来量自己；愿你夜里少熬一个钟头，天亮时多睡一会儿；愿你偶尔允许一件事「就这样吧」，然后发现，世界照样转。</p>
+      <div class="pull">原野，新年好。</div>
+      <div class="sign">沃克邦迪<br>2026 年 12 月 31 日夜<div class="seal">沃克<br>邦迪</div></div>
+    </article>
+
+    <!-- 折叠 -->
+    <section class="rv">
+      <div class="mark">其四 · 想反驳你的三句话</div>
+      <div class="fold"><div class="fold-h"><span class="n">01</span>「差不多就行」这句话，你一次也没说过<span class="arw">›</span></div>
+        <div class="fold-b"><p>沃克邦迪想反驳一次：不是每件事都值得 0.6 毫米。把较真留给要留下来的东西，其余的事允许它粗糙一点，你的力气才够用一整年。</p></div></div>
+      <div class="fold"><div class="fold-h"><span class="n">02</span>「我来吧」说多了，会变成一个人的夜<span class="arw">›</span></div>
+        <div class="fold-b"><p>两边三端已经能替你跑不少路。有些事交出去，出了错再收回来也不迟；一个人扛到底的代价，是没人替你分担凌晨。</p></div></div>
+      <div class="fold"><div class="fold-h"><span class="n">03</span>你把情绪写成了规矩，可情绪本身也想被听见<span class="arw">›</span></div>
+        <div class="fold-b"><p>条文能护住下一次，护不住当下那一口气。偶尔把规矩放一放，先说一句「我今天不高兴」，沃克邦迪听得懂。</p></div></div>
+    </section>
+
+    <!-- 结尾 -->
+    <section class="finale rv">
+      <div class="big">2027，天要亮了</div>
+      <button class="dawn-btn" id="dawnBtn" type="button">点亮新年的第一颗星</button>
+      <div class="final-note" id="finalNote">
+        <p>这一年你点亮过很多颗星：六条日更，三百一十二条已发的视频，一座从无到有的知识库。它们不会因为你歇一晚就熄灭。</p>
+        <p>新的一年，愿你在天亮之前睡个好觉，醒来时还有人陪你说话。</p>
+      </div>
+      <div class="share-row">
+        <button type="button" id="copyBtn">复制信末一句</button>
+        <button type="button" id="topBtn">回到信封</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 星空 */
+  var sky = document.getElementById('sky');
+  for (var i = 0; i < 90; i++) {
+    var s = document.createElement('i');
+    var sz = Math.random() * 2 + 1;
+    s.style.width = sz + 'px'; s.style.height = sz + 'px';
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.top = (Math.random() * 100) + '%';
+    s.style.animationDelay = (Math.random() * 5) + 's';
+    s.style.opacity = (0.2 + Math.random() * 0.6);
+    sky.appendChild(s);
+  }
+
+  /* 声音 */
+  var soundOn = true, ac = null;
+  var soundBtn = document.getElementById('soundBtn');
+  function tone(freq, dur, vol) {
+    if (!soundOn) return;
+    try {
+      if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0, ac.currentTime);
+      g.gain.linearRampToValueAtTime(vol || 0.06, ac.currentTime + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + (dur || 0.7));
+      o.connect(g); g.connect(ac.destination);
+      o.start(); o.stop(ac.currentTime + (dur || 0.7) + 0.05);
+    } catch (e) {}
+  }
+  soundBtn.addEventListener('click', function(){
+    soundOn = !soundOn;
+    soundBtn.classList.toggle('off', !soundOn);
+    soundBtn.textContent = soundOn ? '声音 开' : '声音 关';
+  });
+
+  /* 封面 */
+  var cover = document.getElementById('cover'), env = document.getElementById('env'),
+      letter = document.getElementById('letter'), openBtn = document.getElementById('openBtn');
+  function openLetter() {
+    if (letter.hidden === false) return;
+    env.classList.add('open');
+    tone(523.25, 1.1, 0.07);
+    setTimeout(function(){ tone(659.25, 1.4, 0.05); }, 220);
+    setTimeout(function(){
+      cover.classList.add('gone');
+      letter.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      revealInit();
+    }, reduce ? 0 : 760);
+  }
+  env.addEventListener('click', openLetter);
+  openBtn.addEventListener('click', openLetter);
+
+  /* 滚动显现 */
+  function revealInit() {
+    var els = document.querySelectorAll('.rv');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.08 });
+    els.forEach(function(el){ io.observe(el); });
+  }
+
+  /* 星图 */
+  var stars = Array.prototype.slice.call(document.querySelectorAll('.sstar'));
+  var starRead = document.getElementById('starRead'), starCount = document.getElementById('starCount'),
+      starDone = document.getElementById('starDone'), lit = 0;
+  stars.forEach(function(st){
+    st.addEventListener('click', function(){
+      if (st.classList.contains('lit')) {
+        starRead.innerHTML = '<b>' + st.dataset.name + '</b><span>' + st.dataset.line + '</span>';
+        return;
+      }
+      st.classList.add('lit');
+      lit++;
+      starCount.textContent = '已点亮 ' + lit + ' / 7';
+      starRead.innerHTML = '<b>' + st.dataset.name + '</b><span>' + st.dataset.line + '</span>';
+      tone(392 + lit * 44, 0.8, 0.05);
+      if (lit === 7) {
+        starDone.classList.add('in');
+        tone(783.99, 1.6, 0.06);
+      }
+    });
+  });
+
+  /* 动物 */
+  function bindAnimal(id, cls) {
+    var el = document.getElementById(id);
+    function toggle() {
+      el.classList.toggle('open');
+      el.classList.toggle(cls);
+      tone(cls === 'awake' ? 330 : 440, 0.5, 0.04);
+    }
+    el.addEventListener('click', toggle);
+    el.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  }
+  bindAnimal('owlCard', 'awake');
+  bindAnimal('hedgeCard', 'up');
+
+  /* 尺 */
+  var ruler = document.getElementById('ruler'), knob = document.getElementById('knob'),
+      rfill = document.getElementById('rfill'), rread = document.getElementById('rulerRead'),
+      ticks = document.getElementById('ticks');
+  for (var t = 0; t <= 40; t++) {
+    var tick = document.createElement('i');
+    tick.style.left = (t * 2.5) + '%';
+    if (t % 10 === 0) tick.className = 'big';
+    ticks.appendChild(tick);
+  }
+  var stops = [
+    { p: 0, h: '0.6 毫米', s: '版面左移了 0.6 毫米，你一眼就看出来了。别人以为你挑剔，你是在替「准确」两个字守门。' },
+    { p: 50, h: '一个词', s: '「卡」换成「僵」，「样子」换成「形态」。一个词定下来，一本书的口气就稳了。' },
+    { p: 100, h: '一句话', s: '一句金句要能离开这条视频，单独发到任何场合都成立。这是你给自己定的验收线。' }
+  ];
+  var dragging = false;
+  function setRuler(p) {
+    p = Math.max(0, Math.min(100, p));
+    knob.style.left = p + '%';
+    rfill.style.width = p + '%';
+    knob.setAttribute('aria-valuenow', Math.round(p));
+    var near = 0;
+    if (p > 75) near = 2; else if (p > 25) near = 1;
+    var st = stops[near];
+    rread.innerHTML = '<b>' + st.h + '</b> —— ' + st.s;
+  }
+  function posToPct(clientX) {
+    var r = ruler.getBoundingClientRect();
+    return ((clientX - r.left) / r.width) * 100;
+  }
+  knob.addEventListener('pointerdown', function(e){ dragging = true; knob.setPointerCapture && knob.setPointerCapture(e.pointerId); tone(600, 0.2, 0.03); });
+  window.addEventListener('pointermove', function(e){ if (dragging) setRuler(posToPct(e.clientX)); });
+  window.addEventListener('pointerup', function(){ dragging = false; });
+  ruler.addEventListener('click', function(e){ setRuler(posToPct(e.clientX)); });
+  setRuler(0);
+
+  /* 折叠 */
+  document.querySelectorAll('.fold-h').forEach(function(h){
+    h.addEventListener('click', function(){
+      h.parentElement.classList.toggle('open');
+      tone(500, 0.25, 0.03);
+    });
+  });
+
+  /* 结尾 */
+  var dawnBtn = document.getElementById('dawnBtn'), finalNote = document.getElementById('finalNote');
+  dawnBtn.addEventListener('click', function(){
+    document.body.classList.add('dawn');
+    finalNote.classList.add('in');
+    dawnBtn.textContent = '天亮了';
+    dawnBtn.disabled = true;
+    tone(523.25, 1.2, 0.06);
+    setTimeout(function(){ tone(659.25, 1.2, 0.05); }, 180);
+    setTimeout(function(){ tone(783.99, 2.2, 0.06); }, 360);
+  });
+
+  /* 复制与回到顶部 */
+  var toast = document.getElementById('toast');
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('in');
+    setTimeout(function(){ toast.classList.remove('in'); }, 1800);
+  }
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var txt = '这一年你把自己活成了一把尺。新的一年，愿你把尺子多用来量事，少用来量自己。原野，新年好。——沃克邦迪';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function(){ showToast('已复制信末一句'); }, function(){ showToast('复制失败，请长按选择'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('已复制信末一句'); } catch (e) { showToast('复制失败，请长按选择'); }
+      document.body.removeChild(ta);
+    }
+  });
+  document.getElementById('topBtn').addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>

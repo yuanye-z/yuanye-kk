@@ -947,3 +947,12 @@
   /* 移动端法律库单列失去双栏高度参照：取消均分压缩，五行按内容自然高，未展开行不再塌成 1px */
   .law > .row{flex:0 0 auto;min-height:auto;justify-content:flex-start}
 }
+
+/* 2026-12-31 第二枚 H5 入口：2027 第一封信（在原「点开互动 H5」下方另起一行） */
+.letter-entry .le-acts2{flex:0 0 100%;margin:2px 0 0}
+.letter-entry .le-acts2 .le-spark{flex:0 0 16px;width:16px;height:16px;font-size:12px}
+.letter-entry .le-acts2 .le-btn{flex:0 1 auto;padding:7px 16px}
+@media(max-width:700px){
+  .letter-entry .le-acts2{flex:0 0 100%}
+  .letter-entry .le-acts2 .le-btn{flex:1}
+}
