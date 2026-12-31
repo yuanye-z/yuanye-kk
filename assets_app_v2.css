@@ -997,3 +997,7 @@
   .letter-entry .le-grid{gap:7px 8px}
   .letter-entry .le-grid .le-btn{font-size:11px;padding:6px 4px}
 }
+
+/* 2027-01-01 右上角方块不要、内容保留：撤去羽化深蓝方块层，仅留 WB 印记、标题与四枚入口 */
+.letter-entry:before{display:none!important}
+.letter-entry{padding:4px 0 calc(11px + 0.3cm)}
