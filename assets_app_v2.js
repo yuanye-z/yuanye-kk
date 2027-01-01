@@ -192,6 +192,9 @@ const MP_ARTICLES = [
   {title:"WorkBuddy+豆包工作：打造真正能干活的AI办公团队！", src:"安安的AI", url:"https://mp.weixin.qq.com/s/ffq9Cdl3qWMZITh52elpRA", zone:"ai"},
   {title:"熬夜整理！9000字WorkBuddy超详细教程，手把手带你从零基础到实战，速通国内最强的Agent！", src:"柿柿教学", url:"https://mp.weixin.qq.com/s/OYRfasnHpzovuTuSBe_MiA", zone:"ai"},
   {title:"5 分钟的片子，配音只花了三分钱！登顶AA榜单的 MOSS 彻底杀疯了！", src:"书同文Suwin", url:"https://mp.weixin.qq.com/s/oaaGA3DC7ImdhlhjYpiwhw", zone:"ai"},
+  {title:"不装 Skill 也能出片！用 GPT-6.3 Astra 做视频的保姆级教程（附通用提示词）", src:"好奇心AI实战", url:"https://mp.weixin.qq.com/s/V1khek0SV-3806c4d1lnVA", zone:"ai"},
+  {title:"教你搭建微信个人知识库，从内容采集到检索应用（完整流程）", src:"东苑AI", url:"https://mp.weixin.qq.com/s/uPiJ8fBgU7kc4g7bVwSGXA", zone:"ai"},
+  {title:"让 Muse 帮你运营一个视频号", src:"小妤AI笔记", url:"https://mp.weixin.qq.com/s/zaHmttZvDK1AC74LFDFoWQ", zone:"ai"},
   {title:"2026男女爽感排行对比", src:"陆家嘴金融圈", url:"https://mp.weixin.qq.com/s/7IxPW6VYHenFmvnLqGkNbA", zone:"pub"},
   {title:"人生七大定律：把一切交给时间", src:"师墨北", url:"https://mp.weixin.qq.com/s/ZtMN2m8B2F27SPs_DmSEqg", zone:"pub"},
   {title:"永远不要跟任何人谈论自己的孩子，好的坏的都不谈，有正事的家长，谁天天聊自己孩子，只有那种拿孩子证明自己的人，才把孩子当谈资", src:"品读时刻", url:"https://mp.weixin.qq.com/s/uMW5nwRFrpPDft6PsQH4mg", zone:"pub"},
@@ -200,7 +203,10 @@ const MP_ARTICLES = [
   {title:"如何成为一个逻辑清晰的人？（8000字干货）", src:"Karen新品类研究", url:"https://mp.weixin.qq.com/s/JuQ2nDTh63Gz1R6uVnoW0w", zone:"pub"},
   {title:"00后男生在深圳手握500套房源，月入近百万；5年前到广东在工地打工、住城中村；创业时从6点干到23点，当二房东曾被吓坏，“人命最重要”", src:"南方都市报", url:"https://mp.weixin.qq.com/s/TAeLV6oRN36ud3hX8Nr0yw", zone:"pub"},
   {title:"股票分析体系(从未如此详尽)", src:"VC/PE/MA金融圈", url:"https://mp.weixin.qq.com/s/CNVc5hLiH-2ygcGCnzc9Zw", zone:"pub"},
-  {title:"人到中年，停止内耗，适度外耗", src:"MBA管理学", url:"https://mp.weixin.qq.com/s/yDytZfyAwMUJmdVvwo9dNA", zone:"pub"}
+  {title:"人到中年，停止内耗，适度外耗", src:"MBA管理学", url:"https://mp.weixin.qq.com/s/yDytZfyAwMUJmdVvwo9dNA", zone:"pub"},
+  {title:"余华：记住，人一生最硬的后台是存款，最铁的关系是能力，所谓人脉，不过是风光时的锦上添花，落魄时的避之不及。", src:"超哥MBA管理学", url:"https://mp.weixin.qq.com/s/BzVolBzyjpPM40LcrpIZiQ", zone:"pub"},
+  {title:"顶级人生忠告：一、人身体不好，要多睡觉；二、人心情不好，要多外出；三、人口才不好，要多读书；四、人运气不好，要多行善", src:"十点读书", url:"https://mp.weixin.qq.com/s/voiWii5mGI665djd6uCa4A", zone:"pub"},
+  {title:"听完罗振宇 2027 跨年演讲，普通人立马能做的5件事", src:"高高有间书房", url:"https://mp.weixin.qq.com/s/RBc3wIdTQUAZ53zAfKAfaQ", zone:"pub"}
 ];
 function renderMp(){
   const ai = document.getElementById("mpAiList"), pub = document.getElementById("mpPubList");
